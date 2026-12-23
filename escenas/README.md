@@ -6,7 +6,7 @@ Las imágenes de `public/3d` salen de aquí, con Blender (`pip install bpy pillo
 cd escenas
 python3 portada.py lo          # prueba rápida; con `hi`, la imagen final
 python3 portada.py anim 0 49 1 # medio bucle; la otra mitad es la misma al revés
-python3 escenas.py monedas hi  # también: futuro, precio
+python3 escenas.py monedas hi  # también: precio, animados, codigo, edicion, webs, metricas
 python3 publicar.py            # pasa todo a public/3d
 ```
 

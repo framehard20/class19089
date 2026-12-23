@@ -5,10 +5,10 @@ import { Footer, Pending } from "@/components/footer";
 import { HeroLoop } from "@/components/hero-loop";
 import { IntroVideo } from "@/components/intro-video";
 import { TrackVisit } from "@/components/track-visit";
-import { examples, upcoming } from "@/content/landing";
+import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
 
-const BUY = `Acceder por ${PRICE_LABEL} · para siempre`;
+const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 
 export default async function LandingPage() {
   // La CSP lleva un nonce distinto en cada petición, así que la página no puede ser estática
@@ -23,11 +23,11 @@ export default async function LandingPage() {
             {site.name}
           </a>
           <nav aria-label="Principal" className="nav-links">
-            <a href="#pruebas">Pruebas</a>
-            <a href="#clases">Clases</a>
+            <a href="#pruebas">Vídeos</a>
+            <a href="#clases">Qué aprendes</a>
             <a href="#preguntas">Preguntas</a>
           </nav>
-          <BuyLink className="small">Acceder</BuyLink>
+          <BuyLink className="small">Entrar</BuyLink>
         </div>
       </header>
 
@@ -35,9 +35,13 @@ export default async function LandingPage() {
         <section className="hero">
           <div className="wrap hero-text">
             <h1>
-              Soy Mario. Te enseño a hacer vídeos animados con IA por unos <em>4&nbsp;$</em>
+              Aprende a crear vídeos y webs con IA.
+              <br />
+              <em>{PRICE_LABEL}, para siempre</em>
             </h1>
-            <p className="lead">Clases grabadas por mí, con mis números reales.</p>
+            <p className="lead">
+              Soy Mario, estudio 4º de Ingeniería del Software. Te enseño paso a paso lo que he probado yo.
+            </p>
             <BuyLink>{BUY}</BuyLink>
           </div>
           <HeroLoop />
@@ -49,10 +53,13 @@ export default async function LandingPage() {
               {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
             </div>
             <div className="stack">
-              <h2>Te lo cuento yo</h2>
+              <h2>Las clases te las doy yo</h2>
               <p className="lead">
-                Estudio 4º de Ingeniería del Software, he creado tres webs e importo de China. He pagado cursos que no me
-                sirvieron de nada, así que aquí solo enseño lo que he probado yo.
+                He creado tres webs y una cuarta que mide las visitas de las otras tres. Me ves a mí y ves mi pantalla,
+                con lo que funciona y lo que me ha fallado.
+              </p>
+              <p className="lead">
+                He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero.
               </p>
               <Instagram />
             </div>
@@ -65,6 +72,7 @@ export default async function LandingPage() {
             <h2>
               Mi primer vídeo me costó 40&nbsp;$. Ahora, unos <em>4&nbsp;$</em>
             </h2>
+            <p className="lead">Te enseño el proceso entero, con los fallos que ya he pagado yo.</p>
             <div className="examples">
               {examples.map((example) => (
                 <figure key={example.name}>
@@ -76,15 +84,15 @@ export default async function LandingPage() {
                     </div>
                   )}
                   <figcaption>
-                    <strong>{example.cost}</strong>
+                    {example.cost ? <strong>{example.cost}</strong> : <Pending>coste</Pending>}
                     {example.name}
                   </figcaption>
                 </figure>
               ))}
             </div>
             <p className="fine">
-              Es lo que pagué yo a fal.ai, la herramienta que genera los clips, en diciembre de 2026. Ese gasto y Claude
-              van aparte del precio de las clases.
+              Es lo que pagué por generar cada vídeo en fal.ai, en diciembre de 2026. Esa herramienta y Claude se pagan
+              aparte.
             </p>
             {site.metricsImage && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -94,15 +102,27 @@ export default async function LandingPage() {
         </section>
 
         <section className="scene" id="clases">
-          <div className="wrap scene-text">
-            <h2>Hoy, vídeos animados. Lo próximo, sin pagar más</h2>
+          <div className="wrap">
+            <div className="scene-text">
+              <h2>Pagas una vez y entras a todo</h2>
+            </div>
+            <ul className="topics">
+              {topics.map((topic) => (
+                <li key={topic.image}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/3d/${topic.image}.webp`} alt="" loading="lazy" />
+                  <div>
+                    <span className="tag">{topic.status}</span>
+                    <h3>{topic.title}</h3>
+                    <p>{topic.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="promise">
+              La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y ya la tienes pagada.
+            </p>
           </div>
-          <Render name="futuro" alt="Tres pedestales iluminados con una web, unas gráficas y unas cajas de envío" />
-          <ul className="wrap upcoming" aria-label="Próximas secciones">
-            {upcoming.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
         </section>
 
         <section className="scene buy" id="precio">
@@ -110,7 +130,11 @@ export default async function LandingPage() {
           <div className="wrap">
             <div className="price-card">
               <h2>{PRICE_LABEL}, una sola vez</h2>
-              <p>IVA incluido, con factura. Cuando haya más clases, el precio subirá para quien llegue después.</p>
+              <ul className="included">
+                <li>La primera materia y todas las que añada después</li>
+                <li>Las clases que vuelva a grabar cuando algo cambie</li>
+                <li>Sin suscripción. IVA incluido y con factura</li>
+              </ul>
               <BuyForm>{BUY}</BuyForm>
             </div>
           </div>
@@ -120,12 +144,15 @@ export default async function LandingPage() {
           <div className="wrap narrow">
             <h2 className="center">Preguntas</h2>
             <div className="faq">
+              <Question title="¿Está ya todo grabado?">
+                No. Empiezo por los vídeos animados con IA y voy añadiendo el resto. Lo nuevo no se paga aparte.
+              </Question>
               <Question title="¿Qué necesito para hacer los vídeos?">
                 Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en fal.ai.
                 Con 10&nbsp;$ tienes para dos vídeos y algún fallo.
               </Question>
               <Question title="¿Necesito saber programar o editar?">
-                No. Claude escribe el guion, genera los clips y puede montarlos.
+                Para los vídeos animados, no. Claude escribe el guion, genera los clips y puede montarlos.
               </Question>
               <Question title="¿En cuántos dispositivos puedo verlo?">
                 {site.deviceLimit ? `En ${site.deviceLimit}.` : <Pending>número de dispositivos</Pending>} La cuenta es
