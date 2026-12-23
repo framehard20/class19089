@@ -331,6 +331,19 @@ h2 em {
   aspect-ratio: 16 / 9;
 }
 
+/* El vídeo se desvanece por los bordes: la imagen de debajo no debe asomar */
+.render:has(video.on) img {
+  opacity: 0;
+  transition: opacity 0s 0.4s;
+}
+
+.render .loop-toggle {
+  top: 16%;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+}
+
 .render :is(img, video) {
   mask-image: linear-gradient(transparent, #000 18%, #000 88%, transparent);
 }
