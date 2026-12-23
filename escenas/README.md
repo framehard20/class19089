@@ -27,4 +27,11 @@ python3 logo.py letrero salida/letrero.png 1920 1080 40 on   # on, ojos u off
 python3 logo.py perfil salida/perfil.png 1080 1080 48
 ```
 
+Yiltec con fondo transparente, para montarlo sobre un vídeo: `quieto`, `saluda`, `celebra`, `salta` y `camina`.
+
+```bash
+python3 transparente.py saluda salida/saluda all 1080 1350 48  # PNG con alfa a 30 fps, en bucle
+python3 transparente.py modelo salida/modelo                   # yiltec.blend y yiltec.glb
+```
+
 El personaje está en `character()`, en `kit.py`. `yiltec.py` le pone brazos y piernas que se mueven. Los resultados quedan en `salida/`, que no se sube al repositorio.
