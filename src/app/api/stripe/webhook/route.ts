@@ -1,8 +1,11 @@
 import type Stripe from "stripe";
 import { getDb } from "@/db";
 import { APP_TAG } from "@/lib/checkout";
+import { sendEmail } from "@/lib/email";
+import { siteUrl } from "@/lib/http";
 import { handleStripeEvent } from "@/lib/purchases";
 import { getStripe } from "@/lib/stripe";
+import { sendWelcome } from "@/lib/welcome";
 
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -22,6 +25,10 @@ export async function POST(request: Request) {
       const intent = await stripe.paymentIntents.retrieve(id);
       return intent.metadata.app === APP_TAG;
     });
+    if (event.type.startsWith("checkout.session.")) {
+      const session = event.data.object as Stripe.Checkout.Session;
+      await sendWelcome(getDb(), sendEmail, session.id, siteUrl());
+    }
   } catch (error) {
     console.error(`Error al procesar ${event.type} (${event.id})`, error);
     return new Response(null, { status: 500 });

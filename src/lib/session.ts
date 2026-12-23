@@ -1,0 +1,53 @@
+import "server-only";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { getDb } from "@/db";
+import { hasAccess } from "./access";
+import { CHALLENGE_MINUTES, SESSION_DAYS, findSession, type Client } from "./accounts";
+import { siteUrl } from "./http";
+
+const secure = () => siteUrl().startsWith("https://");
+/** El prefijo __Host- impide que otro subdominio fije la cookie, pero exige HTTPS. */
+const cookieName = (name: string) => (secure() ? `__Host-${name}` : name);
+
+const sessionCookie = () => cookieName("sesion");
+const challengeCookie = () => cookieName("verificacion");
+
+async function setCookie(name: string, value: string, maxAge: number) {
+  (await cookies()).set(name, value, { httpOnly: true, secure: secure(), sameSite: "lax", path: "/", maxAge });
+}
+
+export const readChallengeToken = async () => (await cookies()).get(challengeCookie())?.value;
+export const setChallengeToken = (token: string) => setCookie(challengeCookie(), token, CHALLENGE_MINUTES * 60);
+
+export async function startSession(token: string) {
+  await setCookie(sessionCookie(), token, SESSION_DAYS * 24 * 60 * 60);
+  await setCookie(challengeCookie(), "", 0);
+}
+
+export const clearSession = () => setCookie(sessionCookie(), "", 0);
+
+export const getSession = cache(async () => {
+  const token = (await cookies()).get(sessionCookie())?.value;
+  return token ? findSession(getDb(), token) : undefined;
+});
+
+/** Para páginas y acciones que necesitan una cuenta, aunque haya perdido el acceso. */
+export async function requireUser() {
+  return (await getSession()) ?? redirect("/entrar");
+}
+
+/** Para todo el contenido de pago. Hay que llamarla en cada página y acción, no basta con el layout. */
+export async function requireStudent() {
+  const user = await requireUser();
+  if (!(await hasAccess(getDb(), user.email))) redirect("/cuenta");
+  return user;
+}
+
+export async function getClient(): Promise<Client> {
+  const list = await headers();
+  // El último valor es el que añade el proxy más cercano; los anteriores los puede inventar el cliente
+  const ip = list.get(process.env.CLIENT_IP_HEADER || "x-forwarded-for")?.split(",").at(-1)?.trim();
+  return { ip: ip || "desconocida", userAgent: list.get("user-agent")?.slice(0, 400) ?? null };
+}

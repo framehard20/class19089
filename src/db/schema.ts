@@ -13,6 +13,8 @@ export const purchases = pgTable(
     amountTotal: integer("amount_total").notNull(),
     currency: text("currency").notNull(),
     status: purchaseStatus("status").notNull().default("paid"),
+    /** Cuándo salió el correo con el enlace de registro */
+    welcomeSentAt: timestamp("welcome_sent_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -37,4 +39,66 @@ export const funnelEvents = pgTable(
     uniqueIndex("funnel_events_visit_type_idx").on(t.visitId, t.type),
     index("funnel_events_type_created_idx").on(t.type, t.createdAt),
   ],
+);
+
+/** El derecho de acceso no se guarda aquí: se deduce de `purchases` con el mismo correo. */
+export const users = pgTable("users", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull().unique(),
+  name: text("name").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const challengePurpose = pgEnum("challenge_purpose", ["signup", "reset"]);
+
+/** Registro o cambio de contraseña a la espera del código. Solo vale en el navegador que lo pidió. */
+export const emailChallenges = pgTable("email_challenges", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  tokenHash: text("token_hash").notNull().unique(),
+  purpose: challengePurpose("purpose").notNull(),
+  email: text("email").notNull(),
+  /** Solo en el registro */
+  name: text("name"),
+  passwordHash: text("password_hash"),
+  codeHash: text("code_hash").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  codeExpiresAt: timestamp("code_expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    tokenHash: text("token_hash").notNull().unique(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+export const rateLimits = pgTable("rate_limits", {
+  /** Hash de la acción y el correo o la IP */
+  key: text("key").primaryKey(),
+  count: integer("count").notNull(),
+  resetsAt: timestamp("resets_at", { withTimezone: true }).notNull(),
+});
+
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+    type: text("type").notNull(),
+    ip: text("ip"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("audit_log_user_created_idx").on(t.userId, t.createdAt)],
 );
