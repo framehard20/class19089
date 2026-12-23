@@ -33,14 +33,14 @@ describe("checkoutProblem", () => {
   });
 });
 
-it("la sesión de pago cobra 20 € con IVA incluido y guarda el consentimiento y el origen", () => {
+it("la sesión de pago cobra 20 € con IVA incluido y guarda el origen", () => {
   const params = checkoutParams(
     { visitId: "4f6c3a52-6d0b-4d0e-9a35-0e6f4c1d2b3a", utmSource: "instagram" },
-    { siteUrl: "https://example.com", taxEnabled: true, now: new Date("2026-12-23T10:00:00Z") },
+    { siteUrl: "https://example.com", taxEnabled: true },
   );
   expect(params.mode).toBe("payment");
   expect(params.line_items?.[0].price_data).toMatchObject({ currency: "eur", unit_amount: 2000, tax_behavior: "inclusive" });
-  expect(params.metadata).toMatchObject({ utmSource: "instagram", withdrawal_waived_at: "2026-12-23T10:00:00.000Z" });
+  expect(params.metadata).toMatchObject({ utmSource: "instagram" });
   expect(params.success_url).toBe("https://example.com/gracias?session_id={CHECKOUT_SESSION_ID}");
 });
 

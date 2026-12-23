@@ -2,8 +2,8 @@ import { connection } from "next/server";
 import { BuyForm } from "@/components/buy-form";
 import { BuyLink } from "@/components/buy-link";
 import { Footer, Pending } from "@/components/footer";
-import { HeroLoop } from "@/components/hero-loop";
 import { IntroVideo } from "@/components/intro-video";
+import { Loop } from "@/components/loop";
 import { TrackVisit } from "@/components/track-visit";
 import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
@@ -27,7 +27,7 @@ export default async function LandingPage() {
             <a href="#clases">Qué aprendes</a>
             <a href="#preguntas">Preguntas</a>
           </nav>
-          <BuyLink className="small">Entrar</BuyLink>
+          <BuyLink className="small">Comprar</BuyLink>
         </div>
       </header>
 
@@ -45,7 +45,14 @@ export default async function LandingPage() {
             </p>
             <BuyLink>{BUY}</BuyLink>
           </div>
-          <HeroLoop />
+          <Loop
+            name="portada-movil"
+            wide="portada-ancha"
+            className="hero-media"
+            alt="Yiltec, un robot con sudadera y capucha, sale de un móvil gigante y saluda"
+            priority
+            toggle
+          />
         </section>
 
         <section className="band cream">
@@ -69,7 +76,15 @@ export default async function LandingPage() {
         </section>
 
         <section className="scene" id="pruebas">
-          <Render name="monedas" alt="Una montaña de 40 monedas frente a un montoncito de 4, que señala Yiltec" />
+          <Loop
+            name="monedas"
+            className="render monedas"
+            alt="Yiltec lleva 36 de las 40 monedas al montón de lo que me ahorro y deja 4 en el de lo que me cuesta"
+            toggle
+          >
+            <span className="coin-label">Lo que me cuesta</span>
+            <span className="coin-label saved">Lo que me ahorro</span>
+          </Loop>
           <div className="wrap scene-text">
             <h2>
               Mi primer vídeo me costó 40&nbsp;$. Ahora, unos <em>4&nbsp;$</em>
@@ -111,9 +126,8 @@ export default async function LandingPage() {
             <ul className="topics">
               {topics.map((topic) => (
                 <li key={topic.image}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/3d/${topic.image}.webp`} alt="" loading="lazy" />
-                  <div>
+                  <Loop name={topic.image} alt="" />
+                  <div className="topic-text">
                     <span className="tag">{topic.status}</span>
                     <h3>{topic.title}</h3>
                     <p>{topic.text}</p>
@@ -128,7 +142,12 @@ export default async function LandingPage() {
         </section>
 
         <section className="scene buy" id="precio">
-          <Render name="precio" alt="Yiltec saluda sentado encima de un 20 € gigante" />
+          <Loop
+            name="precio"
+            className="render precio"
+            alt="Yiltec pasea por encima de un 20 € gigante y se sienta a saludar"
+            toggle
+          />
           <div className="wrap">
             <div className="price-card">
               <h2>{PRICE_LABEL}, una sola vez</h2>
@@ -161,8 +180,9 @@ export default async function LandingPage() {
                 personal y no se puede compartir.
               </Question>
               <Question title="¿Puedo pedir un reembolso?">
-                {site.refundPolicy ?? <Pending>política de reembolso</Pending>} Al pedir
-                acceso inmediato pierdes el derecho de desistimiento de 14 días. Te lo preguntamos antes de pagar.
+                {site.refundPolicy ?? <Pending>política de reembolso</Pending>} Me escribes a{" "}
+                {site.contactEmail ?? <Pending>correo de contacto</Pending>} desde el correo de la compra y te devuelvo los{" "}
+                {PRICE_LABEL}. Al hacerlo pierdes el acceso.
               </Question>
               <Question title="¿Y si me equivoco de correo al pagar?">
                 Escríbeme a {site.contactEmail ?? <Pending>correo de contacto</Pending>} con el recibo de Stripe y lo
@@ -183,13 +203,6 @@ function Question({ title, children }: { title: string; children: React.ReactNod
       <summary>{title}</summary>
       <p>{children}</p>
     </details>
-  );
-}
-
-function Render({ name, alt }: { name: string; alt: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className={`render ${name}`} src={`/3d/${name}.webp`} alt={alt} loading="lazy" />
   );
 }
 

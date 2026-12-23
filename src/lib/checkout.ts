@@ -20,11 +20,10 @@ export function checkoutProblem(env: Env = process.env, s: Site = site): string 
 
 export function checkoutParams(
   attribution: Attribution,
-  options: { siteUrl: string; taxEnabled: boolean; now: Date },
+  options: { siteUrl: string; taxEnabled: boolean },
 ): Stripe.Checkout.SessionCreateParams {
   const metadata: Record<string, string> = {
     app: APP_TAG,
-    withdrawal_waived_at: options.now.toISOString(),
   };
   for (const [key, value] of Object.entries(attribution)) {
     if (value) metadata[key] = value;

@@ -30,7 +30,7 @@ Un dato a `null` sale marcado como «Pendiente». Con claves reales de Stripe, l
 
 ## Cómo funciona la compra
 
-1. `POST /api/checkout` exige la casilla de desistimiento y abre Stripe Checkout.
+1. `POST /api/checkout` abre Stripe Checkout.
 2. Stripe avisa a `/api/stripe/webhook`. Ahí, y solo ahí, se guarda la compra, ligada al correo del pago.
 3. `/gracias` informa, pero no concede acceso.
 

@@ -13,8 +13,6 @@ export const purchases = pgTable(
     amountTotal: integer("amount_total").notNull(),
     currency: text("currency").notNull(),
     status: purchaseStatus("status").notNull().default("paid"),
-    /** Momento en que aceptó perder el desistimiento a cambio del acceso inmediato */
-    withdrawalWaivedAt: timestamp("withdrawal_waived_at", { withTimezone: true }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

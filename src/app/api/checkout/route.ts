@@ -7,7 +7,6 @@ import { isSameOrigin, readSmallJson, siteUrl } from "@/lib/http";
 import { getStripe } from "@/lib/stripe";
 
 const bodySchema = z.object({
-  waivesWithdrawal: z.literal(true),
   attribution: attributionSchema,
 });
 
@@ -28,7 +27,6 @@ export async function POST(request: Request) {
       checkoutParams(attribution, {
         siteUrl: siteUrl(),
         taxEnabled: process.env.STRIPE_TAX_ENABLED === "true",
-        now: new Date(),
       }),
     );
     after(() =>

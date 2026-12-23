@@ -226,13 +226,16 @@ h2 em {
 }
 
 .hero-media {
-  position: relative;
   aspect-ratio: 4 / 5;
   margin-top: -6%;
   mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent);
 }
 
-.hero-media :is(img, video) {
+.loop {
+  position: relative;
+}
+
+.loop :is(img, video) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -240,12 +243,12 @@ h2 em {
   object-fit: cover;
 }
 
-.hero-media video {
+.loop video {
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity 0.4s;
 }
 
-.hero-media video.on {
+.loop video.on {
   opacity: 1;
 }
 
@@ -325,11 +328,11 @@ h2 em {
 }
 
 .render {
-  display: block;
-  width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  mask-image: linear-gradient(transparent, #000 26%, #000 78%, transparent);
+}
+
+.render :is(img, video) {
+  mask-image: linear-gradient(transparent, #000 18%, #000 88%, transparent);
 }
 
 #clases {
@@ -348,8 +351,24 @@ h2 em {
   text-align: center;
 }
 
+/* Debajo de cada montón: a la izquierda lo que cuesta, a la derecha lo que se ahorra */
+.coin-label {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.coin-label.saved {
+  right: 20px;
+  left: auto;
+  color: var(--glow);
+}
+
 .monedas + .scene-text {
-  margin-top: -5%;
+  margin-top: 20px;
 }
 
 .topics {
@@ -367,15 +386,12 @@ h2 em {
   background: #3a0904;
 }
 
-.topics img {
-  display: block;
-  width: 100%;
+.topics .loop {
   height: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  min-height: 116px;
 }
 
-.topics li > div {
+.topic-text {
   display: grid;
   justify-items: start;
   gap: 6px;
@@ -386,7 +402,8 @@ h2 em {
   grid-template-columns: 1fr;
 }
 
-.topics li:first-child img {
+.topics li:first-child .loop {
+  height: auto;
   aspect-ratio: 4 / 3;
 }
 
@@ -531,19 +548,9 @@ h2 em {
   font-size: 16px;
 }
 
-.consent {
-  display: flex;
-  gap: 12px;
+.refund {
   font-size: 15px;
-  cursor: pointer;
-}
-
-.consent input {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  accent-color: var(--accent);
+  text-align: center;
 }
 
 .form-message {
@@ -663,12 +670,13 @@ h2 em {
     align-items: start;
   }
 
-  .topics img,
-  .topics li:first-child img {
+  .topics .loop,
+  .topics li:first-child .loop {
+    height: auto;
     aspect-ratio: 4 / 3;
   }
 
-  .topics li > div {
+  .topic-text {
     padding: 22px 26px 28px;
   }
 
@@ -711,8 +719,16 @@ h2 em {
     mask-image: linear-gradient(#000 82%, transparent);
   }
 
-  .render {
-    aspect-ratio: 16 / 8;
+  .monedas {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  .monedas :is(img, video) {
+    mask-image:
+      linear-gradient(transparent, #000 18%, #000 88%, transparent),
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-composite: intersect;
   }
 
   .loop-toggle {
@@ -721,7 +737,7 @@ h2 em {
   }
 
   .monedas + .scene-text {
-    margin-top: -9%;
+    margin-top: 16px;
   }
 
   .buy .wrap {
@@ -738,8 +754,7 @@ h2 em {
     overflow: visible;
   }
 
-  .precio {
-    aspect-ratio: 1;
+  .precio :is(img, video) {
     mask-image: radial-gradient(closest-side, #000 62%, transparent);
   }
 }
@@ -747,7 +762,7 @@ h2 em {
 /* Las escenas se acercan un poco al bajar, donde el navegador lo permite */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .render {
+    .render :is(img, video) {
       animation: approach linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 55%;

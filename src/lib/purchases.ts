@@ -56,7 +56,6 @@ async function recordPurchase(db: Db, session: Stripe.Checkout.Session) {
         email,
         amountTotal: session.amount_total!,
         currency: session.currency!,
-        withdrawalWaivedAt: new Date(session.metadata!.withdrawal_waived_at),
       })
       .onConflictDoNothing()
       .returning({ id: purchases.id });

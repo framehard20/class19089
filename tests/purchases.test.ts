@@ -28,7 +28,7 @@ const session = (extra: object = {}) => ({
   amount_total: 2000,
   currency: "eur",
   customer_details: { email: " Maria@Gmail.com " },
-  metadata: { app: APP_TAG, withdrawal_waived_at: "2026-12-23T10:00:00.000Z", visitId, utmSource: "instagram" },
+  metadata: { app: APP_TAG, visitId, utmSource: "instagram" },
   ...extra,
 });
 

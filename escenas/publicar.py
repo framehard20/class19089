@@ -22,5 +22,4 @@ def g(n):
 h=g('hero');w,H=h.size; x=int(w*.415)
 h.save(o+'portada-ancha.webp',quality=86,method=6)
 c=h.crop((x,0,x+int(H*.8),H)); c.save(o+'portada-movil.webp',quality=84,method=6)
-for n in('monedas','precio','animados','codigo','edicion','webs','metricas'): g(n).save(o+n+'.webp',quality=84,method=6)
 for f in sorted(os.listdir(o)): print(f,os.path.getsize(o+f)//1000,'KB')
