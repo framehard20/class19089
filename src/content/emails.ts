@@ -1,5 +1,9 @@
+import { formatDateTime } from "@/lib/dates";
 import { REFUND_WAIVER } from "./refund";
 import { site } from "./site";
+
+/** Los textos hablan en primera persona: la marca es YILTEC, pero quien escribe es Mario. */
+const SIGNATURE = `Mario, de ${site.name}`;
 
 export type EmailContent = { subject: string; text: string; html: string };
 
@@ -10,7 +14,7 @@ export function welcomeEmail(siteUrl: string, email: string): EmailContent {
   return compose({
     subject: "Crea tu cuenta para entrar a las clases",
     paragraphs: [
-      "Gracias por entrar. Tu pago está confirmado.",
+      "Gracias por tu compra. Tu pago está confirmado.",
       `Solo falta crear tu cuenta. Usa este mismo correo, ${email}: es el que tiene la compra.`,
       ...(site.refundPolicy ? [site.refundPolicy] : []),
     ],
@@ -60,7 +64,7 @@ function compose(parts: {
   footer?: string;
 }): EmailContent {
   const { subject, paragraphs, code, button, footer } = parts;
-  const text = [...paragraphs, code, button && `${button.label}: ${button.url}`, footer, site.name]
+  const text = [...paragraphs, code, button && `${button.label}: ${button.url}`, footer, SIGNATURE]
     .filter(Boolean)
     .join("\n\n");
 
@@ -73,13 +77,10 @@ ${paragraphs.map((content) => p(content)).join("\n")}
 ${code ? p(code, "font-size:38px;font-weight:800;letter-spacing:8px") : ""}
 ${button ? `<p style="margin:0 0 18px"><a href="${escapeHtml(button.url)}" style="display:inline-block;background:#d9300f;color:#fff;font-weight:600;text-decoration:none;border-radius:999px;padding:15px 28px">${escapeHtml(button.label)}</a></p>` : ""}
 ${footer ? p(footer, "color:#6b4a41;font-size:15px") : ""}
-<p style="margin:0;color:#6b4a41;font-size:15px">${escapeHtml(site.name)}</p>
+<p style="margin:0;color:#6b4a41;font-size:15px">${escapeHtml(SIGNATURE)}</p>
 </div></body></html>`;
   return { subject, text, html };
 }
-
-const formatDateTime = (date: Date) =>
-  new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Madrid" }).format(date);
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

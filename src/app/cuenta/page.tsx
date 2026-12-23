@@ -6,7 +6,8 @@ import { StudentShell } from "@/components/student-shell";
 import { site } from "@/content/site";
 import { getDb } from "@/db";
 import { sessions } from "@/db/schema";
-import { hasAccess } from "@/lib/access";
+import { hasAccess, lastPurchaseStatus } from "@/lib/access";
+import { formatDate } from "@/lib/dates";
 import { refundStatus, type RefundStatus } from "@/lib/refund";
 import { requireUser } from "@/lib/session";
 import { closeSession, updatePassword } from "./actions";
@@ -14,8 +15,6 @@ import { closeSession, updatePassword } from "./actions";
 export const metadata: Metadata = { title: "Mi cuenta", robots: { index: false } };
 
 const date = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Madrid" });
-
-const day = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" });
 
 export default async function AccountPage() {
   const user = await requireUser();
@@ -29,6 +28,8 @@ export default async function AccountPage() {
       .orderBy(desc(sessions.lastSeenAt)),
   ]);
 
+  const closedStatus = active ? undefined : await lastPurchaseStatus(getDb(), user.email);
+
   return (
     <StudentShell current="cuenta">
       <div className="wrap narrow account">
@@ -38,7 +39,9 @@ export default async function AccountPage() {
           <section className="panel warning" role="alert">
             <h2>Tu acceso está cerrado</h2>
             <p>
-              Tu pago se ha devuelto o está en disputa con el banco, por eso no puedes ver las clases.
+              {closedStatus === "disputed"
+                ? "Tu banco ha abierto una disputa por el pago. Hasta que se resuelva no puedes ver las clases."
+                : "Te hemos devuelto el dinero, así que ya no puedes ver las clases."}
               {site.contactEmail && ` Si es un error, escríbeme a ${site.contactEmail}.`}
             </p>
           </section>
@@ -95,9 +98,9 @@ export default async function AccountPage() {
 function refundLabel(refund: RefundStatus): string {
   switch (refund.state) {
     case "available":
-      return `Puedes pedirlo hasta el ${day.format(refund.until)}, mientras no empieces ninguna clase`;
+      return `Puedes pedirlo hasta el ${formatDate(refund.until)}, mientras no empieces ninguna clase`;
     case "waived":
-      return `Ya no puedes pedirlo: empezaste las clases el ${day.format(refund.at)}`;
+      return `Ya no puedes pedirlo: empezaste las clases el ${formatDate(refund.at)}`;
     case "expired":
       return "El plazo de 14 días ya ha pasado";
   }

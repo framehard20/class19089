@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { StudentShell } from "@/components/student-shell";
 import { topics } from "@/content/landing";
+import { getDb } from "@/db";
+import { formatDate } from "@/lib/dates";
+import { refundStatus } from "@/lib/refund";
 import { requireStudent } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Clases", robots: { index: false } };
 
 export default async function ClassesPage() {
   const student = await requireStudent();
+  const refund = await refundStatus(getDb(), student.email);
 
   return (
     <StudentShell current="clases">
@@ -16,9 +20,14 @@ export default async function ClassesPage() {
             Hola, <em>{student.name}</em>
           </h1>
           <p className="lead">
-            Ya estás dentro. Estoy preparando la primera clase y aparecerá aquí en cuanto esté. No tienes que pagar nada
-            más.
+            Soy Mario. Tu acceso ya está abierto, pero todavía no hay clases publicadas: estoy preparando la primera. La
+            verás aquí, sin pagar nada más.
           </p>
+          {refund?.state === "available" && (
+            <p>
+              Tienes hasta el <strong>{formatDate(refund.until)}</strong> para pedir el reembolso.
+            </p>
+          )}
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/3d/animados.webp" alt="Yiltec saluda con una claqueta en la mano" />
