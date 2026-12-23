@@ -12,7 +12,6 @@ export const site = {
   deviceLimit: null as number | null,
   /** Vídeo de presentación: rutas dentro de /public */
   introVideo: null as { src: string; poster: string; captions: string } | null,
-  metricsImage: null as { src: string; alt: string } | null,
   /** Textos legales revisados por la gestoría o un abogado */
   legalReviewed: false,
   /** La primera clase está grabada y subida */

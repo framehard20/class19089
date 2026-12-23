@@ -5,6 +5,8 @@ import { BuyLink } from "@/components/buy-link";
 import { Footer, Pending } from "@/components/footer";
 import { IntroVideo } from "@/components/intro-video";
 import { Loop } from "@/components/loop";
+import { Reel } from "@/components/reel";
+import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
 import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
@@ -94,7 +96,7 @@ export default async function LandingPage() {
               {examples.map((example) => (
                 <figure key={example.name}>
                   {example.video ? (
-                    <video className="media" controls playsInline preload="none" poster={example.video.poster} src={example.video.src} />
+                    <Reel name={example.name} {...example.video} />
                   ) : (
                     <div className="media slot">
                       <Pending>vídeo</Pending>
@@ -111,10 +113,7 @@ export default async function LandingPage() {
               Es lo que pagué por generar cada vídeo con IA, en diciembre de 2026. Ese gasto y Claude van aparte del
               precio.
             </p>
-            {site.metricsImage && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="metrics" src={site.metricsImage.src} alt={site.metricsImage.alt} loading="lazy" />
-            )}
+            <Retention />
           </div>
         </section>
 
