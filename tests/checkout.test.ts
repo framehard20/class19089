@@ -10,7 +10,6 @@ const ready: Site = {
   contactEmail: "x@example.com",
   refundPolicy: "x",
   deviceLimit: 2,
-  photo: "/x.jpg",
   introVideo: { src: "/x.mp4", poster: "/x.jpg", captions: "/x.vtt" },
   legalReviewed: true,
   firstLessonReady: true,
@@ -24,7 +23,7 @@ describe("checkoutProblem", () => {
   });
 
   it("deja probar con claves de prueba aunque falten datos", () => {
-    expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x" }, { ...ready, photo: null })).toBeNull();
+    expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x" }, { ...ready, introVideo: null })).toBeNull();
   });
 
   it("no cobra de verdad hasta que está todo", () => {

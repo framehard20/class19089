@@ -22,7 +22,7 @@ Para probar pagos: usa una clave `sk_test_…` y reenvía los avisos con
 
 ## Dónde se cambia cada cosa
 
-- Precio, contacto, vídeo, foto y políticas: `src/content/site.ts`
+- Precio, contacto, vídeo y políticas: `src/content/site.ts`
 - Textos de las secciones y costes: `src/content/landing.ts`
 - Textos legales: `src/content/legal.ts`
 

@@ -14,7 +14,7 @@ export default async function ThanksPage({ searchParams }: PageProps<"/gracias">
 
   return (
     <>
-      <main className="wrap simple">
+      <main className="simple">
         {purchase?.paid ? (
           <>
             <h1>Gracias, ya está pagado</h1>

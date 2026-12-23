@@ -22,7 +22,7 @@ export default async function LegalPage({ params }: Props) {
   if (!page) notFound();
   return (
     <>
-      <main className="wrap simple">
+      <main className="simple">
         <Link href="/">Volver al inicio</Link>
         <h1>{page.title}</h1>
         <p>

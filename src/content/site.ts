@@ -1,14 +1,13 @@
 /** Datos que faltan se dejan en `null`: la web los marca como pendientes y no se puede vender. */
 export const site = {
   name: "Mario",
-  title: "Aprende lo que yo uso para crear, vender y crecer en internet",
+  title: "Soy Mario. Te enseño a hacer vídeos animados con IA por unos 4\u00a0$",
   description:
-    "Vídeos con IA, webs, analítica, ventas y redes. Clases grabadas por Mario, con números reales. Un solo pago de 20 € y acceso para siempre.",
+    "Clases grabadas por Mario, con sus números reales. Un solo pago de 20 € y acceso para siempre a todo lo que vaya grabando.",
   instagramUser: null as string | null,
   contactEmail: null as string | null,
   refundPolicy: null as string | null,
   deviceLimit: null as number | null,
-  photo: null as string | null,
   /** Vídeo de presentación: rutas dentro de /public */
   introVideo: null as { src: string; poster: string; captions: string } | null,
   metricsImage: null as { src: string; alt: string } | null,
@@ -32,7 +31,6 @@ export function launchBlockers(s: Site = site): string[] {
     [!s.contactEmail, "Correo de contacto"],
     [!s.refundPolicy, "Política de reembolso"],
     [!s.deviceLimit, "Número de dispositivos por alumno"],
-    [!s.photo, "Foto de Mario"],
     [!s.introVideo, "Vídeo de presentación"],
     [!s.legalReviewed, "Textos legales revisados"],
     [!s.firstLessonReady, "Primera clase subida"],
