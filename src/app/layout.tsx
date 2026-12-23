@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap", axes: ["opsz"], varia
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: site.title, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · ${site.title}`, template: `%s · ${site.name}` },
   description: site.description,
   openGraph: { type: "website", locale: "es_ES", siteName: site.name, title: site.title, description: site.description },
   twitter: { card: "summary_large_image" },
