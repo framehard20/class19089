@@ -15,7 +15,7 @@ export default async function SignUpPage() {
       <p>
         Usa <strong>el mismo correo con el que pagaste</strong>. Te enviaremos un código para comprobar que es tuyo.
       </p>
-      <AccountForm action={signUp} fields={["name", "email", "signupPassword"]} submit="Continuar" />
+      <AccountForm action={signUp} fields={["name", "email", "signupPassword"]} submit="Enviarme el código" />
       <p>
         ¿Ya tienes cuenta? <Link href="/entrar">Inicia sesión</Link>
       </p>

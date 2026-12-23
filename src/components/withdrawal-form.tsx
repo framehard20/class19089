@@ -1,11 +1,20 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 import { submitWithdrawal } from "@/app/(acceso)/desistir/actions";
 import { EmailField, Field } from "@/components/account-form";
 import { WITHDRAW_CONFIRM_LABEL } from "@/content/refund";
 
-export function WithdrawalForm({ seller, initial }: { seller: string; initial?: { name: string; email: string } }) {
+export function WithdrawalForm({
+  seller,
+  initial,
+  children,
+}: {
+  seller: string;
+  initial?: { name: string; email: string };
+  /** La regla del reembolso. Ya no hace falta después de confirmar. */
+  children: ReactNode;
+}) {
   const [state, action, pending] = useActionState(submitWithdrawal, { values: initial });
   const { review, done } = state;
 
@@ -20,12 +29,14 @@ export function WithdrawalForm({ seller, initial }: { seller: string; initial?: 
             ? "Te hemos enviado el acuse de recibo por correo, con la respuesta sobre tu reembolso."
             : "No hemos podido enviarte el acuse por correo. Tu petición sí está guardada: haz una captura de esta página."}
         </p>
+        <p>Si está dentro del plazo, te devolveré el dinero en 14 días como máximo, al mismo método con el que pagaste.</p>
       </div>
     );
   }
 
   return (
     <form action={action} className="account-form">
+      {children}
       {review ? (
         <>
           <p className="declaration">

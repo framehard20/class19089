@@ -30,7 +30,7 @@ export default async function StartPage({ searchParams }: PageProps<"/clases/emp
           <h2>Si empiezas, pierdes el reembolso</h2>
           <p>
             Ahora mismo puedes pedir que te devuelva el dinero hasta el <strong>{formatDate(refund.until)}</strong>. En cuanto abras esta
-            clase, ya no podrás.
+            clase, ya no podrás. Si algo no funciona, conservas tus derechos como consumidor.
           </p>
           {withdrawnAt && (
             <p>
