@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import { hasAccess } from "./access";
 import { CHALLENGE_MINUTES, SESSION_DAYS, findSession, type Client } from "./accounts";
 import { siteUrl } from "./http";
+import { refundStatus } from "./refund";
 
 const secure = () => siteUrl().startsWith("https://");
 /** El prefijo __Host- impide que otro subdominio fije la cookie, pero exige HTTPS. */
@@ -43,6 +44,14 @@ export async function requireStudent() {
   const user = await requireUser();
   if (!(await hasAccess(getDb(), user.email))) redirect("/cuenta");
   return user;
+}
+
+/** Para abrir una clase y cualquier material suyo. Antes de la primera hay que aceptar que se pierde el reembolso. */
+export async function requireLesson(slug: string) {
+  const student = await requireStudent();
+  const refund = await refundStatus(getDb(), student.email);
+  if (refund?.state === "available") redirect(`/clases/empezar?clase=${encodeURIComponent(slug)}`);
+  return student;
 }
 
 export async function getClient(): Promise<Client> {

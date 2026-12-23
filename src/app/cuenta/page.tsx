@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { getDb } from "@/db";
 import { sessions } from "@/db/schema";
 import { hasAccess } from "@/lib/access";
+import { refundStatus, type RefundStatus } from "@/lib/refund";
 import { requireUser } from "@/lib/session";
 import { closeSession, updatePassword } from "./actions";
 
@@ -14,10 +15,13 @@ export const metadata: Metadata = { title: "Mi cuenta", robots: { index: false }
 
 const date = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Madrid" });
 
+const day = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" });
+
 export default async function AccountPage() {
   const user = await requireUser();
-  const [active, open] = await Promise.all([
+  const [active, refund, open] = await Promise.all([
     hasAccess(getDb(), user.email),
+    refundStatus(getDb(), user.email),
     getDb()
       .select()
       .from(sessions)
@@ -47,6 +51,12 @@ export default async function AccountPage() {
             <dd>{user.name}</dd>
             <dt>Correo</dt>
             <dd>{user.email}</dd>
+            {refund && (
+              <>
+                <dt>Reembolso</dt>
+                <dd>{refundLabel(refund)}</dd>
+              </>
+            )}
           </dl>
         </section>
 
@@ -80,6 +90,17 @@ export default async function AccountPage() {
       </div>
     </StudentShell>
   );
+}
+
+function refundLabel(refund: RefundStatus): string {
+  switch (refund.state) {
+    case "available":
+      return `Puedes pedirlo hasta el ${day.format(refund.until)}, mientras no empieces ninguna clase`;
+    case "waived":
+      return `Ya no puedes pedirlo: empezaste las clases el ${day.format(refund.at)}`;
+    case "expired":
+      return "El plazo de 14 días ya ha pasado";
+  }
 }
 
 function deviceName(userAgent: string | null): string {

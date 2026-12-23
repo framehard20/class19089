@@ -15,6 +15,10 @@ export const purchases = pgTable(
     status: purchaseStatus("status").notNull().default("paid"),
     /** Cuándo salió el correo con el enlace de registro */
     welcomeSentAt: timestamp("welcome_sent_at", { withTimezone: true }),
+    /** Cuándo aceptó perder el reembolso para empezar las clases. Solo se guarda si salió el correo que lo confirma. */
+    refundWaivedAt: timestamp("refund_waived_at", { withTimezone: true }),
+    /** Texto exacto que aceptó, como prueba */
+    refundWaiverText: text("refund_waiver_text"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

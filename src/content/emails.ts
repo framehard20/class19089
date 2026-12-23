@@ -1,3 +1,4 @@
+import { REFUND_RULE, REFUND_WAIVER } from "./refund";
 import { site } from "./site";
 
 export type EmailContent = { subject: string; text: string; html: string };
@@ -11,6 +12,7 @@ export function welcomeEmail(siteUrl: string, email: string): EmailContent {
     paragraphs: [
       "Gracias por entrar. Tu pago está confirmado.",
       `Solo falta crear tu cuenta. Usa este mismo correo, ${email}: es el que tiene la compra.`,
+      REFUND_RULE,
     ],
     button: { label: "Crear mi cuenta", url: withEmail(`${siteUrl}/registro`, email) },
   });
@@ -24,6 +26,19 @@ export function alreadyRegisteredEmail(siteUrl: string, email: string): EmailCon
       "Si no has sido tú, no hagas nada. Tu cuenta sigue igual.",
     ],
     button: { label: "Iniciar sesión", url: withEmail(`${siteUrl}/entrar`, email) },
+  });
+}
+
+/** Confirmación que exige la ley para que la renuncia valga. El alumno tiene que poder conservarla. */
+export function refundWaivedEmail(acceptedAt: Date): EmailContent {
+  return compose({
+    subject: "Has empezado las clases: ya no hay reembolso",
+    paragraphs: [
+      `El ${formatDateTime(acceptedAt)} aceptaste este aviso:`,
+      `«${REFUND_WAIVER}»`,
+      "Desde ese momento ya no puedes pedir el reembolso. Tu acceso a las clases es para siempre.",
+    ],
+    footer: "Guarda este correo: es la confirmación de lo que aceptaste.",
   });
 }
 
@@ -62,6 +77,9 @@ ${footer ? p(footer, "color:#6b4a41;font-size:15px") : ""}
 </div></body></html>`;
   return { subject, text, html };
 }
+
+const formatDateTime = (date: Date) =>
+  new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Madrid" }).format(date);
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

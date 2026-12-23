@@ -45,6 +45,16 @@ Avisos que hay que activar en Stripe: `checkout.session.completed`, `checkout.se
 
 Toda página o acción con contenido de pago tiene que llamar a `requireStudent()` (`src/lib/session.ts`).
 
+Toda clase, y cualquier vídeo, texto o descarga suya, tiene que llamar a `requireLesson(slug)`. Durante los 14 días de
+reembolso, la primera vez lleva a `/clases/empezar`: el alumno acepta que pierde el reembolso, recibe un correo que lo
+confirma y entonces se abre la clase. La fecha y el texto aceptado quedan en la compra. Para saber quién conserva el
+reembolso:
+
+```sql
+select email, created_at, refund_waived_at from purchases
+where status = 'paid' and refund_waived_at is null and created_at > now() - interval '15 days';
+```
+
 Los correos salen por Resend (`RESEND_API_KEY` y `EMAIL_FROM`). En desarrollo, sin esos valores, aparecen en la consola.
 
 Si alguien pagó con un correo equivocado, se corrige en la compra (en minúsculas) y ya puede registrarse:

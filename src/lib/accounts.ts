@@ -18,7 +18,7 @@ const AUDIT_DAYS = 365;
 
 /** Quién hace la petición, para los límites y el registro de actividad */
 export type Client = { ip: string; userAgent: string | null };
-type AuditType = "signup" | "login" | "login_failed" | "password_reset" | "password_changed" | "logout" | "session_closed";
+type AuditType = "signup" | "login" | "login_failed" | "password_reset" | "password_changed" | "logout" | "session_closed" | "refund_waived";
 type Purpose = (typeof emailChallenges.$inferSelect)["purpose"];
 
 const inMinutes = (minutes: number) => new Date(Date.now() + minutes * MINUTE);
