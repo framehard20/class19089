@@ -181,11 +181,21 @@ h2 em {
 }
 
 .brand {
-  padding: 10px 0;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+
+/* El logo encendido: solo sobre fondo oscuro */
+.nav .logo {
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgb(255 82 26 / 0.75));
 }
 
 .nav-links {

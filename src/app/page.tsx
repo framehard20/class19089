@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { Brand } from "@/components/brand";
 import { BuyForm } from "@/components/buy-form";
 import { BuyLink } from "@/components/buy-link";
 import { Footer, Pending } from "@/components/footer";
@@ -20,7 +21,7 @@ export default async function LandingPage() {
       <header className="nav">
         <div className="wrap nav-row">
           <a href="#inicio" className="brand">
-            {site.name}
+            <Brand />
           </a>
           <nav aria-label="Principal" className="nav-links">
             <a href="#pruebas">Vídeos</a>
@@ -67,8 +68,8 @@ export default async function LandingPage() {
                 también lo que me ha fallado.
               </p>
               <p className="lead">
-                Yiltec es el robot. Se llama como la primera comunidad que creé, hace cuatro años, justo antes de empezar
-                la carrera. Con ella empecé a emprender.
+                Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi vida
+                y quería que otros cambiaran la suya.
               </p>
               <Instagram />
             </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { site } from "@/content/site";
+import { Brand } from "@/components/brand";
 import "../alumnos.css";
 
 export const metadata: Metadata = { robots: { index: false } };
@@ -16,7 +16,7 @@ export default async function AccessLayout({ children }: LayoutProps<"/">) {
       <img className="access-scene" src="/3d/animados.webp" alt="" />
       <div className="access-panel">
         <Link href="/" className="brand">
-          {site.name}
+          <Brand />
         </Link>
         <div className="access-card">{children}</div>
       </div>

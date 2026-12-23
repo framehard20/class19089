@@ -40,7 +40,7 @@ export function checkoutParams(
           unit_amount: PRICE_CENTS,
           tax_behavior: "inclusive",
           product_data: {
-            name: "Acceso de por vida a todas las clases de Mario",
+            name: `Acceso de por vida a todas las clases de ${site.name}`,
             description: "Pago único. Incluye las secciones de hoy y las que vengan.",
           },
         },

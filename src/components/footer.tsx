@@ -1,3 +1,4 @@
+import { Brand } from "@/components/brand";
 import { legalPages } from "@/content/legal";
 import { WITHDRAW_LABEL } from "@/content/refund";
 import { site } from "@/content/site";
@@ -6,9 +7,8 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-row">
-        <span>
-          {site.name} · {site.contactEmail ?? <Pending>correo de contacto</Pending>}
-        </span>
+        <Brand light />
+        <span>{site.contactEmail ?? <Pending>correo de contacto</Pending>}</span>
         <nav aria-label="Legal">
           <a href="/desistir">{WITHDRAW_LABEL}</a>
           {legalPages.map((page) => (
