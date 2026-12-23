@@ -179,9 +179,10 @@ export default async function LandingPage() {
                 personal y no se puede compartir.
               </Question>
               <Question title="¿Puedo pedir un reembolso?">
-                {site.refundPolicy ?? <Pending>política de reembolso</Pending>} Me escribes a{" "}
-                {site.contactEmail ?? <Pending>correo de contacto</Pending>} desde el correo de la compra y te devuelvo los{" "}
-                {PRICE_LABEL}. Al hacerlo pierdes el acceso.
+                {site.refundPolicy ?? <Pending>política de reembolso</Pending>} Entrar en
+                tu cuenta sin abrir ninguna clase no te lo quita. Para pedirlo, escríbeme a{" "}
+                {site.contactEmail ?? <Pending>correo de contacto</Pending>} desde el correo de la compra. Al devolverte los{" "}
+                {PRICE_LABEL} se cierra tu acceso.
               </Question>
               <Question title="¿Y si me equivoco de correo al pagar?">
                 Escríbeme a {site.contactEmail ?? <Pending>correo de contacto</Pending>} con el recibo de Stripe y lo

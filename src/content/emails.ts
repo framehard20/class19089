@@ -1,4 +1,4 @@
-import { REFUND_RULE, REFUND_WAIVER } from "./refund";
+import { REFUND_WAIVER } from "./refund";
 import { site } from "./site";
 
 export type EmailContent = { subject: string; text: string; html: string };
@@ -12,7 +12,7 @@ export function welcomeEmail(siteUrl: string, email: string): EmailContent {
     paragraphs: [
       "Gracias por entrar. Tu pago está confirmado.",
       `Solo falta crear tu cuenta. Usa este mismo correo, ${email}: es el que tiene la compra.`,
-      REFUND_RULE,
+      ...(site.refundPolicy ? [site.refundPolicy] : []),
     ],
     button: { label: "Crear mi cuenta", url: withEmail(`${siteUrl}/registro`, email) },
   });

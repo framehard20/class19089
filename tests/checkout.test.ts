@@ -41,6 +41,7 @@ it("la sesión de pago cobra 20 € con IVA incluido y guarda el origen", () => 
   expect(params.mode).toBe("payment");
   expect(params.line_items?.[0].price_data).toMatchObject({ currency: "eur", unit_amount: 2000, tax_behavior: "inclusive" });
   expect(params.metadata).toMatchObject({ utmSource: "instagram" });
+  expect(params.custom_text?.submit).toMatchObject({ message: expect.stringContaining("14 días") });
   expect(params.success_url).toBe("https://example.com/gracias?session_id={CHECKOUT_SESSION_ID}");
 });
 
