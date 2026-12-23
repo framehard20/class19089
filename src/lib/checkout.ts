@@ -53,7 +53,9 @@ export function checkoutParams(
     invoice_creation: { enabled: true },
     custom_text: {
       submit: {
-        message: "Usa tu propio correo: es el mismo con el que crearás tu cuenta para entrar a las clases.",
+        message: ["Usa tu propio correo: es el mismo con el que crearás tu cuenta para entrar a las clases.", site.refundPolicy]
+          .filter(Boolean)
+          .join(" "),
       },
     },
     metadata,

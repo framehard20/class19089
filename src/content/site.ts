@@ -6,7 +6,9 @@ export const site = {
     "Mario, estudiante de 4º de Ingeniería del Software, enseña vídeos con IA, webs, edición y lo que ha aplicado de su carrera. Un solo pago de 20 € y todo lo que añada después, incluido.",
   instagramUser: null as string | null,
   contactEmail: null as string | null,
-  refundPolicy: "Tienes 14 días para pedir el reembolso, sin preguntas." as string | null,
+  refundPolicy:
+    ("Tienes 14 días para pedir el reembolso, sin preguntas. " +
+      "Lo pierdes al empezar tu primera clase, y te avisamos antes de que la abras.") as string | null,
   deviceLimit: null as number | null,
   /** Vídeo de presentación: rutas dentro de /public */
   introVideo: null as { src: string; poster: string; captions: string } | null,
