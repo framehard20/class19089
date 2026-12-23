@@ -1,0 +1,16 @@
+import { userAgent } from "next/server";
+import { getDb } from "@/db";
+import { clientEventSchema, recordEvent } from "@/lib/funnel";
+import { isSameOrigin, readSmallJson } from "@/lib/http";
+
+export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return new Response(null, { status: 403 });
+  const parsed = clientEventSchema.safeParse(await readSmallJson(request));
+  if (!parsed.success) return new Response(null, { status: 400 });
+
+  if (userAgent(request).isBot || !process.env.DATABASE_URL) return new Response(null, { status: 204 });
+
+  const { type, ...attribution } = parsed.data;
+  await recordEvent(getDb(), type, attribution);
+  return new Response(null, { status: 204 });
+}
