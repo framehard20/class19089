@@ -549,15 +549,12 @@ h2 em {
   cursor: pointer;
 }
 
-.reel img {
-  height: auto;
-}
-
+/* Altavoz tachado: se ve sin sonido y al tocar se oye */
 .reel svg {
   position: absolute;
-  inset: 0;
-  width: clamp(40px, 26%, 64px);
-  margin: auto;
+  right: 8px;
+  bottom: 8px;
+  width: 30px;
 }
 
 .reel-dialog {
