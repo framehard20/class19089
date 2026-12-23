@@ -106,3 +106,23 @@ export const auditLog = pgTable(
   },
   (t) => [index("audit_log_user_created_idx").on(t.userId, t.createdAt)],
 );
+
+export const withdrawalOutcome = pgEnum("withdrawal_outcome", ["accepted", "waived", "expired", "not_found"]);
+
+/** Declaraciones de desistimiento, tal como llegaron. Que sea `accepted` no devuelve el dinero: lo hace Mario en Stripe. */
+export const withdrawals = pgTable(
+  "withdrawals",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    purchaseId: uuid("purchase_id").references(() => purchases.id),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    outcome: withdrawalOutcome("outcome").notNull(),
+    /** Cuándo salió el acuse de recibo */
+    acknowledgedAt: timestamp("acknowledged_at", { withTimezone: true }),
+    /** El alumno la retiró al empezar una clase */
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("withdrawals_purchase_idx").on(t.purchaseId)],
+);

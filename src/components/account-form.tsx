@@ -83,16 +83,16 @@ function NewPassword({ label, name }: { label: string; name: string }) {
 }
 
 /** El enlace de nuestros correos trae el correo tras la almohadilla, para no tener que escribirlo. */
-function EmailField({ defaultValue }: { defaultValue?: string }) {
+export function EmailField({ label = "Correo", defaultValue }: { label?: string; defaultValue?: string }) {
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const fromLink = new URLSearchParams(window.location.hash.slice(1)).get("correo");
     if (fromLink && input.current && !input.current.value) input.current.value = fromLink;
   }, []);
-  return <Field ref={input} label="Correo" name="email" type="email" autoComplete="email" maxLength={254} defaultValue={defaultValue} />;
+  return <Field ref={input} label={label} name="email" type="email" autoComplete="email" maxLength={254} defaultValue={defaultValue} />;
 }
 
-function Field({ label, hint, ...input }: { label: string; hint?: string } & React.ComponentProps<"input">) {
+export function Field({ label, hint, ...input }: { label: string; hint?: string } & React.ComponentProps<"input">) {
   return (
     <label className="field">
       <span>{label}</span>

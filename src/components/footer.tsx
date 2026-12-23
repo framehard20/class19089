@@ -1,4 +1,5 @@
 import { legalPages } from "@/content/legal";
+import { WITHDRAW_LABEL } from "@/content/refund";
 import { site } from "@/content/site";
 
 export function Footer() {
@@ -9,6 +10,7 @@ export function Footer() {
           {site.name} · {site.contactEmail ?? <Pending>correo de contacto</Pending>}
         </span>
         <nav aria-label="Legal">
+          <a href="/desistir">{WITHDRAW_LABEL}</a>
           {legalPages.map((page) => (
             <a key={page.slug} href={`/legal/${page.slug}`}>
               {page.title}

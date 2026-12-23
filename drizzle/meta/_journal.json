@@ -29,6 +29,13 @@
       "when": 1798018318041,
       "tag": "0003_renuncia_reembolso",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798018759177,
+      "tag": "0004_desistimiento",
+      "breakpoints": true
     }
   ]
 }

@@ -19,7 +19,7 @@ export async function startLessons(_: FormState, form: FormData): Promise<FormSt
   const refund = await refundStatus(getDb(), student.email);
   if (refund?.state === "available") {
     try {
-      const waived = await waiveRefund(getDb(), sendEmail, student.email);
+      const waived = await waiveRefund(getDb(), sendEmail, student.email, { notify: site.contactEmail });
       if (waived) await audit(getDb(), "refund_waived", student.userId, await getClient());
     } catch (error) {
       console.error("No se pudo confirmar la renuncia al reembolso", error);
