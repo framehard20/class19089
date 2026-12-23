@@ -7,7 +7,8 @@ export const site = {
   instagramUser: null as string | null,
   contactEmail: null as string | null,
   refundPolicy: "Tienes 14 días para pedir el reembolso, sin preguntas." as string | null,
-  deviceLimit: null as number | null,
+  /** Sesiones abiertas a la vez por alumno. La siguiente cierra la que lleve más sin usarse. */
+  deviceLimit: 2 as number | null,
   /** Vídeo de presentación: rutas dentro de /public */
   introVideo: null as { src: string; poster: string; captions: string } | null,
   metricsImage: null as { src: string; alt: string } | null,
