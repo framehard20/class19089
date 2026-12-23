@@ -13,7 +13,7 @@ export function StartLessonsForm({ slug, waiver }: { slug: string; waiver: strin
         <span>{waiver}</span>
       </label>
       <button className="button wide" type="submit" disabled={pending}>
-        {pending ? "Un momento…" : "Empezar la clase y perder el reembolso"}
+        {pending ? "Un momento…" : "Aceptar y empezar la clase"}
       </button>
       <p role="status" className="form-message error">
         {state.error}

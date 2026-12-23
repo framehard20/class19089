@@ -89,6 +89,20 @@
   font-weight: 400;
 }
 
+.consent {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
 .form-message:empty {
   display: none;
 }
