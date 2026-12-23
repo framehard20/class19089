@@ -80,7 +80,6 @@ export default async function LandingPage() {
             name="monedas"
             className="render monedas"
             alt="Yiltec lleva 36 de las 40 monedas al montón de lo que me ahorro y deja 4 en el de lo que me cuesta"
-            toggle
           >
             <span className="coin-label">Lo que me cuesta</span>
             <span className="coin-label saved">Lo que me ahorro</span>

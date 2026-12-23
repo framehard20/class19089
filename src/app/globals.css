@@ -331,6 +331,19 @@ h2 em {
   aspect-ratio: 16 / 9;
 }
 
+/* El vídeo se desvanece por los bordes: la imagen de debajo no debe asomar */
+.render:has(video.on) img {
+  opacity: 0;
+  transition: opacity 0s 0.4s;
+}
+
+.render .loop-toggle {
+  top: 16%;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+}
+
 .render :is(img, video) {
   mask-image: linear-gradient(transparent, #000 18%, #000 88%, transparent);
 }
@@ -354,7 +367,7 @@ h2 em {
 /* Debajo de cada montón: a la izquierda lo que cuesta, a la derecha lo que se ahorra */
 .coin-label {
   position: absolute;
-  bottom: 0;
+  bottom: -12px;
   left: 20px;
   font-size: clamp(16px, 2vw, 28px);
   font-weight: 700;
@@ -368,7 +381,7 @@ h2 em {
 }
 
 .monedas + .scene-text {
-  margin-top: 20px;
+  margin-top: 40px;
 }
 
 .topics {
@@ -737,7 +750,7 @@ h2 em {
   }
 
   .monedas + .scene-text {
-    margin-top: 16px;
+    margin-top: 28px;
   }
 
   .buy .wrap {
