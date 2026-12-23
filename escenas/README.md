@@ -20,6 +20,8 @@ python3 animar.py monedas cartel 96 salida/cartel_monedas 1.6  # la imagen fija
 python3 bucles.py monedas      # crea el .mp4 y el .webp en public/3d
 ```
 
+La portada, `monedas`, `precio` y `animados` llevan ahora a Mario junto a Yiltec y no salen de estos scripts: si se lanza `publicar.py` o `bucles.py` con esos nombres, se pierde la versión nueva.
+
 El logo sale de `logo.py`: el letrero encendido, solo con los ojos o apagado, y la foto de perfil.
 
 ```bash

@@ -52,7 +52,7 @@ export default async function LandingPage() {
             name="portada-movil"
             wide="portada-ancha"
             className="hero-media"
-            alt="Yiltec, un robot con sudadera y capucha, sale de un móvil gigante y saluda"
+            alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante"
             priority
             toggle
           />
@@ -82,7 +82,7 @@ export default async function LandingPage() {
           <Loop
             name="monedas"
             className="render monedas"
-            alt="Yiltec lleva 36 de las 40 monedas al montón de lo que me ahorro y deja 4 en el de lo que me cuesta"
+            alt="Mario mira asustado 40 monedas. Yiltec se lleva 36 al montón de lo que me ahorro, quedan 4 en el de lo que me cuesta y Mario respira aliviado"
           >
             <span className="coin-label">Lo que me cuesta</span>
             <span className="coin-label saved">Lo que me ahorro</span>
@@ -144,7 +144,7 @@ export default async function LandingPage() {
           <Loop
             name="precio"
             className="render precio"
-            alt="Yiltec pasea por encima de un 20 € gigante y se sienta a saludar"
+            alt="Mario saluda contento encima del símbolo del euro de un 20 € gigante, con Yiltec sentado en el 2 moviendo las piernas"
             toggle
           />
           <div className="wrap">
