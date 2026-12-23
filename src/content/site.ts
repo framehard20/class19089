@@ -1,6 +1,6 @@
 /** Datos que faltan se dejan en `null`: la web los marca como pendientes y no se puede vender. */
 export const site = {
-  name: "Mario",
+  name: "YILTEC",
   title: "Te enseño todo lo que me ha funcionado. 20\u00a0€, para siempre.",
   description:
     "Mario, estudiante de 4º de Ingeniería del Software, enseña vídeos con IA, webs, edición y lo que ha aplicado de su carrera. Un solo pago de 20 € y todo lo que añada después, incluido.",
