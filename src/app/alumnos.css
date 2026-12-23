@@ -149,9 +149,13 @@
   background: rgb(28 3 2 / 0.94);
 }
 
+.student-nav .logo {
+  height: clamp(18px, 6.4vw, 28px);
+}
+
 .student-nav nav {
   display: flex;
-  gap: clamp(14px, 4vw, 32px);
+  gap: clamp(10px, 3.4vw, 32px);
 }
 
 .student-nav nav :is(a, button) {

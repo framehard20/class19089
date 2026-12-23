@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { Brand } from "@/components/brand";
 import { logOut } from "@/app/cuenta/actions";
-import { site } from "@/content/site";
 import "@/app/alumnos.css";
 
 export function StudentShell({ current, children }: { current: "clases" | "cuenta"; children: React.ReactNode }) {
@@ -14,7 +14,7 @@ export function StudentShell({ current, children }: { current: "clases" | "cuent
       <header className="student-nav">
         <div className="wrap nav-row">
           <Link href="/clases" className="brand">
-            {site.name}
+            <Brand />
           </Link>
           <nav aria-label="Alumnos">
             {link("/clases", "Clases")}
