@@ -367,7 +367,7 @@ h2 em {
 /* Debajo de cada montón: a la izquierda lo que cuesta, a la derecha lo que se ahorra */
 .coin-label {
   position: absolute;
-  bottom: 0;
+  bottom: -12px;
   left: 20px;
   font-size: clamp(16px, 2vw, 28px);
   font-weight: 700;
@@ -381,7 +381,7 @@ h2 em {
 }
 
 .monedas + .scene-text {
-  margin-top: 20px;
+  margin-top: 40px;
 }
 
 .topics {
@@ -750,7 +750,7 @@ h2 em {
   }
 
   .monedas + .scene-text {
-    margin-top: 16px;
+    margin-top: 28px;
   }
 
   .buy .wrap {
