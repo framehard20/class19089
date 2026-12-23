@@ -35,12 +35,13 @@ export default async function LandingPage() {
         <section className="hero">
           <div className="wrap hero-text">
             <h1>
-              Aprende a crear vídeos y webs con IA.
+              Te enseño todo lo que me ha funcionado.
               <br />
               <em>{PRICE_LABEL}, para siempre</em>
             </h1>
             <p className="lead">
-              Soy Mario, estudio 4º de Ingeniería del Software. Te enseño paso a paso lo que he probado yo.
+              Soy Mario, estudio 4º de Ingeniería del Software. Vídeos con IA, webs, edición y lo que he aplicado de la
+              carrera, paso a paso.
             </p>
             <BuyLink>{BUY}</BuyLink>
           </div>
@@ -53,13 +54,14 @@ export default async function LandingPage() {
               {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
             </div>
             <div className="stack">
-              <h2>Las clases te las doy yo</h2>
+              <h2>Te lo explicamos Yiltec y yo</h2>
               <p className="lead">
-                He creado tres webs y una cuarta que mide las visitas de las otras tres. Me ves a mí y ves mi pantalla,
-                con lo que funciona y lo que me ha fallado.
+                He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero,
+                también lo que me ha fallado.
               </p>
               <p className="lead">
-                He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero.
+                Yiltec es el robot. Se llama como la primera comunidad que creé, hace cuatro años, justo antes de empezar
+                la carrera. Con ella empecé a emprender.
               </p>
               <Instagram />
             </div>
@@ -67,7 +69,7 @@ export default async function LandingPage() {
         </section>
 
         <section className="scene" id="pruebas">
-          <Render name="monedas" alt="Una montaña de 40 monedas frente a un montoncito de 4, que señala el personaje" />
+          <Render name="monedas" alt="Una montaña de 40 monedas frente a un montoncito de 4, que señala Yiltec" />
           <div className="wrap scene-text">
             <h2>
               Mi primer vídeo me costó 40&nbsp;$. Ahora, unos <em>4&nbsp;$</em>
@@ -84,15 +86,15 @@ export default async function LandingPage() {
                     </div>
                   )}
                   <figcaption>
-                    {example.cost ? <strong>{example.cost}</strong> : <Pending>coste</Pending>}
+                    <strong>{example.cost}</strong>
                     {example.name}
                   </figcaption>
                 </figure>
               ))}
             </div>
             <p className="fine">
-              Es lo que pagué por generar cada vídeo en fal.ai, en diciembre de 2026. Esa herramienta y Claude se pagan
-              aparte.
+              Es lo que pagué por generar cada vídeo con IA, en diciembre de 2026. Ese gasto y Claude van aparte del
+              precio.
             </p>
             {site.metricsImage && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -126,7 +128,7 @@ export default async function LandingPage() {
         </section>
 
         <section className="scene buy" id="precio">
-          <Render name="precio" alt="El personaje saluda sentado encima de un 20 € gigante" />
+          <Render name="precio" alt="Yiltec saluda sentado encima de un 20 € gigante" />
           <div className="wrap">
             <div className="price-card">
               <h2>{PRICE_LABEL}, una sola vez</h2>
@@ -148,8 +150,8 @@ export default async function LandingPage() {
                 No. Empiezo por los vídeos animados con IA y voy añadiendo el resto. Lo nuevo no se paga aparte.
               </Question>
               <Question title="¿Qué necesito para hacer los vídeos?">
-                Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en fal.ai.
-                Con 10&nbsp;$ tienes para dos vídeos y algún fallo.
+                Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en la IA que
+                genera los clips, que te enseño en la primera clase. Con 10&nbsp;$ tienes para dos vídeos y algún fallo.
               </Question>
               <Question title="¿Necesito saber programar o editar?">
                 Para los vídeos animados, no. Claude escribe el guion, genera los clips y puede montarlos.

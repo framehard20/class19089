@@ -1,9 +1,9 @@
 /** Datos que faltan se dejan en `null`: la web los marca como pendientes y no se puede vender. */
 export const site = {
   name: "Mario",
-  title: "Aprende a crear vídeos y webs con IA. 20\u00a0€, para siempre.",
+  title: "Te enseño todo lo que me ha funcionado. 20\u00a0€, para siempre.",
   description:
-    "Formación online de Mario, estudiante de 4º de Ingeniería del Software: vídeos con IA, edición, webs y métricas. Un solo pago de 20 € y todo lo que añada después, incluido.",
+    "Mario, estudiante de 4º de Ingeniería del Software, enseña vídeos con IA, webs, edición y lo que ha aplicado de su carrera. Un solo pago de 20 € y todo lo que añada después, incluido.",
   instagramUser: null as string | null,
   contactEmail: null as string | null,
   refundPolicy: null as string | null,

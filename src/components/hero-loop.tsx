@@ -36,7 +36,7 @@ export function HeroLoop() {
         <source media={WIDE} srcSet="/3d/portada-ancha.webp" />
         <img
           src="/3d/portada-movil.webp"
-          alt="Personaje 3D con sudadera y capucha que sale de un móvil gigante y saluda"
+          alt="Yiltec, un robot con sudadera y capucha, sale de un móvil gigante y saluda"
           fetchPriority="high"
         />
       </picture>

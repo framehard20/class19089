@@ -61,12 +61,12 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(41px, 4.5vw, 76px);
+  font-size: clamp(30px, 10.4vw, 41px);
   max-width: 16ch;
 }
 
 h2 {
-  font-size: clamp(36px, 5.4vw, 72px);
+  font-size: clamp(28px, 9.2vw, 36px);
   max-width: 16ch;
 }
 
@@ -121,7 +121,6 @@ h1 em,
 h2 em {
   color: var(--glow);
   font-style: normal;
-  white-space: nowrap;
 }
 
 /* Botones */
@@ -644,8 +643,16 @@ h2 em {
 }
 
 @media (min-width: 900px) {
+  h1 {
+    font-size: clamp(40px, 4.1vw, 70px);
+  }
+
+  h2 {
+    font-size: clamp(44px, 5.4vw, 72px);
+  }
+
   .topics {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-top: 56px;
   }
@@ -656,29 +663,17 @@ h2 em {
     align-items: start;
   }
 
-  .topics li:first-child {
-    grid-row: span 2;
-    grid-template-rows: 1fr auto;
-  }
-
+  .topics img,
   .topics li:first-child img {
-    aspect-ratio: auto;
-  }
-
-  .topics li:not(:first-child) img {
     aspect-ratio: 4 / 3;
   }
 
-  .topics li:first-child h3 {
-    font-size: 34px;
+  .topics li > div {
+    padding: 22px 26px 28px;
   }
 
-  .topics li:first-child p {
-    font-size: 18px;
-  }
-
-  .topics li:first-child > div {
-    padding: 26px 30px 32px;
+  .topics h3 {
+    font-size: 25px;
   }
 
   .hero {
@@ -694,6 +689,10 @@ h2 em {
 
   .hero h1 {
     max-width: 10.5ch;
+  }
+
+  .hero h1 em {
+    white-space: nowrap;
   }
 
   .hero .lead {
