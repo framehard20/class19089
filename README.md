@@ -26,7 +26,8 @@ Para probar pagos: usa una clave `sk_test_…` y reenvía los avisos con
 - Textos de las secciones y costes: `src/content/landing.ts`
 - Textos legales: `src/content/legal.ts`
 
-Un dato a `null` sale marcado como «Pendiente». Con claves reales de Stripe, la compra queda cerrada mientras falte alguno.
+Un dato a `null` no sale en la web: `npm run check:launch` dice cuáles faltan. Mientras falte alguno, la compra con
+claves reales queda cerrada y los buscadores no indexan la web.
 
 ## Cómo funciona la compra
 
@@ -38,6 +39,16 @@ Avisos que hay que activar en Stripe: `checkout.session.completed`, `checkout.se
 `charge.refunded`, `charge.dispute.created` y `charge.dispute.closed`.
 
 Falta por construir: el correo tras el pago, el registro con código y el área de alumnos.
+
+## Publicarla (Vercel)
+
+- **Rama `main`:** cada cambio se publica solo. `vercel-build` aplica antes las migraciones de la base de datos.
+- **Variables de producción:** `DATABASE_URL` y, al abrir la venta, `STRIPE_SECRET_KEY` y `STRIPE_WEBHOOK_SECRET` reales.
+  `SITE_URL` solo hace falta con dominio propio; sin ella se usa la dirección que da Vercel.
+- **Claves de prueba de Stripe:** solo en el entorno Preview, con su propia base de datos. La web pública las rechaza,
+  porque cualquiera podría «comprar» con una tarjeta de prueba.
+- **Webhook en Preview:** esas direcciones están protegidas. Para que Stripe llegue, añade a la URL del webhook
+  `?x-vercel-protection-bypass=<secreto>` (se crea en Deployment Protection).
 
 ## Decisiones de seguridad
 

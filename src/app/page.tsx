@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { Brand } from "@/components/brand";
 import { BuyForm } from "@/components/buy-form";
 import { BuyLink } from "@/components/buy-link";
-import { Footer, Pending } from "@/components/footer";
+import { Footer } from "@/components/footer";
 import { IntroVideo } from "@/components/intro-video";
 import { Loop } from "@/components/loop";
 import { Reel } from "@/components/reel";
@@ -10,6 +10,7 @@ import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
 import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
+import { checkoutProblem } from "@/lib/checkout";
 
 const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 
@@ -63,7 +64,7 @@ export default async function LandingPage() {
         <section className="band cream">
           <div className="wrap intro">
             <h2>Te lo explicamos Yiltec y yo</h2>
-            {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
+            {site.introVideo && <IntroVideo {...site.introVideo} />}
             <div className="intro-text">
               <p className="lead">
                 He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero,
@@ -95,13 +96,7 @@ export default async function LandingPage() {
             <div className="examples">
               {examples.map((example) => (
                 <figure key={example.name}>
-                  {example.video ? (
-                    <Reel name={example.name} {...example.video} />
-                  ) : (
-                    <div className="media slot">
-                      <Pending>vídeo</Pending>
-                    </div>
-                  )}
+                  <Reel name={example.name} {...example.video} />
                   <figcaption>
                     <strong>{example.cost}</strong>
                     {example.name}
@@ -155,7 +150,7 @@ export default async function LandingPage() {
                 <li>Las clases que vuelva a grabar cuando algo cambie</li>
                 <li>Sin suscripción. IVA incluido y con factura</li>
               </ul>
-              <BuyForm>{BUY}</BuyForm>
+              <BuyForm open={checkoutProblem() === null}>{BUY}</BuyForm>
             </div>
           </div>
         </section>
@@ -175,19 +170,18 @@ export default async function LandingPage() {
                 Para los vídeos animados, no. Claude escribe el guion, genera los clips y puede montarlos.
               </Question>
               <Question title="¿En cuántos dispositivos puedo verlo?">
-                {site.deviceLimit ? `En ${site.deviceLimit}.` : <Pending>número de dispositivos</Pending>} La cuenta es
-                personal y no se puede compartir.
+                {site.deviceLimit && `En ${site.deviceLimit}. `}La cuenta es personal y no se puede compartir.
               </Question>
               <Question title="¿Puedo pedir un reembolso?">
-                {site.refundPolicy ?? <Pending>política de reembolso</Pending>} Entrar en
-                tu cuenta sin abrir ninguna clase no te lo quita. Para pedirlo, escríbeme a{" "}
-                {site.contactEmail ?? <Pending>correo de contacto</Pending>} desde el correo de la compra. Al devolverte los{" "}
-                {PRICE_LABEL} se cierra tu acceso.
+                {site.refundPolicy} Entrar en tu cuenta sin abrir ninguna clase no te lo quita.{" "}
+                {site.contactEmail && `Para pedirlo, escríbeme a ${site.contactEmail} desde el correo de la compra. `}
+                Al devolverte los {PRICE_LABEL} se cierra tu acceso.
               </Question>
-              <Question title="¿Y si me equivoco de correo al pagar?">
-                Escríbeme a {site.contactEmail ?? <Pending>correo de contacto</Pending>} con el recibo de Stripe y lo
-                cambio por el correcto.
-              </Question>
+              {site.contactEmail && (
+                <Question title="¿Y si me equivoco de correo al pagar?">
+                  Escríbeme a {site.contactEmail} con el recibo de Stripe y lo cambio por el correcto.
+                </Question>
+              )}
             </div>
           </div>
         </section>
@@ -206,20 +200,8 @@ function Question({ title, children }: { title: string; children: React.ReactNod
   );
 }
 
-function VideoPending() {
-  return (
-    <div className="media slot">
-      <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
-        <circle cx="36" cy="36" r="36" fill="#f6eddd" />
-        <path d="M29 22 52 36 29 50Z" fill="#d9300f" />
-      </svg>
-      <Pending>vídeo de presentación</Pending>
-    </div>
-  );
-}
-
 function Instagram() {
-  if (!site.instagramUser) return <Pending>usuario de Instagram</Pending>;
+  if (!site.instagramUser) return null;
   return (
     <a href={`https://www.instagram.com/${site.instagramUser}/`} rel="noopener">
       @{site.instagramUser} en Instagram

@@ -1,5 +1,5 @@
 /** Vídeos de ejemplo, en el orden en que se ven. `cost` es lo pagado a la IA que lo generó. */
-export const examples: { name: string; cost: string; video: { src: string; poster: string } | null }[] = [
+export const examples: { name: string; cost: string; video: { src: string; poster: string } }[] = [
   { name: "Lamborghini Urus", cost: "4,10\u00a0$", video: { src: "/reels/urus.mp4", poster: "/reels/urus.webp" } },
   { name: "El río y la gorra", cost: "3,80\u00a0$", video: { src: "/reels/rio-gorra.mp4", poster: "/reels/rio-gorra.webp" } },
   { name: "El abrigo reflectante", cost: "4,30\u00a0$", video: { src: "/reels/abrigo.mp4", poster: "/reels/abrigo.webp" } },

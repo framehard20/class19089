@@ -13,6 +13,8 @@ export function checkoutProblem(env: Env = process.env, s: Site = site): string 
     if (!env[name]) return `Falta ${name}`;
   }
   const isTestKey = /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY!);
+  // Con una clave de prueba cualquiera "compraría" con una tarjeta de prueba y entraría sin pagar
+  if (isTestKey && env.VERCEL_ENV === "production") return "La web pública no puede usar una clave de prueba de Stripe";
   const blockers = launchBlockers(s);
   if (!isTestKey && blockers.length > 0) return `Falta antes de vender: ${blockers.join(", ")}`;
   return null;

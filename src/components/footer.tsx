@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-row">
         <Brand light />
-        <span>{site.contactEmail ?? <Pending>correo de contacto</Pending>}</span>
+        {site.contactEmail && <span>{site.contactEmail}</span>}
         <nav aria-label="Legal">
           {legalPages.map((page) => (
             <a key={page.slug} href={`/legal/${page.slug}`}>
@@ -19,9 +19,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
-
-/** Dato que falta por parte de Mario. `launchBlockers` impide vender mientras quede alguno. */
-export function Pending({ children }: { children: React.ReactNode }) {
-  return <mark className="pending">Pendiente: {children}</mark>;
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { site, type Site } from "@/content/site";
 import { checkoutParams, checkoutProblem } from "@/lib/checkout";
+import { siteUrl } from "@/lib/site-url";
 import { maskEmail } from "@/lib/mask-email";
 
 const env = { STRIPE_WEBHOOK_SECRET: "whsec_x", DATABASE_URL: "postgres://x" };
@@ -26,6 +27,12 @@ describe("checkoutProblem", () => {
     expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x" }, { ...ready, introVideo: null })).toBeNull();
   });
 
+  it("no acepta claves de prueba en la web pública", () => {
+    const test = { ...env, STRIPE_SECRET_KEY: "sk_test_x" };
+    expect(checkoutProblem({ ...test, VERCEL_ENV: "production" }, ready)).toMatch("clave de prueba");
+    expect(checkoutProblem({ ...test, VERCEL_ENV: "preview" }, ready)).toBeNull();
+  });
+
   it("no cobra de verdad hasta que está todo", () => {
     const live = { ...env, STRIPE_SECRET_KEY: "sk_live_x" };
     expect(checkoutProblem(live, { ...ready, firstLessonReady: false })).toMatch("Primera clase");
@@ -48,4 +55,12 @@ it("la sesión de pago cobra 20 € con IVA incluido y guarda el origen", () => 
 it("oculta el correo", () => {
   expect(maskEmail("maria@gmail.com")).toBe("ma•••@gmail.com");
   expect(maskEmail("a@b.es")).toBe("•••@b.es");
+});
+
+it("deduce la dirección pública en Vercel si no hay dominio propio", () => {
+  const vercel = { VERCEL_URL: "x-abc.vercel.app", VERCEL_PROJECT_PRODUCTION_URL: "x.vercel.app" };
+  expect(siteUrl({ ...vercel, VERCEL_ENV: "production" })).toBe("https://x.vercel.app");
+  expect(siteUrl({ ...vercel, VERCEL_ENV: "preview" })).toBe("https://x-abc.vercel.app");
+  expect(siteUrl({ ...vercel, SITE_URL: "https://midominio.com/" })).toBe("https://midominio.com");
+  expect(siteUrl({})).toBe("http://localhost:3000");
 });

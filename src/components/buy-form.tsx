@@ -9,7 +9,8 @@ const messages = {
   error: "No hemos podido abrir el pago. No se te ha cobrado nada. Inténtalo otra vez.",
 };
 
-export function BuyForm({ children }: { children: string }) {
+/** Con `open` a false la venta está cerrada: se avisa en el botón, antes de que nadie lo pulse. */
+export function BuyForm({ children, open }: { children: string; open: boolean }) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -42,8 +43,8 @@ export function BuyForm({ children }: { children: string }) {
         <strong>Paga con tu propio correo.</strong> Es el mismo con el que crearás tu cuenta. Con otro correo no podrás
         entrar.
       </p>
-      <button className="button wide" type="submit" disabled={loading}>
-        {loading ? "Abriendo el pago…" : children}
+      <button className="button wide" type="submit" disabled={loading || !open}>
+        {!open ? "La venta abre pronto" : loading ? "Abriendo el pago…" : children}
       </button>
       {site.refundPolicy && <p className="refund">{site.refundPolicy}</p>}
       <p role="status" className="form-message">

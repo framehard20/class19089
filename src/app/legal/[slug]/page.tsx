@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { Footer, Pending } from "@/components/footer";
+import { Footer } from "@/components/footer";
 import { legalPages } from "@/content/legal";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,14 +25,7 @@ export default async function LegalPage({ params }: Props) {
       <main className="simple">
         <Link href="/">Volver al inicio</Link>
         <h1>{page.title}</h1>
-        <p>
-          <Pending>texto legal revisado por la gestoría o un abogado</Pending>
-        </p>
-        <ul>
-          {page.needs.map((need) => (
-            <li key={need}>{need}</li>
-          ))}
-        </ul>
+        <p>Este texto estará aquí antes de que se abra la venta. Hasta entonces no se puede comprar nada en esta web.</p>
       </main>
       <Footer />
     </>
