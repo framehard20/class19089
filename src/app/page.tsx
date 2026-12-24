@@ -40,7 +40,9 @@ export default async function LandingPage() {
             <h1>
               Te enseño todo lo que me ha funcionado.
               <br />
-              <em>{PRICE_LABEL}, para siempre</em>
+              <em>
+                <span className="big-price">{PRICE_LABEL}</span> para siempre
+              </em>
             </h1>
             <p className="lead">
               Soy Mario, estudio 4º de Ingeniería del Software. Vídeos con IA, webs, edición y lo que he aplicado de la
@@ -59,12 +61,10 @@ export default async function LandingPage() {
         </section>
 
         <section className="band cream">
-          <div className="wrap split me">
-            <div className="intro">
-              {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
-            </div>
-            <div className="stack">
-              <h2>Te lo explicamos Yiltec y yo</h2>
+          <div className="wrap intro">
+            <h2>Te lo explicamos Yiltec y yo</h2>
+            {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
+            <div className="intro-text">
               <p className="lead">
                 He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero,
                 también lo que me ha fallado.
@@ -73,8 +73,8 @@ export default async function LandingPage() {
                 Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi vida
                 y quería que otros cambiaran la suya.
               </p>
-              <Instagram />
             </div>
+            <Instagram />
           </div>
         </section>
 

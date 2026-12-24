@@ -123,6 +123,15 @@ h2 em {
   font-style: normal;
 }
 
+.big-price {
+  display: block;
+  margin-block: 0.08em 0.04em;
+  font-size: 2.3em;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
 /* Botones */
 .button {
   display: inline-flex;
@@ -313,13 +322,47 @@ h2 em {
 }
 
 .intro {
-  width: min(74%, 340px);
-  margin-inline: auto;
+  display: grid;
+  justify-items: start;
+  gap: 24px;
 }
 
 .intro .media {
-  border-radius: 32px;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(16px, 2.4vw, 32px);
   box-shadow: 0 30px 60px -20px rgb(120 24 6 / 0.55);
+}
+
+.intro-player {
+  position: relative;
+  width: 100%;
+}
+
+.intro-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.intro-play svg {
+  width: clamp(64px, 9vw, 104px);
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgb(28 3 2 / 0.45));
+  transition: scale 0.2s;
+}
+
+.intro-play:hover svg {
+  scale: 1.07;
+}
+
+.intro-text {
+  display: grid;
+  gap: 18px;
 }
 
 /* Escenas 3D a sangre: se funden con el fondo por arriba y por abajo */
@@ -853,7 +896,12 @@ h2 em {
   }
 
   .intro {
-    width: 340px;
+    gap: 36px;
+  }
+
+  .intro-text {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
   }
 
   .hero-media {

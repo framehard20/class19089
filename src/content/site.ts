@@ -10,8 +10,8 @@ export const site = {
     ("Tienes 14 días para pedir el reembolso, sin preguntas. " +
       "Lo pierdes al empezar tu primera clase, y te avisamos antes de que la abras.") as string | null,
   deviceLimit: null as number | null,
-  /** Vídeo de presentación: rutas dentro de /public */
-  introVideo: null as { src: string; poster: string; captions: string } | null,
+  /** Vídeo de presentación: rutas dentro de /public. `captions` sobra si los subtítulos ya van en la imagen */
+  introVideo: null as { src: string; poster: string; captions?: string } | null,
   /** Textos legales revisados por la gestoría o un abogado */
   legalReviewed: false,
   /** La primera clase está grabada y subida */
