@@ -11,9 +11,8 @@ export const site = {
       "Lo pierdes al empezar tu primera clase, y te avisamos antes de que la abras.") as string | null,
   /** Sesiones abiertas a la vez por alumno. La siguiente cierra la que lleve más sin usarse. */
   deviceLimit: 2 as number | null,
-  /** Vídeo de presentación: rutas dentro de /public */
-  introVideo: null as { src: string; poster: string; captions: string } | null,
-  metricsImage: null as { src: string; alt: string } | null,
+  /** Vídeo de presentación: rutas dentro de /public. `captions` sobra si los subtítulos ya van en la imagen */
+  introVideo: null as { src: string; poster: string; captions?: string } | null,
   /** Textos legales revisados por la gestoría o un abogado */
   legalReviewed: false,
   /** La primera clase está grabada y subida */

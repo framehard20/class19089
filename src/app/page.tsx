@@ -5,6 +5,8 @@ import { BuyLink } from "@/components/buy-link";
 import { Footer, Pending } from "@/components/footer";
 import { IntroVideo } from "@/components/intro-video";
 import { Loop } from "@/components/loop";
+import { Reel } from "@/components/reel";
+import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
 import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
@@ -38,7 +40,9 @@ export default async function LandingPage() {
             <h1>
               Te enseño todo lo que me ha funcionado.
               <br />
-              <em>{PRICE_LABEL}, para siempre</em>
+              <em>
+                <span className="big-price">{PRICE_LABEL}</span> para siempre
+              </em>
             </h1>
             <p className="lead">
               Soy Mario, estudio 4º de Ingeniería del Software. Vídeos con IA, webs, edición y lo que he aplicado de la
@@ -50,19 +54,17 @@ export default async function LandingPage() {
             name="portada-movil"
             wide="portada-ancha"
             className="hero-media"
-            alt="Yiltec, un robot con sudadera y capucha, sale de un móvil gigante y saluda"
+            alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante"
             priority
             toggle
           />
         </section>
 
         <section className="band cream">
-          <div className="wrap split me">
-            <div className="intro">
-              {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
-            </div>
-            <div className="stack">
-              <h2>Te lo explicamos Yiltec y yo</h2>
+          <div className="wrap intro">
+            <h2>Te lo explicamos Yiltec y yo</h2>
+            {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
+            <div className="intro-text">
               <p className="lead">
                 He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero,
                 también lo que me ha fallado.
@@ -71,8 +73,8 @@ export default async function LandingPage() {
                 Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi vida
                 y quería que otros cambiaran la suya.
               </p>
-              <Instagram />
             </div>
+            <Instagram />
           </div>
         </section>
 
@@ -80,7 +82,7 @@ export default async function LandingPage() {
           <Loop
             name="monedas"
             className="render monedas"
-            alt="Yiltec lleva 36 de las 40 monedas al montón de lo que me ahorro y deja 4 en el de lo que me cuesta"
+            alt="Mario mira asustado 40 monedas. Yiltec se lleva 36 al montón de lo que me ahorro, quedan 4 en el de lo que me cuesta y Mario respira aliviado"
           >
             <span className="coin-label">Lo que me cuesta</span>
             <span className="coin-label saved">Lo que me ahorro</span>
@@ -94,7 +96,7 @@ export default async function LandingPage() {
               {examples.map((example) => (
                 <figure key={example.name}>
                   {example.video ? (
-                    <video className="media" controls playsInline preload="none" poster={example.video.poster} src={example.video.src} />
+                    <Reel name={example.name} {...example.video} />
                   ) : (
                     <div className="media slot">
                       <Pending>vídeo</Pending>
@@ -111,10 +113,7 @@ export default async function LandingPage() {
               Es lo que pagué por generar cada vídeo con IA, en diciembre de 2026. Ese gasto y Claude van aparte del
               precio.
             </p>
-            {site.metricsImage && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="metrics" src={site.metricsImage.src} alt={site.metricsImage.alt} loading="lazy" />
-            )}
+            <Retention />
           </div>
         </section>
 
@@ -145,7 +144,7 @@ export default async function LandingPage() {
           <Loop
             name="precio"
             className="render precio"
-            alt="Yiltec pasea por encima de un 20 € gigante y se sienta a saludar"
+            alt="Mario saluda contento encima del símbolo del euro de un 20 € gigante, con Yiltec sentado en el 2 moviendo las piernas"
             toggle
           />
           <div className="wrap">

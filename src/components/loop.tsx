@@ -17,6 +17,9 @@ function togglePaused() {
   listeners.forEach((listener) => listener());
 }
 
+/** Dice si alguien ha pausado las animaciones de la página */
+export const useStopped = () => useSyncExternalStore(subscribe, () => paused, () => false);
+
 type Props = {
   /** Fichero en public/3d, sin extensión: hay un .webp (imagen fija) y un .mp4 (bucle) */
   name: string;
@@ -37,7 +40,7 @@ export function Loop({ name, wide, className = "", alt, priority, toggle, childr
   const [src, setSrc] = useState("");
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
-  const stopped = useSyncExternalStore(subscribe, () => paused, () => false);
+  const stopped = useStopped();
 
   useEffect(() => {
     if (!box.current || window.matchMedia(STILL).matches) return;
