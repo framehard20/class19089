@@ -9,7 +9,8 @@ export const site = {
   refundPolicy:
     ("Tienes 14 días para pedir el reembolso, sin preguntas. " +
       "Lo pierdes al empezar tu primera clase, y te avisamos antes de que la abras.") as string | null,
-  deviceLimit: null as number | null,
+  /** Sesiones abiertas a la vez por alumno. La siguiente cierra la que lleve más sin usarse. */
+  deviceLimit: 2 as number | null,
   /** Vídeo de presentación: rutas dentro de /public. `captions` sobra si los subtítulos ya van en la imagen */
   introVideo: {
     src: "/video/presentacion.mp4",

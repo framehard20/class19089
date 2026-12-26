@@ -1,0 +1,86 @@
+import { formatDateTime } from "@/lib/dates";
+import { REFUND_WAIVER } from "./refund";
+import { site } from "./site";
+
+/** Los textos hablan en primera persona: la marca es YILTEC, pero quien escribe es Mario. */
+const SIGNATURE = `Mario, de ${site.name}`;
+
+export type EmailContent = { subject: string; text: string; html: string };
+
+/** El correo va tras la almohadilla para que no llegue a los registros del servidor. */
+const withEmail = (url: string, email: string) => `${url}#correo=${encodeURIComponent(email)}`;
+
+export function welcomeEmail(siteUrl: string, email: string): EmailContent {
+  return compose({
+    subject: "Crea tu cuenta para entrar a las clases",
+    paragraphs: [
+      "Gracias por tu compra. Tu pago está confirmado.",
+      `Solo falta crear tu cuenta. Usa este mismo correo, ${email}: es el que tiene la compra.`,
+      ...(site.refundPolicy ? [site.refundPolicy] : []),
+    ],
+    button: { label: "Crear mi cuenta", url: withEmail(`${siteUrl}/registro`, email) },
+  });
+}
+
+export function alreadyRegisteredEmail(siteUrl: string, email: string): EmailContent {
+  return compose({
+    subject: "Ya tienes una cuenta",
+    paragraphs: [
+      "Este correo ya tiene una cuenta, así que solo tienes que iniciar sesión. Si no recuerdas la contraseña, puedes cambiarla desde ahí.",
+      "Si no has sido tú, no hagas nada. Tu cuenta sigue igual.",
+    ],
+    button: { label: "Iniciar sesión", url: withEmail(`${siteUrl}/entrar`, email) },
+  });
+}
+
+/** Confirmación que exige la ley para que la renuncia valga. El alumno tiene que poder conservarla. */
+export function refundWaivedEmail(acceptedAt: Date): EmailContent {
+  return compose({
+    subject: "Has empezado las clases: ya no hay reembolso",
+    paragraphs: [
+      `El ${formatDateTime(acceptedAt)} aceptaste este aviso:`,
+      `«${REFUND_WAIVER}»`,
+      "Desde ese momento ya no puedes pedir el reembolso. Tu acceso a las clases es para siempre.",
+    ],
+    footer: "Guarda este correo: es la confirmación de lo que aceptaste.",
+  });
+}
+
+export function codeEmail(code: string, purpose: "signup" | "reset"): EmailContent {
+  const action = purpose === "signup" ? "crear tu cuenta" : "cambiar tu contraseña";
+  return compose({
+    subject: `${code} es tu código`,
+    paragraphs: [`Escribe este código para ${action}. Caduca en 10 minutos.`],
+    code,
+    footer: "No se lo des a nadie. Si no lo has pedido tú, ignora este correo.",
+  });
+}
+
+function compose(parts: {
+  subject: string;
+  paragraphs: string[];
+  code?: string;
+  button?: { label: string; url: string };
+  footer?: string;
+}): EmailContent {
+  const { subject, paragraphs, code, button, footer } = parts;
+  const text = [...paragraphs, code, button && `${button.label}: ${button.url}`, footer, SIGNATURE]
+    .filter(Boolean)
+    .join("\n\n");
+
+  const p = (content: string, style = "") => `<p style="margin:0 0 18px;${style}">${escapeHtml(content)}</p>`;
+  const html = `<!doctype html>
+<html lang="es"><body style="margin:0;background:#1c0302;padding:32px 16px;font:17px/1.5 -apple-system,'Segoe UI',Arial,sans-serif;color:#210906">
+<div style="max-width:480px;margin:0 auto;background:#fffaf0;border-radius:24px;padding:32px 28px">
+<h1 style="margin:0 0 18px;font-size:26px;line-height:1.15">${escapeHtml(code ? "Tu código" : subject)}</h1>
+${paragraphs.map((content) => p(content)).join("\n")}
+${code ? p(code, "font-size:38px;font-weight:800;letter-spacing:8px") : ""}
+${button ? `<p style="margin:0 0 18px"><a href="${escapeHtml(button.url)}" style="display:inline-block;background:#d9300f;color:#fff;font-weight:600;text-decoration:none;border-radius:999px;padding:15px 28px">${escapeHtml(button.label)}</a></p>` : ""}
+${footer ? p(footer, "color:#6b4a41;font-size:15px") : ""}
+<p style="margin:0;color:#6b4a41;font-size:15px">${escapeHtml(SIGNATURE)}</p>
+</div></body></html>`;
+  return { subject, text, html };
+}
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

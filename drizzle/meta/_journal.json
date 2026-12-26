@@ -15,6 +15,20 @@
       "when": 1797992990256,
       "tag": "0001_sin_renuncia",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797994200852,
+      "tag": "0002_acceso",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798018318041,
+      "tag": "0003_renuncia_reembolso",
+      "breakpoints": true
     }
   ]
 }

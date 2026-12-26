@@ -1,0 +1,337 @@
+/* Acceso y zona de alumnos. Usa los colores y botones de globals.css. */
+.access {
+  position: relative;
+  display: grid;
+  align-content: start;
+  min-height: 100svh;
+  background: var(--night);
+  overflow: clip;
+}
+
+.access-scene {
+  display: block;
+  width: 100%;
+  height: 300px;
+  /* Deja sitio al nombre, que si no pisa el aro de la escena */
+  margin-top: 56px;
+  object-fit: cover;
+  object-position: 50% 42%;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.access-panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: -56px auto 0;
+  padding: 0 16px 40px;
+}
+
+.access-panel .brand {
+  position: absolute;
+  top: -298px;
+  left: var(--gutter);
+  color: var(--cream);
+}
+
+.access-card {
+  display: grid;
+  gap: 18px;
+  padding: 28px 24px;
+  border-radius: 32px;
+  background: var(--card);
+}
+
+.access-card h1 {
+  font-size: clamp(30px, 8.4vw, 40px);
+}
+
+.access-card p {
+  overflow-wrap: anywhere;
+}
+
+.access-card a {
+  display: inline-block;
+  padding-block: 4px;
+  font-weight: 600;
+}
+
+.account-form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #a08672;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field input.code {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.field small {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.consent {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.error {
+  color: #a81f08;
+}
+
+.action-button {
+  display: grid;
+  justify-items: start;
+}
+
+.link-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Zona de alumnos */
+.student {
+  min-height: 100svh;
+  padding-bottom: 72px;
+  background: linear-gradient(#4a0803, var(--night) 640px);
+  color: var(--cream);
+}
+
+.student :focus-visible {
+  outline-color: var(--glow);
+}
+
+.student-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: rgb(28 3 2 / 0.94);
+}
+
+.student-nav .logo {
+  height: clamp(18px, 6.4vw, 28px);
+}
+
+.student-nav nav {
+  display: flex;
+  gap: clamp(10px, 3.4vw, 32px);
+}
+
+.student-nav nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.student-nav nav :is(a, button):hover,
+.student-nav nav [aria-current] {
+  color: var(--glow);
+}
+
+.student .lead {
+  color: #e9cfbd;
+}
+
+.welcome {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  padding-block: 40px 48px;
+}
+
+.welcome h1 {
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.welcome img {
+  width: 100%;
+  max-height: 340px;
+  border-radius: 32px;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.section-title {
+  max-width: none;
+  margin-bottom: 24px;
+  font-size: clamp(25px, 3vw, 36px);
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.subjects li {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #3a0904;
+}
+
+.subjects img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.subjects li > div {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 14px 16px 18px;
+}
+
+.subjects h3 {
+  font-size: clamp(17px, 2vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.account {
+  display: grid;
+  gap: 20px;
+  padding-block: 40px;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 4vw, 32px);
+  border-radius: 28px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.panel h2 {
+  max-width: none;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.panel.warning {
+  border: 3px solid var(--glow);
+}
+
+.panel dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 20px;
+}
+
+.panel dt {
+  color: var(--soft);
+}
+
+.panel dd {
+  overflow-wrap: anywhere;
+}
+
+.sessions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sessions small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+@media (min-width: 900px) {
+  .access {
+    align-content: center;
+  }
+
+  .access-scene {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 52%;
+    height: 100%;
+    margin-top: 0;
+    mask-image: linear-gradient(to right, #000 70%, transparent);
+  }
+
+  .access-panel {
+    margin: 0 0 0 52%;
+    max-width: 500px;
+    padding: 48px 16px;
+  }
+
+  .access-panel .brand {
+    position: static;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .access-card {
+    padding: 40px;
+  }
+
+  .welcome {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    padding-block: 64px;
+  }
+
+  .subjects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
