@@ -65,7 +65,7 @@ it("quien ha comprado crea su cuenta con el código y queda dentro", async () =>
   const session = await findSession(db, await register());
   expect(session).toMatchObject({ email: maria.email, name: "María" });
   const [user] = await db.select().from(schema.users);
-  expect(user.passwordHash).toMatch(/^\$argon2id\$/);
+  expect(user.passwordHash).toMatch(/^scrypt\$16384\$8\$5\$/);
 });
 
 it("sin compra responde igual, pero no envía nada ni deja crear la cuenta", async () => {
