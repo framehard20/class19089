@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { legalPages } from "@/content/legal";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => legalPages.map(({ slug }) => ({ slug }));
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,7 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LegalPage({ params }: Props) {
-  await connection();
   const page = await find(params);
   if (!page) notFound();
   return (

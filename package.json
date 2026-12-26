@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "vercel-build": "if [ -n \"$DATABASE_URL\" ]; then npm run db:migrate; fi && next build",
+    "build:cloudflare": "opennextjs-cloudflare build && node scripts/cloudflare-assets.mts",
+    "preview": "npm run build:cloudflare && wrangler dev",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -33,7 +35,8 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=22.18"

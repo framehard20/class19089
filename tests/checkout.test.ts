@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { site, type Site } from "@/content/site";
-import { checkoutParams, checkoutProblem } from "@/lib/checkout";
-import { siteUrl } from "@/lib/site-url";
+import { checkoutParams, checkoutProblem, salesOpen } from "@/lib/checkout";
 import { maskEmail } from "@/lib/mask-email";
 
 const env = { STRIPE_WEBHOOK_SECRET: "whsec_x", DATABASE_URL: "postgres://x" };
@@ -24,13 +23,19 @@ describe("checkoutProblem", () => {
   });
 
   it("deja probar con claves de prueba aunque falten datos", () => {
-    expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x" }, { ...ready, introVideo: null })).toBeNull();
+    expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x", ALLOW_TEST_PAYMENTS: "true" }, { ...ready, introVideo: null })).toBeNull();
   });
 
-  it("no acepta claves de prueba en la web pública", () => {
+  it("solo acepta claves de prueba si se permite a propósito", () => {
     const test = { ...env, STRIPE_SECRET_KEY: "sk_test_x" };
-    expect(checkoutProblem({ ...test, VERCEL_ENV: "production" }, ready)).toMatch("clave de prueba");
-    expect(checkoutProblem({ ...test, VERCEL_ENV: "preview" }, ready)).toBeNull();
+    expect(checkoutProblem(test, ready)).toMatch("ALLOW_TEST_PAYMENTS");
+    expect(checkoutProblem({ ...test, ALLOW_TEST_PAYMENTS: "true" }, ready)).toBeNull();
+  });
+
+  it("activa el botón solo cuando se puede vender o en la web de pruebas", () => {
+    expect(salesOpen({}, { ...ready, contactEmail: null })).toBe(false);
+    expect(salesOpen({}, ready)).toBe(true);
+    expect(salesOpen({ ALLOW_TEST_PAYMENTS: "true" }, { ...ready, contactEmail: null })).toBe(true);
   });
 
   it("no cobra de verdad hasta que está todo", () => {
@@ -55,12 +60,4 @@ it("la sesión de pago cobra 20 € con IVA incluido y guarda el origen", () => 
 it("oculta el correo", () => {
   expect(maskEmail("maria@gmail.com")).toBe("ma•••@gmail.com");
   expect(maskEmail("a@b.es")).toBe("•••@b.es");
-});
-
-it("deduce la dirección pública en Vercel si no hay dominio propio", () => {
-  const vercel = { VERCEL_URL: "x-abc.vercel.app", VERCEL_PROJECT_PRODUCTION_URL: "x.vercel.app" };
-  expect(siteUrl({ ...vercel, VERCEL_ENV: "production" })).toBe("https://x.vercel.app");
-  expect(siteUrl({ ...vercel, VERCEL_ENV: "preview" })).toBe("https://x-abc.vercel.app");
-  expect(siteUrl({ ...vercel, SITE_URL: "https://midominio.com/" })).toBe("https://midominio.com");
-  expect(siteUrl({})).toBe("http://localhost:3000");
 });

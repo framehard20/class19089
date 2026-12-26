@@ -14,11 +14,15 @@ export function checkoutProblem(env: Env = process.env, s: Site = site): string 
   }
   const isTestKey = /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY!);
   // Con una clave de prueba cualquiera "compraría" con una tarjeta de prueba y entraría sin pagar
-  if (isTestKey && env.VERCEL_ENV === "production") return "La web pública no puede usar una clave de prueba de Stripe";
+  if (isTestKey && env.ALLOW_TEST_PAYMENTS !== "true") return "Las claves de prueba de Stripe exigen ALLOW_TEST_PAYMENTS";
   const blockers = launchBlockers(s);
   if (!isTestKey && blockers.length > 0) return `Falta antes de vender: ${blockers.join(", ")}`;
   return null;
 }
+
+/** Si el botón de pago está activo. Se decide al compilar: `checkoutProblem` lo vuelve a comprobar al pagar. */
+export const salesOpen = (env: Env = process.env, s: Site = site) =>
+  env.ALLOW_TEST_PAYMENTS === "true" || launchBlockers(s).length === 0;
 
 export function checkoutParams(
   attribution: Attribution,

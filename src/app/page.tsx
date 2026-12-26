@@ -1,4 +1,3 @@
-import { connection } from "next/server";
 import { Brand } from "@/components/brand";
 import { BuyForm } from "@/components/buy-form";
 import { BuyLink } from "@/components/buy-link";
@@ -10,14 +9,12 @@ import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
 import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
-import { checkoutProblem } from "@/lib/checkout";
+import { salesOpen } from "@/lib/checkout";
 
 const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 
-export default async function LandingPage() {
-  // La CSP lleva un nonce distinto en cada petición, así que la página no puede ser estática
-  await connection();
-
+/** Estática: se sirve gratis y sin límite de visitas. Su CSP la genera scripts/cloudflare-assets.mts. */
+export default function LandingPage() {
   return (
     <>
       <TrackVisit />
@@ -150,7 +147,7 @@ export default async function LandingPage() {
                 <li>Las clases que vuelva a grabar cuando algo cambie</li>
                 <li>Sin suscripción. IVA incluido y con factura</li>
               </ul>
-              <BuyForm open={checkoutProblem() === null}>{BUY}</BuyForm>
+              <BuyForm open={salesOpen()}>{BUY}</BuyForm>
             </div>
           </div>
         </section>
