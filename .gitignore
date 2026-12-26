@@ -46,3 +46,4 @@ __pycache__/
 # cloudflare
 /.open-next/
 /.wrangler/
+/.dev.vars*
