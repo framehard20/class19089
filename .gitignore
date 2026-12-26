@@ -42,3 +42,8 @@ next-env.d.ts
 !.env.example
 /escenas/salida/
 __pycache__/
+
+# cloudflare
+/.open-next/
+/.wrangler/
+/.dev.vars*

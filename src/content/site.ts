@@ -1,4 +1,4 @@
-/** Datos que faltan se dejan en `null`: la web los marca como pendientes y no se puede vender. */
+/** Datos que faltan se dejan en `null`: la web no los enseña y no se puede vender. */
 export const site = {
   name: "YILTEC",
   title: "Te enseño todo lo que me ha funcionado. 20\u00a0€, para siempre.",

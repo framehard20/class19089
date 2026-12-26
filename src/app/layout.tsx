@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { site } from "@/content/site";
+import { launchBlockers, site } from "@/content/site";
 import { siteUrl } from "@/lib/http";
 import "./globals.css";
 
@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${site.name} · ${site.title}`, template: `%s · ${site.name}` },
   description: site.description,
+  // Fuera de los buscadores hasta que se pueda vender
+  ...(launchBlockers().length > 0 && { robots: { index: false } }),
   openGraph: { type: "website", locale: "es_ES", siteName: site.name, title: site.title, description: site.description },
   twitter: { card: "summary_large_image" },
 };

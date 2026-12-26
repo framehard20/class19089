@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { site, type Site } from "@/content/site";
-import { checkoutParams, checkoutProblem } from "@/lib/checkout";
+import { checkoutParams, checkoutProblem, salesOpen } from "@/lib/checkout";
 import { maskEmail } from "@/lib/mask-email";
 
 const env = { STRIPE_WEBHOOK_SECRET: "whsec_x", DATABASE_URL: "postgres://x" };
@@ -23,7 +23,19 @@ describe("checkoutProblem", () => {
   });
 
   it("deja probar con claves de prueba aunque falten datos", () => {
-    expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x" }, { ...ready, introVideo: null })).toBeNull();
+    expect(checkoutProblem({ ...env, STRIPE_SECRET_KEY: "sk_test_x", ALLOW_TEST_PAYMENTS: "true" }, { ...ready, introVideo: null })).toBeNull();
+  });
+
+  it("solo acepta claves de prueba si se permite a propósito", () => {
+    const test = { ...env, STRIPE_SECRET_KEY: "sk_test_x" };
+    expect(checkoutProblem(test, ready)).toMatch("ALLOW_TEST_PAYMENTS");
+    expect(checkoutProblem({ ...test, ALLOW_TEST_PAYMENTS: "true" }, ready)).toBeNull();
+  });
+
+  it("activa el botón solo cuando se puede vender o en la web de pruebas", () => {
+    expect(salesOpen({}, { ...ready, contactEmail: null })).toBe(false);
+    expect(salesOpen({}, ready)).toBe(true);
+    expect(salesOpen({ ALLOW_TEST_PAYMENTS: "true" }, { ...ready, contactEmail: null })).toBe(true);
   });
 
   it("no cobra de verdad hasta que está todo", () => {

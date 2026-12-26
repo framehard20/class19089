@@ -317,24 +317,6 @@ h2 em {
   object-fit: cover;
 }
 
-.slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 12px;
-  text-align: center;
-}
-
-.pending {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: #ffe08a;
-  color: var(--ink);
-  font-size: 15px;
-}
-
 /* Secciones */
 .band {
   padding-block: clamp(56px, 8vw, 104px);
@@ -587,10 +569,6 @@ h2 em {
 
 .examples .media {
   border-radius: 16px;
-}
-
-.examples .pending {
-  display: block;
 }
 
 .examples figcaption {

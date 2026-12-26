@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yiltec",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Fuera de aquí, SITE_URL también tiene que estar en las variables de compilación
+  "vars": { "SITE_URL": "https://yiltec.webmario.workers.dev", "CLIENT_IP_HEADER": "cf-connecting-ip" },
+  // Cerca de la base de datos, que está en Fráncfort
+  "placement": { "region": "aws:eu-central-1" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
