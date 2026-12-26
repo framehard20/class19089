@@ -209,6 +209,7 @@ h2 em {
 
 .nav-links {
   display: none;
+  margin-left: auto;
   gap: 32px;
 }
 
@@ -220,6 +221,28 @@ h2 em {
 
 .nav-links a:hover {
   color: var(--glow);
+}
+
+.login {
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+.login:hover {
+  color: var(--glow);
+}
+
+.hero-login {
+  margin-top: -8px;
+}
+
+/* En pantallas estrechas no cabe en la barra: va debajo del botón de la portada */
+.nav-login {
+  display: none;
+  margin-right: 8px;
+  margin-left: auto;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 /* Portada: el texto va encima de la escena 3D */
@@ -838,6 +861,14 @@ h2 em {
 }
 
 @media (min-width: 900px) {
+  .nav-login {
+    display: block;
+  }
+
+  .hero-login {
+    display: none;
+  }
+
   h1 {
     font-size: clamp(40px, 4.1vw, 70px);
   }

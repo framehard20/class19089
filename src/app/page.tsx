@@ -30,6 +30,9 @@ export default async function LandingPage() {
             <a href="#clases">Qué aprendes</a>
             <a href="#preguntas">Preguntas</a>
           </nav>
+          <a href="/entrar" className="login nav-login">
+            Ya soy alumno
+          </a>
           <BuyLink className="small">Comprar</BuyLink>
         </div>
       </header>
@@ -49,6 +52,9 @@ export default async function LandingPage() {
               carrera, paso a paso.
             </p>
             <BuyLink>{BUY}</BuyLink>
+            <a href="/entrar" className="login hero-login">
+              Ya soy alumno
+            </a>
           </div>
           <Loop
             name="portada-movil"
