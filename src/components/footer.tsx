@@ -15,7 +15,7 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <p>Las escenas 3D de esta web están hechas con Blender, no con el método de las clases.</p>
+        <p>Los personajes de esta web están animados con IA. Las demás escenas 3D están hechas con Blender.</p>
       </div>
     </footer>
   );
