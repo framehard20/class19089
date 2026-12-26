@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "build:cloudflare": "opennextjs-cloudflare build && node scripts/cloudflare-assets.mts",
-    "deploy:cloudflare": "for f in public/video/*.mp4; do wrangler r2 object put yiltec-videos/$(basename $f) --file $f --remote || exit 1; done && wrangler deploy",
     "preview": "npm run build:cloudflare && wrangler dev",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",

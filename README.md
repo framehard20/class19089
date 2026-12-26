@@ -74,13 +74,14 @@ Falta por construir: las clases con vídeo protegido, el panel de administració
 | --- | --- | --- |
 | Portada, textos legales, imágenes | Archivos estáticos de Workers | Gratis, sin límite de visitas |
 | Compra, acceso y aviso de Stripe | Worker `yiltec` | Gratis hasta 10 ms de CPU por petición. Cifrar una contraseña gasta unos 150 ms: **antes de vender hay que activar Workers Paid (5 $ al mes)** |
-| Vídeos de más de 25 MB | R2, bucket `yiltec-videos`, servidos en `/video/*.mp4` | Gratis hasta 10 GB |
+| Vídeos | Partidos en archivos estáticos; el Worker los sirve por trozos en `/video/*.mp4` | Gratis |
 | Base de datos | Neon (PostgreSQL), a través de Hyperdrive | Gratis |
 
 Cada cambio en `main` se publica solo (Workers Builds): compila con `npm run build:cloudflare` y publica con
-`npm run deploy:cloudflare`, que también sube los vídeos. **Las migraciones van aparte y antes de unir el cambio:**
+`npx wrangler deploy`. **Las migraciones van aparte y antes de unir el cambio:**
 `npm run db:migrate` con `DATABASE_URL`.
 
+Mientras no haya un enlace `HYPERDRIVE` en `wrangler.jsonc`, la portada funciona pero no hay acceso de alumnos ni medición.
 La conexión de Hyperdrive usa la dirección **directa** de Neon (sin `-pooler`) y tiene la caché desactivada. Con caché,
 una sesión cerrada o una compra devuelta seguirían valiendo un rato.
 

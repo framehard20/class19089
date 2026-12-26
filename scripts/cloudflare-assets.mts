@@ -1,10 +1,12 @@
 /**
  * Se ejecuta tras compilar para Cloudflare. Saca las páginas estáticas a los archivos públicos: así se sirven gratis,
  * sin límite de visitas y sin gastar CPU. Cada una lleva una CSP con los hashes de sus scripts.
+ * También parte los vídeos, que `cloudflare/video.mjs` vuelve a juntar al servirlos.
  */
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { partPath } from "../cloudflare/video.mjs";
 import { contentSecurityPolicy, securityHeaders } from "../security-headers.ts";
 
 const built = ".next/server/app";
@@ -29,6 +31,18 @@ for (const page of pages) {
 for (const file of files) copy(file, file.replace(/\.body$/, ""));
 
 writeFileSync(join(assets, "_headers"), rules.join("\n\n") + "\n");
+const partSize = 4 * 1024 * 1024;
+const videos: Record<string, { size: number; partSize: number; etag: string }> = {};
+for (const name of readdirSync("public/video").filter((file) => file.endsWith(".mp4"))) {
+  const video = readFileSync(join("public/video", name));
+  mkdirSync(dirname(join(assets, partPath(name, 0))), { recursive: true });
+  for (let index = 0; index * partSize < video.length; index++) {
+    writeFileSync(join(assets, partPath(name, index)), video.subarray(index * partSize, (index + 1) * partSize));
+  }
+  videos[name] = { size: video.length, partSize, etag: `"${createHash("sha256").update(video).digest("hex").slice(0, 32)}"` };
+}
+writeFileSync(".open-next/videos.json", JSON.stringify(videos));
+
 console.log(`${pages.length} páginas y ${files.length} archivos listos para servirse gratis.`);
 
 function copy(from: string, to: string) {

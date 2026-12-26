@@ -5,8 +5,6 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "r2_buckets": [{ "binding": "VIDEOS", "bucket_name": "yiltec-videos" }],
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }],
   // Fuera de aquí, SITE_URL también tiene que estar en las variables de compilación
   "vars": { "SITE_URL": "https://yiltec.webmario.workers.dev", "CLIENT_IP_HEADER": "cf-connecting-ip" },
   // Cerca de la base de datos, que está en Fráncfort
