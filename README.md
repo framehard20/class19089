@@ -55,6 +55,16 @@ select email, created_at, refund_waived_at from purchases
 where status = 'paid' and refund_waived_at is null and created_at > now() - interval '15 days';
 ```
 
+`/desistir` es el botón de desistimiento obligatorio (art. 106 bis de la ley de consumidores). Funciona sin cuenta, envía
+el acuse con fecha y hora y avisa a `contactEmail`. No devuelve el dinero solo: hay que hacerlo en Stripe en 14 días, y
+al hacerlo se cierra el acceso. Las devoluciones pendientes:
+
+```sql
+select w.created_at, w.name, w.email, p.stripe_payment_intent_id, w.acknowledged_at
+from withdrawals w join purchases p on p.id = w.purchase_id
+where w.outcome = 'accepted' and w.cancelled_at is null and p.status = 'paid' order by 1;
+```
+
 Los correos salen por Resend (`RESEND_API_KEY` y `EMAIL_FROM`). En desarrollo, sin esos valores, aparecen en la consola.
 
 Si alguien pagó con un correo equivocado, se corrige en la compra (en minúsculas) y ya puede registrarse:

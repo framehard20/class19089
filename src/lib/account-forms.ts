@@ -30,6 +30,11 @@ export const loginSchema = z.object({ email, password: z.string().min(1, "Escrib
 export const resetSchema = z.object({ email });
 export const codeSchema = z.object({ code });
 export const resetCodeSchema = z.object({ code, newPassword });
+export const withdrawalSchema = z.object({
+  // Llega tal cual al correo indicado, así que no admite enlaces
+  name: z.string().trim().min(1, "Escribe tu nombre.").max(80).regex(/^[^/:@<>]+$/, "Escribe solo tu nombre."),
+  email,
+});
 export const changePasswordSchema = z.object({
   current: z.string().min(1, "Escribe tu contraseña actual.").max(128),
   next: newPassword,

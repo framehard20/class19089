@@ -1,14 +1,16 @@
 import { and, desc, eq, gt } from "drizzle-orm";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { userAgentFromString } from "next/server";
 import { AccountForm } from "@/components/account-form";
 import { StudentShell } from "@/components/student-shell";
+import { WITHDRAW_LABEL } from "@/content/refund";
 import { site } from "@/content/site";
 import { getDb } from "@/db";
 import { sessions } from "@/db/schema";
 import { hasAccess, lastPurchaseStatus } from "@/lib/access";
 import { formatDate } from "@/lib/dates";
-import { refundStatus, type RefundStatus } from "@/lib/refund";
+import { pendingWithdrawal, refundStatus, type RefundStatus } from "@/lib/refund";
 import { requireUser } from "@/lib/session";
 import { closeSession, updatePassword } from "./actions";
 
@@ -18,9 +20,10 @@ const date = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeStyle: 
 
 export default async function AccountPage() {
   const user = await requireUser();
-  const [active, refund, open] = await Promise.all([
+  const [active, refund, withdrawnAt, open] = await Promise.all([
     hasAccess(getDb(), user.email),
     refundStatus(getDb(), user.email),
+    pendingWithdrawal(getDb(), user.email),
     getDb()
       .select()
       .from(sessions)
@@ -57,10 +60,15 @@ export default async function AccountPage() {
             {refund && (
               <>
                 <dt>Reembolso</dt>
-                <dd>{refundLabel(refund)}</dd>
+                <dd>{withdrawnAt ? `Pedido el ${formatDate(withdrawnAt)}. Está pendiente` : refundLabel(refund)}</dd>
               </>
             )}
           </dl>
+          {refund?.state === "available" && !withdrawnAt && (
+            <Link href="/desistir" className="button withdraw">
+              {WITHDRAW_LABEL}
+            </Link>
+          )}
         </section>
 
         <section className="panel">

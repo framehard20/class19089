@@ -105,6 +105,19 @@
   accent-color: var(--accent);
 }
 
+.button.withdraw {
+  justify-self: start;
+  border: 2px solid var(--accent);
+  background: none;
+  color: #a81f08;
+}
+
+.declaration {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
 .form-message:empty {
   display: none;
 }

@@ -1,5 +1,6 @@
-import { formatDateTime } from "@/lib/dates";
-import { REFUND_WAIVER } from "./refund";
+import type { RefundStatus } from "@/lib/refund";
+import { formatDate, formatDateTime } from "@/lib/dates";
+import { WITHDRAW_LABEL } from "./refund";
 import { site } from "./site";
 
 /** Los textos hablan en primera persona: la marca es YILTEC, pero quien escribe es Mario. */
@@ -17,6 +18,7 @@ export function welcomeEmail(siteUrl: string, email: string): EmailContent {
       "Gracias por tu compra. Tu pago está confirmado.",
       `Solo falta crear tu cuenta. Usa este mismo correo, ${email}: es el que tiene la compra.`,
       ...(site.refundPolicy ? [site.refundPolicy] : []),
+      `Para pedirlo: «${WITHDRAW_LABEL}», en ${siteUrl}/desistir`,
     ],
     button: { label: "Crear mi cuenta", url: withEmail(`${siteUrl}/registro`, email) },
   });
@@ -34,15 +36,80 @@ export function alreadyRegisteredEmail(siteUrl: string, email: string): EmailCon
 }
 
 /** Confirmación que exige la ley para que la renuncia valga. El alumno tiene que poder conservarla. */
-export function refundWaivedEmail(acceptedAt: Date): EmailContent {
+export function refundWaivedEmail(acceptedAt: Date, acceptedText: string): EmailContent {
   return compose({
     subject: "Has empezado las clases: ya no hay reembolso",
     paragraphs: [
       `El ${formatDateTime(acceptedAt)} aceptaste este aviso:`,
-      `«${REFUND_WAIVER}»`,
+      `«${acceptedText}»`,
       "Desde ese momento ya no puedes pedir el reembolso. Tu acceso a las clases es para siempre.",
     ],
     footer: "Guarda este correo: es la confirmación de lo que aceptaste.",
+  });
+}
+
+/** Acuse de recibo: la ley pide que incluya lo declarado y la fecha y hora en que llegó. */
+export function withdrawalReceipt(input: {
+  name: string;
+  email: string;
+  at: Date;
+  status: RefundStatus | undefined;
+  amount: number | undefined;
+}): EmailContent {
+  const { name, email, at, status, amount } = input;
+  return compose({
+    subject: "Hemos recibido tu desistimiento",
+    paragraphs: [
+      `Lo recibimos el ${formatDateTime(at)}. Esto es lo que declaraste:`,
+      `«Desisto del contrato de acceso a las clases de ${site.name}. Nombre: ${name}. Correo de la compra: ${email}.»`,
+      withdrawalAnswer(status, amount),
+      `Si algo no cuadra o no lo has pedido tú, ${site.contactEmail ? `escríbeme a ${site.contactEmail}` : "avísame"}.`,
+    ],
+    footer: "Guarda este correo: es tu acuse de recibo.",
+  });
+}
+
+function withdrawalAnswer(status: RefundStatus | undefined, amount: number | undefined): string {
+  switch (status?.state) {
+    case "available":
+      return `Está dentro del plazo. Te devolveré ${formatEuros(amount!)} al mismo método con el que pagaste, en 14 días como máximo. Al devolverlos se cierra tu acceso. Si antes empiezas una clase y aceptas el aviso, esta petición se anula.`;
+    case "waived":
+      return `No hay reembolso, porque el ${formatDateTime(status.at)} aceptaste perderlo para empezar tu primera clase. Te lo confirmamos entonces por correo. Conservas tu acceso.`;
+    case "expired":
+      return `No hay reembolso, porque el plazo de 14 días terminó el ${formatDate(status.at)}. Conservas tu acceso.`;
+    case undefined:
+      return "No encuentro ninguna compra en vigor con este correo. Si pagaste con otro, repite la petición con ese.";
+  }
+}
+
+/** Para Mario */
+export function withdrawalNotice(input: {
+  name: string;
+  email: string;
+  at: Date;
+  paymentId: string | undefined;
+  acknowledged: boolean;
+}): EmailContent {
+  const { name, email, at, paymentId, acknowledged } = input;
+  return compose({
+    subject: paymentId ? "Tienes que devolver una compra" : "Revisa una petición de devolución",
+    paragraphs: [
+      `${name} (${email}) desistió el ${formatDateTime(at)}.`,
+      paymentId
+        ? "Busca este pago en Stripe y devuélvelo antes de 14 días. El acceso se cierra solo al devolverlo."
+        : "No consta ninguna compra en vigor con ese correo.",
+      ...(paymentId ? [`Pago: ${paymentId}`] : []),
+      ...(acknowledged ? [] : ["El acuse de recibo no se pudo enviar. Escríbele tú para confirmarlo."]),
+    ],
+    footer: "Cualquiera puede escribir un correo ajeno. Si te dice que no ha sido, no lo devuelvas.",
+  });
+}
+
+/** Para Mario */
+export function withdrawalCancelledNotice(email: string): EmailContent {
+  return compose({
+    subject: "Ya no hace falta devolver una compra",
+    paragraphs: [`${email} había pedido la devolución, pero ha retirado la petición para empezar las clases.`],
   });
 }
 
@@ -81,6 +148,9 @@ ${footer ? p(footer, "color:#6b4a41;font-size:15px") : ""}
 </div></body></html>`;
   return { subject, text, html };
 }
+
+const formatEuros = (cents: number) =>
+  new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
