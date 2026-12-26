@@ -11,7 +11,11 @@ export const site = {
       "Lo pierdes al empezar tu primera clase, y te avisamos antes de que la abras.") as string | null,
   deviceLimit: null as number | null,
   /** Vídeo de presentación: rutas dentro de /public. `captions` sobra si los subtítulos ya van en la imagen */
-  introVideo: null as { src: string; poster: string; captions?: string } | null,
+  introVideo: {
+    src: "/video/presentacion.mp4",
+    av1: "/video/presentacion-av1.mp4",
+    poster: "/video/presentacion.webp",
+  } as { src: string; av1?: string; poster: string; captions?: string } | null,
   /** Textos legales revisados por la gestoría o un abogado */
   legalReviewed: false,
   /** La primera clase está grabada y subida */
