@@ -51,14 +51,12 @@ Falta por construir: el correo tras el pago, el registro con código y el área 
 | Vídeos de más de 25 MB | R2, bucket `yiltec-videos`, servidos en `/video/*.mp4` | Gratis hasta 10 GB |
 | Base de datos | Neon (PostgreSQL), a través de Hyperdrive | Gratis |
 
-Primera vez:
+Cada cambio en `main` se publica solo (Workers Builds): compila con `npm run build:cloudflare` y publica con
+`npm run deploy:cloudflare`, que también sube los vídeos. **Las migraciones van aparte y antes de unir el cambio:**
+`npm run db:migrate` con `DATABASE_URL`.
 
-1. Crea el bucket y sube cada vídeo: `wrangler r2 object put yiltec-videos/presentacion.mp4 --file public/video/presentacion.mp4 --remote`.
-2. Crea la conexión con la dirección **directa** de Neon (sin `-pooler`) y pon su `id` en `wrangler.jsonc`:
-   `wrangler hyperdrive create yiltec --connection-string="…" --caching-disabled`. La caché tiene que estar desactivada:
-   si no, una sesión cerrada o una compra devuelta seguirían valiendo un rato.
-
-Cada publicación: `npm run db:migrate` (con `DATABASE_URL`), `npm run build:cloudflare` y `npx wrangler deploy`.
+La conexión de Hyperdrive usa la dirección **directa** de Neon (sin `-pooler`) y tiene la caché desactivada. Con caché,
+una sesión cerrada o una compra devuelta seguirían valiendo un rato.
 
 - **`SITE_URL`** hace falta al compilar y también en el Worker, con el mismo valor. `CLIENT_IP_HEADER` es `cf-connecting-ip`.
 - **Claves:** las de Stripe se guardan con `wrangler secret put`, nunca en el repositorio.
