@@ -81,7 +81,7 @@ Falta por construir: las clases con vídeo protegido, el panel de administració
 - **Contenido:** CSP estricta con un nonce por petición, sin scripts ni estilos externos. Por eso la portada se genera en cada visita.
 - **Peticiones:** las rutas que usa el navegador solo aceptan JSON pequeño enviado desde la propia web.
 - **Medición sin cookies:** cada carga de página usa un identificador aleatorio que vive en memoria. No se guardan IP ni datos personales en el embudo.
-- **Contraseñas y secretos:** Argon2id para las contraseñas. De los tokens de sesión y los códigos solo se guarda el hash.
+- **Contraseñas y secretos:** scrypt para las contraseñas. De los tokens de sesión y los códigos solo se guarda el hash.
 - **Códigos:** caducan en 10 minutos, admiten 5 intentos y solo valen en el navegador que los pidió. Así nadie puede colar su contraseña haciendo que otro escriba el código.
 - **Correos sin compra:** el registro y la recuperación responden igual exista o no la compra, y el correo se envía después de responder.
 - **Sesiones:** cookie `HttpOnly`, `Secure` y `SameSite=Lax`, 30 días como máximo. Cambiar la contraseña cierra las demás. `deviceLimit` limita cuántas puede haber abiertas.

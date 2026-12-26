@@ -1,9 +1,19 @@
 /** Vídeos de ejemplo, en el orden en que se ven. `cost` es lo pagado a la IA que lo generó. */
 export const examples: { name: string; cost: string; video: { src: string; poster: string } | null }[] = [
-  { name: "Lamborghini Urus", cost: "4,10\u00a0$", video: null },
-  { name: "El río y la gorra", cost: "3,80\u00a0$", video: null },
-  { name: "El abrigo reflectante", cost: "4,30\u00a0$", video: null },
+  { name: "Lamborghini Urus", cost: "4,10\u00a0$", video: { src: "/reels/urus.mp4", poster: "/reels/urus.webp" } },
+  { name: "El río y la gorra", cost: "3,80\u00a0$", video: { src: "/reels/rio-gorra.mp4", poster: "/reels/rio-gorra.webp" } },
+  { name: "El abrigo reflectante", cost: "4,30\u00a0$", video: { src: "/reels/abrigo.mp4", poster: "/reels/abrigo.webp" } },
 ];
+
+/** Retención de un vídeo en Instagram: [segundo, % que sigue viéndolo], leída de la captura del 23-12-2026. */
+export const retention = {
+  seconds: 19,
+  mark: { second: 17, percent: 51 },
+  points: [
+    [0, 100], [1, 96], [2, 86], [3, 79], [4, 72], [5, 66], [6, 63], [7, 60], [8, 59], [9, 57],
+    [10, 56], [11, 56], [12, 55], [13, 54], [14, 53], [15, 52], [16, 51.4], [17, 51], [18, 49], [19, 46],
+  ],
+};
 
 /** Materias de la formación. `image` es el nombre del fichero en public/3d. */
 export const topics = [
