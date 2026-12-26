@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { videoSource } from "@/lib/video-source";
 
 const WIDE = "(min-width: 900px)";
 const STILL = "(prefers-reduced-motion: reduce)";
@@ -29,10 +30,14 @@ export function Loop({ name, wide, className = "", alt, priority, children }: Pr
     if (!box.current || window.matchMedia(STILL).matches) return;
     const query = window.matchMedia(WIDE);
     let near = false;
+    let wanted = "";
     const choose = () => {
       if (!near) return;
+      const file = `/3d/${wide && query.matches ? wide : name}.mp4`;
+      wanted = file;
       setReady(false);
-      setSrc(`/3d/${wide && query.matches ? wide : name}.mp4`);
+      // Si no se puede descargar, se queda la imagen fija
+      videoSource(file).then((url) => wanted === file && setSrc(url), () => {});
     };
     const load = new IntersectionObserver(
       ([entry]) => {
@@ -48,6 +53,7 @@ export function Loop({ name, wide, className = "", alt, priority, children }: Pr
     watch.observe(box.current);
     if (wide) query.addEventListener("change", choose);
     return () => {
+      wanted = "";
       load.disconnect();
       watch.disconnect();
       query.removeEventListener("change", choose);
