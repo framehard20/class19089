@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/footer";
+import { site } from "@/content/site";
 import { APP_TAG } from "@/lib/checkout";
 import { maskEmail } from "@/lib/mask-email";
 import { getStripe } from "@/lib/stripe";
@@ -24,6 +25,11 @@ export default async function ThanksPage({ searchParams }: PageProps<"/gracias">
               </p>
             )}
             <p>Te enviamos un correo con el enlace para registrarte. Si no lo ves en unos minutos, mira en spam.</p>
+            {site.contactEmail && (
+              <p>
+                ¿Ese correo no es el tuyo? Escríbeme a {site.contactEmail} con el recibo de Stripe y lo cambio.
+              </p>
+            )}
           </>
         ) : (
           <>

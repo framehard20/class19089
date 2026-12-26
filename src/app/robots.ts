@@ -7,7 +7,7 @@ const aiCrawlers = ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Applebot
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/api/", "/gracias"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/gracias", "/clases", "/cuenta", "/entrar", "/registro", "/recuperar", "/verificar"] },
       { userAgent: aiCrawlers, disallow: "/" },
     ],
     sitemap: `${siteUrl()}/sitemap.xml`,
