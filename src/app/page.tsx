@@ -46,8 +46,8 @@ export default function LandingPage() {
               </em>
             </h1>
             <p className="lead">
-              Soy Mario, estudio 4º de Ingeniería del Software. Vídeos con IA, webs, edición y lo que he aplicado de la
-              carrera, paso a paso.
+              Soy Mario, estudio 4º de Ingeniería del Software y llevo 2 años importando de China y vendiendo por redes
+              sociales. Te enseño vídeos con IA, webs y edición, paso a paso.
             </p>
             <BuyLink>{BUY}</BuyLink>
             <a href="/entrar" className="login hero-login">
@@ -60,7 +60,6 @@ export default function LandingPage() {
             className="hero-media"
             alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante"
             priority
-            toggle
           />
         </section>
 
@@ -125,7 +124,10 @@ export default function LandingPage() {
                 <li key={topic.image}>
                   <Loop name={topic.image} alt="" />
                   <div className="topic-text">
-                    <span className="tag">{topic.status}</span>
+                    <div className="tags">
+                      <span className="tag">{topic.status}</span>
+                      {topic.key && <span className="tag key">Imprescindible</span>}
+                    </div>
                     <h3>{topic.title}</h3>
                     <p>{topic.text}</p>
                   </div>
@@ -143,7 +145,6 @@ export default function LandingPage() {
             name="precio"
             className="render precio"
             alt="Mario saluda contento encima del símbolo del euro de un 20 € gigante, con Yiltec sentado en el 2 moviendo las piernas"
-            toggle
           />
           <div className="wrap">
             <div className="price-card">

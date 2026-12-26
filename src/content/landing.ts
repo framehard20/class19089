@@ -16,7 +16,7 @@ export const retention = {
 };
 
 /** Materias de la formación. `image` es el nombre del fichero en public/3d. */
-export const topics = [
+export const topics: { image: string; title: string; text: string; status: string; key?: boolean }[] = [
   {
     image: "animados",
     title: "Vídeos animados con IA",
@@ -26,7 +26,13 @@ export const topics = [
   { image: "codigo", title: "Vídeos hechos con código", text: "Animaciones que se programan, no se graban.", status: "En camino" },
   { image: "edicion", title: "Editar con IA", text: "De lo que grabas a un vídeo listo para subir.", status: "En camino" },
   { image: "webs", title: "Crear webs", text: "Desde cero hasta tenerla en internet.", status: "En camino" },
-  { image: "metricas", title: "Medir tu web", text: "Tu propio panel para ver de dónde viene cada visita.", status: "En camino" },
+  {
+    image: "metricas",
+    title: "Medir tu web",
+    text: "Tu propio panel para ver de dónde viene cada visita. En un negocio no puede faltar: si no mides, no sabes qué te trae ventas.",
+    status: "En camino",
+    key: true,
+  },
   {
     image: "carrera",
     title: "Lo útil de mi carrera",

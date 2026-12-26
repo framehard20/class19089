@@ -294,21 +294,6 @@ h2 em {
   opacity: 1;
 }
 
-.loop-toggle {
-  position: absolute;
-  left: 16px;
-  bottom: 14%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(28 3 2 / 0.6);
-  color: var(--cream);
-  cursor: pointer;
-}
-
 .media {
   display: block;
   width: 100%;
@@ -393,13 +378,6 @@ h2 em {
 .render:has(video.on) img {
   opacity: 0;
   transition: opacity 0s 0.4s;
-}
-
-.render .loop-toggle {
-  top: 16%;
-  right: 16px;
-  bottom: auto;
-  left: auto;
 }
 
 .render :is(img, video) {
@@ -500,6 +478,18 @@ h2 em {
   font-weight: 600;
 }
 
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag.key {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+}
+
 .topics li:first-child .tag {
   border-color: var(--glow);
   background: var(--glow);
@@ -583,56 +573,9 @@ h2 em {
   letter-spacing: -0.02em;
 }
 
-.reel {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-/* Altavoz tachado: se ve sin sonido y al tocar se oye */
-.reel svg {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 30px;
-}
-
-.reel-dialog {
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: center;
-}
-
-.reel-dialog::backdrop {
-  background: rgb(20 2 1 / 0.92);
-}
-
-.reel-dialog video {
-  display: block;
-  width: min(calc(100vw - 24px), calc((100dvh - 96px) * 9 / 16));
-  aspect-ratio: 9 / 16;
-  border-radius: 20px;
-}
-
-.reel-close {
-  min-height: 48px;
-  margin-top: 12px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--cream);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+/* Si el móvil ahorra batería y no reproduce, Safari pinta su propio play: fuera */
+video:not([controls])::-webkit-media-controls-start-playback-button {
+  display: none;
 }
 
 /* Curva de retención */
@@ -931,11 +874,6 @@ h2 em {
       linear-gradient(transparent, #000 18%, #000 88%, transparent),
       linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
     mask-composite: intersect;
-  }
-
-  .loop-toggle {
-    right: 24px;
-    left: auto;
   }
 
   .monedas + .scene-text {
