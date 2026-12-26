@@ -12,7 +12,11 @@ export const site = {
   /** Sesiones abiertas a la vez por alumno. La siguiente cierra la que lleve más sin usarse. */
   deviceLimit: 2 as number | null,
   /** Vídeo de presentación: rutas dentro de /public. `captions` sobra si los subtítulos ya van en la imagen */
-  introVideo: null as { src: string; poster: string; captions?: string } | null,
+  introVideo: {
+    src: "/video/presentacion.mp4",
+    av1: "/video/presentacion-av1.mp4",
+    poster: "/video/presentacion.webp",
+  } as { src: string; av1?: string; poster: string; captions?: string } | null,
   /** Textos legales revisados por la gestoría o un abogado */
   legalReviewed: false,
   /** La primera clase está grabada y subida */

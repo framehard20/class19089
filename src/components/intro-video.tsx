@@ -5,7 +5,15 @@ import { track } from "@/lib/client-funnel";
 
 const MARKS = [25, 50, 75, 100] as const;
 
-export function IntroVideo({ src, poster, captions }: { src: string; poster: string; captions?: string }) {
+type Props = {
+  src: string;
+  /** La misma imagen en AV1: pesa menos. La usa el navegador que sepa leerla */
+  av1?: string;
+  poster: string;
+  captions?: string;
+};
+
+export function IntroVideo({ src, av1, poster, captions }: Props) {
   const reached = useRef(0);
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -37,6 +45,7 @@ export function IntroVideo({ src, poster, captions }: { src: string; poster: str
         }}
         onEnded={() => reach(100)}
       >
+        {av1 && <source src={av1} type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"' />}
         <source src={src} type="video/mp4" />
         {captions && <track kind="captions" src={captions} srcLang="es" label="Español" default />}
       </video>
