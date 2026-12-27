@@ -69,8 +69,8 @@ export default function LandingPage() {
             {site.introVideo && <IntroVideo {...site.introVideo} />}
             <div className="intro-text">
               <p className="lead">
-                He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero,
-                también lo que me ha fallado.
+                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender, también en cursos que no me sirvieron de nada.
+                Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento lo que me ha fallado.
               </p>
               <p className="lead">
                 Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi vida
@@ -118,6 +118,10 @@ export default function LandingPage() {
           <div className="wrap">
             <div className="scene-text">
               <h2>Pagas una vez y entras a todo</h2>
+              <p className="lead">
+                No te enseño solo a usar la IA. Te enseño qué método funciona en cada caso, para que le saques partido de
+                verdad.
+              </p>
             </div>
             <ul className="topics">
               {topics.map((topic) => (
@@ -133,9 +137,13 @@ export default function LandingPage() {
                   </div>
                 </li>
               ))}
+              <li className="more">
+                <h3>Y esto es solo el principio</h3>
+                <p>Voy a añadir muchísimas más cosas. Cuando salgan, ya las tienes pagadas.</p>
+              </li>
             </ul>
             <p className="promise">
-              La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y ya la tienes pagada.
+              La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y no pagas nada más.
             </p>
           </div>
         </section>
@@ -152,7 +160,7 @@ export default function LandingPage() {
               <ul className="included">
                 <li>La primera materia y todas las que añada después</li>
                 <li>Las clases que vuelva a grabar cuando algo cambie</li>
-                <li>Sin suscripción. IVA incluido y con factura</li>
+                <li>Pago seguro con Stripe, sin suscripción. IVA incluido y con factura</li>
               </ul>
               <BuyForm open={salesOpen()}>{BUY}</BuyForm>
             </div>
@@ -165,6 +173,10 @@ export default function LandingPage() {
             <div className="faq">
               <Question title="¿Está ya todo grabado?">
                 No. Empiezo por los vídeos animados con IA y voy añadiendo el resto. Lo nuevo no se paga aparte.
+              </Question>
+              <Question title="¿Para quién no es?">
+                Para quien busca dinero rápido sin practicar. Te enseño lo que me ha funcionado a mí, pero no puedo
+                garantizarte ingresos.
               </Question>
               <Question title="¿Qué necesito para hacer los vídeos?">
                 Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en la IA que
