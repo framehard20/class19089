@@ -40,3 +40,19 @@ export const topics: { image: string; title: string; text: string; status: strin
     status: "En camino",
   },
 ];
+
+/** Por qué merece la pena, justo antes del precio. */
+export const reasons: { title: string; text: string }[] = [
+  {
+    title: "Vídeos con IA sin intermediarios",
+    text: "Muchas plataformas usan la IA de otros y te cobran bastante más por cada vídeo. Yo te enseño a ir directo a la IA que lo hace.",
+  },
+  {
+    title: "En vídeo, no en un PDF",
+    text: "Hay quien te vende un PDF y ahí te quedas. Aquí me ves hacerlo, paso a paso.",
+  },
+  {
+    title: "Todo, y para siempre",
+    text: "No son solo vídeos. Te enseño todo lo que voy descubriendo y probando con la IA, y lo que añada ya lo tienes pagado.",
+  },
+];
