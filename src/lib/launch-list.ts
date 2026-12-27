@@ -41,12 +41,15 @@ export async function addToLaunchList(db: LaunchDb, email: string) {
 /** Con menos gente que esta, el contador no enseña ningún número. */
 export const LAUNCH_COUNT_FROM = 25;
 
+/** El número exacto. Solo para el panel privado. */
+export const launchTotal = async (db: LaunchDb) =>
+  (await db
+    .prepare("SELECT COUNT(*) AS total FROM launch_list")
+    .first<number>("total")) ?? 0;
+
 /** Cuántos correos hay guardados, o null si todavía son pocos para enseñarlo. */
 export async function launchCount(db: LaunchDb) {
-  const total =
-    (await db
-      .prepare("SELECT COUNT(*) AS total FROM launch_list")
-      .first<number>("total")) ?? 0;
+  const total = await launchTotal(db);
   return total >= LAUNCH_COUNT_FROM ? total : null;
 }
 

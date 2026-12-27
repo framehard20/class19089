@@ -91,6 +91,14 @@ manda 100 correos al día y 3.000 al mes, y de ahí salen también los códigos 
 Debajo del formulario hay un contador público (`GET /api/avisos`) con el número real de correos guardados. Con menos de 25
 no enseña ninguna cifra. Nunca devuelve correos.
 
+Mientras la venta esté cerrada, el correo se pide solo en la tarjeta del precio, y los botones de arriba llevan ahí. Al
+abrirla vuelven solos los botones de compra.
+
+Para saber qué vídeo trae correos, cada enlace lleva su nombre: `yiltec.es/?v=urus`. Se cuenta la visita y si acabó
+apuntándose, sin unirlo al correo. Se ve en `/panel`, que solo existe para la cuenta de `OWNER_USER_ID`
+(`wrangler.jsonc`): sin sesión pide entrar y a cualquier otra cuenta le responde 404. Si se borra esa cuenta, hay que
+poner el identificador de la nueva.
+
 ## Publicarla (Cloudflare)
 
 `npm run preview` compila la web y la abre en local con el mismo motor que usa Cloudflare.

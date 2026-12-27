@@ -129,7 +129,7 @@ export function launchEmail(siteUrl: string): EmailContent {
     subject: `Ya he abierto ${site.name}`,
     paragraphs: [
       "Hola, soy Mario. Me dejaste tu correo para que te avisara: las clases ya están abiertas.",
-      "Enseño a hacer vídeos con IA, webs y edición, con lo que me ha funcionado a mí.",
+      "Enseño a hacer vídeos con IA, webs, edición y muchas cosas más: todo lo que voy descubriendo y probando con la IA.",
       `Cuesta ${PRICE_LABEL}, en un solo pago. Entran las clases que hay hoy y todas las que vaya añadiendo.`,
       ...(site.refundPolicy ? [site.refundPolicy] : []),
     ],

@@ -10,6 +10,7 @@ import { getDb } from "@/db";
 import { sessions } from "@/db/schema";
 import { hasAccess, lastPurchaseStatus } from "@/lib/access";
 import { formatDate } from "@/lib/dates";
+import { isOwner } from "@/lib/owner";
 import { pendingWithdrawal, refundStatus, type RefundStatus } from "@/lib/refund";
 import { requireUser } from "@/lib/session";
 import { closeSession, updatePassword } from "./actions";
@@ -46,6 +47,15 @@ export default async function AccountPage() {
                 ? "Tu banco ha abierto una disputa por el pago. Hasta que se resuelva no puedes ver las clases."
                 : "Te hemos devuelto el dinero, así que ya no puedes ver las clases."}
               {site.contactEmail && ` Si es un error, escríbeme a ${site.contactEmail}.`}
+            </p>
+          </section>
+        )}
+
+        {isOwner(user.userId) && (
+          <section className="panel">
+            <h2>Solo para ti</h2>
+            <p>
+              <Link href="/panel">Ver quién entra desde cada enlace</Link>
             </p>
           </section>
         )}

@@ -8,14 +8,16 @@ import { NoCopy } from "@/components/no-copy";
 import { Reel } from "@/components/reel";
 import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
-import { examples, topics } from "@/content/landing";
-import { PRICE_LABEL, site } from "@/content/site";
+import { examples, reasons, topics } from "@/content/landing";
+import { dataController, PRICE_LABEL, site } from "@/content/site";
 import { salesOpen } from "@/lib/checkout";
 
 const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 
 /** Estática: se sirve gratis y sin límite de visitas. Su CSP la genera scripts/cloudflare-assets.mts. */
 export default function LandingPage() {
+  // Con la venta cerrada nadie puede pagar: los botones llevan a dejar el correo en vez de prometer una compra
+  const waiting = !salesOpen() && dataController() !== null;
   return (
     <div className="no-copy">
       <NoCopy />
@@ -33,7 +35,13 @@ export default function LandingPage() {
           <a href="/entrar" className="login nav-login">
             Ya soy alumno
           </a>
-          <BuyLink className="small">Comprar</BuyLink>
+          {waiting ? (
+            <a href="#aviso" className="button small">
+              Avísame
+            </a>
+          ) : (
+            <BuyLink className="small">Comprar</BuyLink>
+          )}
         </div>
       </header>
 
@@ -49,9 +57,15 @@ export default function LandingPage() {
             </h1>
             <p className="lead">
               Soy Mario, estudio 4º de Ingeniería del Software y llevo 2 años importando de China y vendiendo por redes
-              sociales. Te enseño vídeos con IA, webs y edición, paso a paso.
+              sociales. Te enseño vídeos con IA, webs, edición y todo lo que voy descubriendo con la IA.
             </p>
-            <BuyLink>{BUY}</BuyLink>
+            {waiting ? (
+              <a href="#aviso" className="button">
+                Avísame cuando abra
+              </a>
+            ) : (
+              <BuyLink>{BUY}</BuyLink>
+            )}
             <a href="/entrar" className="login hero-login">
               Ya soy alumno
             </a>
@@ -71,8 +85,9 @@ export default function LandingPage() {
             {site.introVideo && <IntroVideo {...site.introVideo} />}
             <div className="intro-text">
               <p className="lead">
-                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender, también en cursos que no me sirvieron de
-                nada. Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento lo que me ha fallado.
+                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender. Compré cursos que no enseñaban bien lo que
+                vendían y me llevé un buen chasco, así que sé lo difícil que es saber de quién fiarte.
+                Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento también lo que me ha fallado.
               </p>
               <p className="lead">
                 Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi
@@ -147,6 +162,24 @@ export default function LandingPage() {
             <p className="promise">
               La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y no pagas nada más.
             </p>
+          </div>
+        </section>
+
+        <section className="band cream" id="por-que">
+          <div className="wrap reasons">
+            <h2>Podría cobrarlo mucho más caro. Prefiero que aprendas</h2>
+            <p className="lead">
+              Yo he invertido unos 4.000&nbsp;€ en aprenderlo, y eso no se lo puede permitir todo el mundo. En cambio,{" "}
+              {PRICE_LABEL} es un simple billete.
+            </p>
+            <ul>
+              {reasons.map((reason) => (
+                <li key={reason.title}>
+                  <h3>{reason.title}</h3>
+                  <p>{reason.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

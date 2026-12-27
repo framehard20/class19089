@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { LaunchCounter } from "@/components/launch-counter";
 import { LAUNCH_CONSENT } from "@/content/launch";
+import { track } from "@/lib/client-funnel";
 
 const errors: Record<number, string> = {
   400: "Ese correo no parece correcto. Revísalo.",
@@ -30,7 +31,11 @@ export function NotifyForm() {
           web: data.get("web"),
         }),
       });
-      if (response.status === 204) return setState("done");
+      if (response.status === 204) {
+        // Solo cuenta de qué enlace viene la visita: el correo no se envía ni se une a este dato
+        track("launch_signup");
+        return setState("done");
+      }
       setError(errors[response.status] ?? FAILED);
     } catch {
       setError(FAILED);
@@ -40,7 +45,7 @@ export function NotifyForm() {
 
   if (state === "done") {
     return (
-      <div className="notify">
+      <div className="notify" id="aviso">
         <p className="notify-done" role="status">
           <strong>Apuntado.</strong> Te escribiré el día que abra la venta.
         </p>
@@ -50,7 +55,7 @@ export function NotifyForm() {
   }
 
   return (
-    <form className="notify" onSubmit={submit}>
+    <form className="notify" id="aviso" onSubmit={submit}>
       <label htmlFor="aviso-correo">
         Déjame tu correo y te aviso el día que abra
       </label>
