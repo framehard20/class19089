@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { expect, test } from "vitest";
 import { LAUNCH_CONSENT } from "@/content/launch";
@@ -11,9 +12,7 @@ import {
 
 function memoryDb() {
   const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(
-    "CREATE TABLE launch_list (email TEXT PRIMARY KEY, consent TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)",
-  );
+  sqlite.exec(readFileSync("cloudflare/launch-list.sql", "utf8"));
   const db: LaunchDb = {
     prepare: (sql) => ({
       bind: (...values) => ({

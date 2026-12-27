@@ -70,7 +70,13 @@ Falta por construir: las clases con vídeo protegido, el panel de administració
 
 Con la venta cerrada, la portada pide el correo a quien quiera el aviso. Solo aparece si `site.ts` tiene `ownerName` y
 `contactEmail`, porque la política de privacidad debe decir quién guarda los datos. Se guardan en la base de datos D1
-`yiltec-avisos` de Cloudflare (Unión Europea), y hay que borrarlos como mucho 30 días después de avisar.
+`yiltec-avisos` de Cloudflare (Unión Europea; la tabla está en `cloudflare/launch-list.sql`) y se borran solos 29 días
+después de avisar.
+
+El aviso (`launchEmail` en `src/content/emails.ts`) sale solo, por orden de llegada y una vez a cada persona, cuando se
+cumplen las dos condiciones: la venta está abierta y `LAUNCH_NOTICES_PER_DAY` (`wrangler.jsonc`) no es 0. Resend gratis
+manda 100 correos al día y 3.000 al mes, y de ahí salen también los códigos de registro, así que con ese plan el tope es
+40. Con Resend Pro se puede subir hasta el tamaño de la lista: van 100 por hora, de 8 a 19 h UTC.
 
 Debajo del formulario hay un contador público (`GET /api/avisos`) con el número real de correos guardados. Con menos de 25
 no enseña ninguna cifra. Nunca devuelve correos.

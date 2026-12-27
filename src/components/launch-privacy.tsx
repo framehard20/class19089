@@ -22,8 +22,9 @@ export function LaunchPrivacy() {
         cumplirse un año.
       </p>
       <p>
-        <strong>Dónde:</strong> en Cloudflare, que aloja esta web, en servidores de la Unión Europea. No se lo doy ni se lo
-        vendo a nadie más.
+        <strong>Dónde:</strong> en Cloudflare, que aloja esta web, en servidores de la Unión Europea. El día del aviso lo usa
+        también Resend, la empresa de Estados Unidos que envía los correos de esta web. No se lo doy ni se lo vendo a nadie
+        más.
       </p>
       <p>
         <strong>Tus derechos:</strong> puedes pedirme ver, corregir, borrar o llevarte tus datos, o que limite su uso. Si
