@@ -3,7 +3,7 @@ export const site = {
   name: "YILTEC",
   title: "Te enseño todo lo que me ha funcionado. 20\u00a0€, para siempre.",
   description:
-    "Mario, estudiante de 4º de Ingeniería del Software que lleva 2 años importando de China y vendiendo por redes sociales, enseña vídeos con IA, webs y edición. Un solo pago de 20 € y todo lo que añada después, incluido.",
+    "Mario, estudiante de 4º de Ingeniería del Software que lleva 2 años importando de China y vendiendo por redes sociales, enseña vídeos con IA, webs, edición y todo lo que va descubriendo con la IA. Un solo pago de 20 € y todo lo que añada después, incluido.",
   instagramUser: null as string | null,
   contactEmail: "hola@yiltec.es" as string | null,
   /** Nombre y apellidos de quien responde de los datos personales. Sale en la política de privacidad */
