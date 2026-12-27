@@ -71,8 +71,9 @@ export default function LandingPage() {
             {site.introVideo && <IntroVideo {...site.introVideo} />}
             <div className="intro-text">
               <p className="lead">
-                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender, también en cursos que no me sirvieron de
-                nada. Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento lo que me ha fallado.
+                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender. Compré cursos que no enseñaban bien lo que
+                vendían y me llevé un buen chasco, así que sé lo difícil que es saber de quién fiarte.
+                Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento también lo que me ha fallado.
               </p>
               <p className="lead">
                 Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi
