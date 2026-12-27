@@ -42,7 +42,7 @@ export function BuyForm({ children, open }: { children: string; open: boolean })
     return (
       <div className="buy-form">
         <p className="button wide soon">La venta abre pronto</p>
-        <NotifyForm id="aviso-precio" />
+        <NotifyForm />
       </div>
     );
   }

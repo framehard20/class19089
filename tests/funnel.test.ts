@@ -14,7 +14,7 @@ async function attributionFor(search: string) {
 }
 
 test("el enlace corto ?v= dice de qué vídeo viene la visita", async () => {
-  expect((await attributionFor("?v=urus")).utmContent).toBe("urus");
+  expect((await attributionFor("?v=Urus")).utmContent).toBe("urus");
 });
 
 test("utm_content manda sobre ?v=", async () => {

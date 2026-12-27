@@ -294,6 +294,68 @@
   font-size: 15px;
 }
 
+/* Panel privado */
+.periods {
+  display: flex;
+  gap: 10px;
+}
+
+.periods a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1px solid #a08672;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.periods [aria-current] {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats :is(th, td) {
+  padding: 14px 0 14px 12px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: baseline;
+}
+
+.stats thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.stats th:first-child {
+  padding-left: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.stats td,
+.stats tfoot {
+  font-weight: 700;
+}
+
+.stats small {
+  display: inline-block;
+  min-width: 52px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
 @media (min-width: 900px) {
   .access {
     align-content: center;

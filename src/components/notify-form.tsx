@@ -13,13 +13,7 @@ const errors: Record<number, string> = {
 const FAILED = "No se ha podido guardar tu correo. Inténtalo otra vez.";
 
 /** Deja el correo para el aviso del lanzamiento. Solo dice «apuntado» cuando el servidor confirma que está guardado. */
-export function NotifyForm({
-  id = "aviso",
-  counter = true,
-}: {
-  id?: string;
-  counter?: boolean;
-}) {
+export function NotifyForm() {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
 
@@ -51,30 +45,30 @@ export function NotifyForm({
 
   if (state === "done") {
     return (
-      <div className="notify" id={id}>
+      <div className="notify" id="aviso">
         <p className="notify-done" role="status">
           <strong>Apuntado.</strong> Te escribiré el día que abra la venta.
         </p>
-        {counter && <LaunchCounter joined />}
+        <LaunchCounter joined />
       </div>
     );
   }
 
   return (
-    <form className="notify" id={id} onSubmit={submit}>
-      <label htmlFor={`${id}-correo`}>
+    <form className="notify" id="aviso" onSubmit={submit}>
+      <label htmlFor="aviso-correo">
         Déjame tu correo y te aviso el día que abra
       </label>
       <div className="notify-row">
         <input
-          id={`${id}-correo`}
+          id="aviso-correo"
           name="email"
           type="email"
           autoComplete="email"
           placeholder="tu@correo.com"
           maxLength={254}
           required
-          aria-describedby={`${id}-nota`}
+          aria-describedby="aviso-nota"
         />
         <input
           className="trap"
@@ -90,10 +84,10 @@ export function NotifyForm({
       <p role="alert" className="form-message">
         {error}
       </p>
-      <p className="notify-note" id={`${id}-nota`}>
+      <p className="notify-note" id="aviso-nota">
         {LAUNCH_CONSENT} <Link href="/legal/privacidad">Privacidad</Link>
       </p>
-      {counter && <LaunchCounter />}
+      <LaunchCounter />
     </form>
   );
 }

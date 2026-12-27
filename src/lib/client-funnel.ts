@@ -13,7 +13,7 @@ export function getAttribution(): Attribution {
       utmMedium: utm("utm_medium"),
       utmCampaign: utm("utm_campaign"),
       // `?v=` es la forma corta, para enlaces que se ven en un mensaje
-      utmContent: utm("utm_content") ?? utm("v"),
+      utmContent: (utm("utm_content") ?? utm("v"))?.toLowerCase(),
       referrerHost: externalReferrer(),
     };
   }

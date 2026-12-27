@@ -885,6 +885,7 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 }
 
 .notify {
+  scroll-margin-top: 64px;
   display: grid;
   gap: 12px;
 }
@@ -929,24 +930,6 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 
 .notify-note a {
   text-decoration: underline;
-}
-
-.hero .notify {
-  width: 100%;
-  max-width: 480px;
-  scroll-margin-top: 96px;
-}
-
-.hero .notify-note {
-  color: #e9cfbd;
-}
-
-.hero .notify-done {
-  color: var(--ink);
-}
-
-.hero .form-message:empty {
-  display: none;
 }
 
 .notify-done {
