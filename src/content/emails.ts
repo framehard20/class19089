@@ -123,6 +123,24 @@ export function codeEmail(code: string, purpose: "signup" | "reset"): EmailConte
   });
 }
 
+/** Aviso al dueño de un cambio en el doble factor del panel. */
+export function adminAlertEmail(siteUrl: string, change: "enabled" | "removed" | "recovery" | "renewed", at: Date): EmailContent {
+  const what = {
+    enabled: "Se ha activado el doble factor del panel de administrador",
+    removed: "Se ha quitado el doble factor del panel de administrador",
+    recovery: "Se ha entrado al panel con un código de recuperación",
+    renewed: "Se han creado códigos de recuperación nuevos",
+  }[change];
+  return compose({
+    subject: what,
+    paragraphs: [
+      `${what} el ${formatDateTime(at)}.`,
+      "Si has sido tú, no tienes que hacer nada. Si no, cambia ya la contraseña: se cerrarán todas las sesiones.",
+    ],
+    button: { label: "Cambiar la contraseña", url: `${siteUrl}/recuperar` },
+  });
+}
+
 /** El único correo que recibe quien se apuntó al aviso del lanzamiento. */
 export function launchEmail(siteUrl: string): EmailContent {
   return compose({

@@ -18,7 +18,21 @@ const AUDIT_DAYS = 365;
 
 /** Quién hace la petición, para los límites y el registro de actividad */
 export type Client = { ip: string; userAgent: string | null };
-type AuditType = "signup" | "login" | "login_failed" | "password_reset" | "password_changed" | "logout" | "session_closed" | "refund_waived";
+type AuditType =
+  | "signup"
+  | "login"
+  | "login_failed"
+  | "password_reset"
+  | "password_changed"
+  | "logout"
+  | "session_closed"
+  | "refund_waived"
+  | "two_factor_enabled"
+  | "two_factor_ok"
+  | "two_factor_failed"
+  | "two_factor_removed"
+  | "recovery_code_used"
+  | "recovery_codes_renewed";
 type Purpose = (typeof emailChallenges.$inferSelect)["purpose"];
 
 const inMinutes = (minutes: number) => new Date(Date.now() + minutes * MINUTE);
@@ -85,7 +99,7 @@ export async function completeChallenge(
   input: { token: string; code: string; newPassword?: string },
   client: Client,
   deviceLimit: number | null,
-): Promise<{ sessionToken: string } | "invalid"> {
+): Promise<{ sessionToken: string; userId: string } | "invalid"> {
   // Se cuenta el intento antes de comparar, para que las peticiones simultáneas no ganen intentos
   const [challenge] = await db
     .update(emailChallenges)
@@ -132,7 +146,7 @@ export async function completeChallenge(
   if (!userId) return "invalid";
 
   await audit(db, challenge.purpose === "signup" ? "signup" : "password_reset", userId, client);
-  return { sessionToken: await createSession(db, userId, client, deviceLimit) };
+  return { sessionToken: await createSession(db, userId, client, deviceLimit), userId };
 }
 
 export async function logIn(
@@ -140,7 +154,7 @@ export async function logIn(
   input: { email: string; password: string },
   client: Client,
   deviceLimit: number | null,
-): Promise<{ sessionToken: string } | "invalid" | "limited"> {
+): Promise<{ sessionToken: string; userId: string } | "invalid" | "limited"> {
   const pairKey = `login:${input.email}:${client.ip}`;
   const allowed = await withinLimits(db, [
     { key: pairKey, max: 5, minutes: 15 },
@@ -157,7 +171,7 @@ export async function logIn(
 
   await db.delete(rateLimits).where(eq(rateLimits.key, sha256(pairKey)));
   await audit(db, "login", user.id, client);
-  return { sessionToken: await createSession(db, user.id, client, deviceLimit) };
+  return { sessionToken: await createSession(db, user.id, client, deviceLimit), userId: user.id };
 }
 
 /** Cambia la contraseña y cierra el resto de sesiones. */
@@ -209,6 +223,7 @@ export async function findSession(db: Db, token: string) {
     .select({
       id: sessions.id,
       lastSeenAt: sessions.lastSeenAt,
+      twoFactorAt: sessions.twoFactorAt,
       userId: users.id,
       email: users.email,
       name: users.name,

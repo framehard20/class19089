@@ -19,6 +19,16 @@ const code = z
   .transform((value) => value.replace(/\D/g, ""))
   .pipe(z.string().length(6, "El código tiene 6 números."));
 
+/** De Authy, o uno de los de recuperación. */
+export const twoFactorSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .max(40)
+    .transform((value) => (/^[\d\s-]+$/.test(value) ? value.replace(/\D/g, "") : value))
+    .pipe(z.string().min(6, "El código de Authy tiene 6 números.")),
+});
+
 export const signupSchema = z
   .object({
     name: z.string().trim().min(1, "Escribe tu nombre.").max(80, "El nombre es demasiado largo."),

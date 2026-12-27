@@ -20,16 +20,16 @@ async function visit(link: string | undefined, ...types: EventType[]) {
   for (const type of types) await recordEvent(db, type, { visitId, utmContent: link });
 }
 
-it("cuenta visitas y apuntados de cada enlace, primero el que más correos trae", async () => {
+it("cuenta visitas, apuntados y ventas de cada enlace, primero el que más correos trae", async () => {
   await visit("bio", "visit", "video_25");
   await visit("bio", "visit");
-  await visit("urus", "visit", "launch_signup");
+  await visit("urus", "visit", "launch_signup", "payment_completed");
   await visit(undefined, "visit");
   await visit("prueba", "launch_signup");
   expect(await linkStats(db)).toEqual([
-    { link: "urus", visits: 1, signups: 1 },
-    { link: "bio", visits: 2, signups: 0 },
-    { link: null, visits: 1, signups: 0 },
+    { link: "urus", visits: 1, signups: 1, sales: 1 },
+    { link: "bio", visits: 2, signups: 0, sales: 0 },
+    { link: null, visits: 1, signups: 0, sales: 0 },
   ]);
 });
 

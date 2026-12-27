@@ -1,12 +1,14 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { getDb } from "@/db";
 import { hasAccess } from "./access";
 import { CHALLENGE_MINUTES, SESSION_DAYS, findSession, type Client } from "./accounts";
 import { siteUrl } from "./http";
+import { isOwner } from "./owner";
 import { refundStatus } from "./refund";
+import { isVerified } from "./two-factor";
 
 const secure = () => siteUrl().startsWith("https://");
 /** El prefijo __Host- impide que otro subdominio fije la cookie, pero exige HTTPS. */
@@ -39,10 +41,24 @@ export async function requireUser() {
   return (await getSession()) ?? redirect("/entrar");
 }
 
+/** Solo para la pantalla que pide el doble factor. Para cualquier otra cuenta, el panel no existe. */
+export async function requireOwner() {
+  const user = await requireUser();
+  if (!isOwner(user.userId)) notFound();
+  return user;
+}
+
+/** Para todo el panel. Hay que llamarla en cada página y acción: exige ser el dueño y haber pasado el doble factor. */
+export async function requireAdmin() {
+  const user = await requireOwner();
+  if (!isVerified(user)) redirect("/panel/verificar");
+  return user;
+}
+
 /** Para todo el contenido de pago. Hay que llamarla en cada página y acción, no basta con el layout. */
 export async function requireStudent() {
   const user = await requireUser();
-  if (!(await hasAccess(getDb(), user.email))) redirect("/cuenta");
+  if (!isOwner(user.userId) && !(await hasAccess(getDb(), user.email))) redirect("/cuenta");
   return user;
 }
 

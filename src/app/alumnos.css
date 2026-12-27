@@ -369,6 +369,91 @@
   font-weight: 400;
 }
 
+.panel h3 {
+  font-size: 19px;
+}
+
+.panel .fine {
+  color: var(--soft);
+}
+
+.panel details {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.panel summary {
+  min-height: 32px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel details[open] > * + * {
+  margin-top: 14px;
+}
+
+.secret,
+.recovery li {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--cream);
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.recovery,
+.recovery ul,
+.copy {
+  display: grid;
+  gap: 14px;
+}
+
+.recovery ul {
+  gap: 8px;
+}
+
+.copy span:empty {
+  display: none;
+}
+
+.qr {
+  display: block;
+  width: min(100%, 260px);
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #a08672;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.sessions li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  flex: none;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.status.alert {
+  color: #a81f08;
+}
+
 @media (min-width: 900px) {
   .access {
     align-content: center;

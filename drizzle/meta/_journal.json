@@ -36,6 +36,13 @@
       "when": 1798018759177,
       "tag": "0004_desistimiento",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798396676098,
+      "tag": "0005_doble_factor",
+      "breakpoints": true
     }
   ]
 }

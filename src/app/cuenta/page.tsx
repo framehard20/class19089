@@ -1,7 +1,6 @@
 import { and, desc, eq, gt } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { userAgentFromString } from "next/server";
 import { AccountForm } from "@/components/account-form";
 import { StudentShell } from "@/components/student-shell";
 import { WITHDRAW_LABEL } from "@/content/refund";
@@ -10,6 +9,7 @@ import { getDb } from "@/db";
 import { sessions } from "@/db/schema";
 import { hasAccess, lastPurchaseStatus } from "@/lib/access";
 import { formatDate } from "@/lib/dates";
+import { deviceName } from "@/lib/device";
 import { isOwner } from "@/lib/owner";
 import { pendingWithdrawal, refundStatus, type RefundStatus } from "@/lib/refund";
 import { requireUser } from "@/lib/session";
@@ -21,6 +21,7 @@ const date = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeStyle: 
 
 export default async function AccountPage() {
   const user = await requireUser();
+  const owner = isOwner(user.userId);
   const [active, refund, withdrawnAt, open] = await Promise.all([
     hasAccess(getDb(), user.email),
     refundStatus(getDb(), user.email),
@@ -39,7 +40,7 @@ export default async function AccountPage() {
       <div className="wrap narrow account">
         <h1>Mi cuenta</h1>
 
-        {!active && (
+        {!active && !owner && (
           <section className="panel warning" role="alert">
             <h2>Tu acceso está cerrado</h2>
             <p>
@@ -51,11 +52,11 @@ export default async function AccountPage() {
           </section>
         )}
 
-        {isOwner(user.userId) && (
+        {owner && (
           <section className="panel">
             <h2>Solo para ti</h2>
             <p>
-              <Link href="/panel">Ver quién entra desde cada enlace</Link>
+              <Link href="/panel">Abrir el panel de administrador</Link>
             </p>
           </section>
         )}
@@ -122,9 +123,4 @@ function refundLabel(refund: RefundStatus): string {
     case "expired":
       return "El plazo de 14 días ya ha pasado";
   }
-}
-
-function deviceName(userAgent: string | null): string {
-  const { browser, os } = userAgentFromString(userAgent ?? undefined);
-  return [browser.name, os.name].filter(Boolean).join(" en ") || "Dispositivo desconocido";
 }
