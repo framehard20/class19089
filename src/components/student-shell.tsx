@@ -3,7 +3,7 @@ import { Brand } from "@/components/brand";
 import { logOut } from "@/app/cuenta/actions";
 import "@/app/alumnos.css";
 
-export function StudentShell({ current, children }: { current: "clases" | "cuenta"; children: React.ReactNode }) {
+export function StudentShell({ current, children }: { current?: "clases" | "cuenta"; children: React.ReactNode }) {
   const link = (href: "/clases" | "/cuenta", label: string) => (
     <Link href={href} aria-current={href === `/${current}` ? "page" : undefined}>
       {label}

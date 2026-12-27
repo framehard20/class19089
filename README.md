@@ -85,14 +85,9 @@ Mientras la venta esté cerrada, la portada pide el correo arriba del todo y el 
 vuelven solos los botones de compra.
 
 Para saber qué vídeo trae correos, cada enlace lleva su nombre: `yiltec.es/?v=urus`. Se cuenta la visita y si acabó
-apuntándose, sin unirlo al correo:
-
-```sql
-select coalesce(utm_content, 'sin etiqueta') as enlace,
-  count(*) filter (where type = 'visit') as visitas,
-  count(*) filter (where type = 'launch_signup') as apuntados
-from funnel_events group by 1 order by 3 desc, 2 desc;
-```
+apuntándose, sin unirlo al correo. Se ve en `/panel`, que solo existe para la cuenta de `OWNER_USER_ID`
+(`wrangler.jsonc`): sin sesión pide entrar y a cualquier otra cuenta le responde 404. Si se borra esa cuenta, hay que
+poner el identificador de la nueva.
 
 ## Publicarla (Cloudflare)
 
