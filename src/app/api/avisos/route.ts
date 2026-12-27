@@ -1,8 +1,31 @@
 import { dataController } from "@/content/site";
 import { isSameOrigin, readSmallJson } from "@/lib/http";
-import { addToLaunchList, launchBindings, signupSchema } from "@/lib/launch-list";
+import {
+  addToLaunchList,
+  launchBindings,
+  launchCount,
+  signupSchema,
+} from "@/lib/launch-list";
 
 const reply = (status: number) => new Response(null, { status });
+
+/** Cuánta gente se ha apuntado, para el contador público. Nunca devuelve correos. */
+export async function GET() {
+  const { db } = launchBindings();
+  if (!db || !dataController()) return reply(503);
+  try {
+    return Response.json(
+      { count: await launchCount(db) },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    console.error(
+      "Contador del lanzamiento:",
+      error instanceof Error ? error.message : "error",
+    );
+    return reply(503);
+  }
+}
 
 /** Apunta un correo para el aviso del lanzamiento. Solo responde 204 si está guardado de verdad. */
 export async function POST(request: Request) {
@@ -19,7 +42,10 @@ export async function POST(request: Request) {
   try {
     await addToLaunchList(db, parsed.data.email);
   } catch (error) {
-    console.error("Lista del lanzamiento:", error instanceof Error ? error.message : "error");
+    console.error(
+      "Lista del lanzamiento:",
+      error instanceof Error ? error.message : "error",
+    );
     return reply(503);
   }
   return reply(204);

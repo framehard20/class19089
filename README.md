@@ -72,6 +72,9 @@ Con la venta cerrada, la portada pide el correo a quien quiera el aviso. Solo ap
 `contactEmail`, porque la política de privacidad debe decir quién guarda los datos. Se guardan en la base de datos D1
 `yiltec-avisos` de Cloudflare (Unión Europea), y hay que borrarlos como mucho 30 días después de avisar.
 
+Debajo del formulario hay un contador público (`GET /api/avisos`) con el número real de correos guardados. Con menos de 25
+no enseña ninguna cifra. Nunca devuelve correos.
+
 ## Publicarla (Cloudflare)
 
 `npm run preview` compila la web y la abre en local con el mismo motor que usa Cloudflare.

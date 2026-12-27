@@ -5,9 +5,14 @@ import { LAUNCH_CONSENT } from "@/content/launch";
 
 /** Lo que se usa de la base de datos D1 de Cloudflare. */
 export type LaunchDb = {
-  prepare(sql: string): { bind(...values: string[]): { run(): Promise<{ success: boolean }> } };
+  prepare(sql: string): {
+    bind(...values: string[]): { run(): Promise<{ success: boolean }> };
+    first<T>(column: string): Promise<T | null>;
+  };
 };
-export type LaunchLimit = { limit(options: { key: string }): Promise<{ success: boolean }> };
+export type LaunchLimit = {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+};
 
 declare global {
   interface CloudflareEnv {
@@ -25,10 +30,24 @@ export const signupSchema = z.object({
 /** Guarda el correo. Si ya estaba, no cambia nada y tampoco lo dice. Falla si no se ha podido guardar. */
 export async function addToLaunchList(db: LaunchDb, email: string) {
   const { success } = await db
-    .prepare("INSERT INTO launch_list (email, consent) VALUES (?1, ?2) ON CONFLICT (email) DO NOTHING")
+    .prepare(
+      "INSERT INTO launch_list (email, consent) VALUES (?1, ?2) ON CONFLICT (email) DO NOTHING",
+    )
     .bind(email, LAUNCH_CONSENT)
     .run();
   if (!success) throw new Error("No se ha guardado el correo");
+}
+
+/** Con menos gente que esta, el contador no enseña ningún número. */
+export const LAUNCH_COUNT_FROM = 25;
+
+/** Cuántos correos hay guardados, o null si todavía son pocos para enseñarlo. */
+export async function launchCount(db: LaunchDb) {
+  const total =
+    (await db
+      .prepare("SELECT COUNT(*) AS total FROM launch_list")
+      .first<number>("total")) ?? 0;
+  return total >= LAUNCH_COUNT_FROM ? total : null;
 }
 
 export function launchBindings(): { db?: LaunchDb; limit?: LaunchLimit } {

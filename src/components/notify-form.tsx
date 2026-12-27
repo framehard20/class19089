@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { LaunchCounter } from "@/components/launch-counter";
 import { LAUNCH_CONSENT } from "@/content/launch";
 
 const errors: Record<number, string> = {
@@ -24,7 +25,10 @@ export function NotifyForm() {
       const response = await fetch("/api/avisos", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), web: data.get("web") }),
+        body: JSON.stringify({
+          email: data.get("email"),
+          web: data.get("web"),
+        }),
       });
       if (response.status === 204) return setState("done");
       setError(errors[response.status] ?? FAILED);
@@ -36,15 +40,20 @@ export function NotifyForm() {
 
   if (state === "done") {
     return (
-      <p className="notify-done" role="status">
-        <strong>Apuntado.</strong> Te escribiré el día que abra la venta.
-      </p>
+      <div className="notify">
+        <p className="notify-done" role="status">
+          <strong>Apuntado.</strong> Te escribiré el día que abra la venta.
+        </p>
+        <LaunchCounter joined />
+      </div>
     );
   }
 
   return (
     <form className="notify" onSubmit={submit}>
-      <label htmlFor="aviso-correo">Déjame tu correo y te aviso el día que abra</label>
+      <label htmlFor="aviso-correo">
+        Déjame tu correo y te aviso el día que abra
+      </label>
       <div className="notify-row">
         <input
           id="aviso-correo"
@@ -56,7 +65,13 @@ export function NotifyForm() {
           required
           aria-describedby="aviso-nota"
         />
-        <input className="trap" name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <input
+          className="trap"
+          name="web"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
         <button className="button" type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Guardando…" : "Avísame"}
         </button>
@@ -67,6 +82,7 @@ export function NotifyForm() {
       <p className="notify-note" id="aviso-nota">
         {LAUNCH_CONSENT} <Link href="/legal/privacidad">Privacidad</Link>
       </p>
+      <LaunchCounter />
     </form>
   );
 }
