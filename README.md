@@ -56,6 +56,16 @@ select email, created_at, refund_waived_at from purchases
 where status = 'paid' and refund_waived_at is null and created_at > now() - interval '15 days';
 ```
 
+`/desistir` es el botón de desistimiento obligatorio (art. 106 bis de la ley de consumidores). Funciona sin cuenta, envía
+el acuse con fecha y hora y avisa a `contactEmail`. No devuelve el dinero solo: hay que hacerlo en Stripe en 14 días, y
+al hacerlo se cierra el acceso. Las devoluciones pendientes:
+
+```sql
+select w.created_at, w.name, w.email, p.stripe_payment_intent_id, w.acknowledged_at
+from withdrawals w join purchases p on p.id = w.purchase_id
+where w.outcome = 'accepted' and w.cancelled_at is null and p.status = 'paid' order by 1;
+```
+
 Los correos salen por Resend (`RESEND_API_KEY` y `EMAIL_FROM`). En desarrollo, sin esos valores, aparecen en la consola.
 
 Si alguien pagó con un correo equivocado, se corrige en la compra (en minúsculas) y ya puede registrarse:
@@ -64,7 +74,7 @@ Si alguien pagó con un correo equivocado, se corrige en la compra (en minúscul
 update purchases set email = 'correcto@ejemplo.com' where email = 'equivocado@ejemplo.com';
 ```
 
-Falta por construir: las clases con vídeo protegido, el panel de administración y Turnstile.
+Falta por construir: las clases con vídeo protegido, subirlas desde el panel y Turnstile.
 
 ## Aviso del lanzamiento
 
@@ -88,6 +98,31 @@ Para saber qué vídeo trae correos, cada enlace lleva su nombre: `yiltec.es/?v=
 apuntándose, sin unirlo al correo. Se ve en `/panel`, que solo existe para la cuenta de `OWNER_USER_ID`
 (`wrangler.jsonc`): sin sesión pide entrar y a cualquier otra cuenta le responde 404. Si se borra esa cuenta, hay que
 poner el identificador de la nueva.
+
+## Panel de administrador
+
+`/panel` enseña la gente que trae cada enlace, los alumnos y compras, y los últimos movimientos de la cuenta. Hacen falta
+dos cosas: ser la cuenta de `OWNER_USER_ID` y un código de Authy (o de cualquier aplicación de códigos TOTP), que se pide
+cada 4 horas en cada sesión. Toda página o acción del panel tiene que llamar a `requireAdmin()` (`src/lib/session.ts`).
+
+La primera visita obliga a configurar Authy y da 8 códigos de recuperación de un solo uso. Recuperar la contraseña por
+correo no quita el doble factor. Cada cambio avisa por correo al dueño.
+
+`TWO_FACTOR_KEY` (32 bytes en base64) cifra la clave de Authy y se guarda como secreto del Worker. Si se pierde o se
+cambia, hay que configurar Authy otra vez con los pasos de abajo.
+
+**Sin móvil y sin códigos de recuperación**, en el editor SQL de Neon, y después abre `/panel` enseguida para configurarlo:
+
+```sql
+begin;
+delete from recovery_codes where user_id = 'OWNER_USER_ID';
+delete from two_factor where user_id = 'OWNER_USER_ID';
+delete from sessions where user_id = 'OWNER_USER_ID';
+commit;
+```
+
+La cuenta del dueño no necesita compra. Se crea insertando la fila en `users` con una contraseña aleatoria que nadie
+conoce, y el dueño pone la suya desde `/recuperar`.
 
 ## Publicarla (Cloudflare)
 
@@ -123,6 +158,7 @@ una sesión cerrada o una compra devuelta seguirían valiendo un rato.
 - **Correos sin compra:** el registro y la recuperación responden igual exista o no la compra, y el correo se envía después de responder.
 - **Sesiones:** cookie `HttpOnly`, `Secure` y `SameSite=Lax`, 30 días como máximo. Cambiar la contraseña cierra las demás. `deviceLimit` limita cuántas puede haber abiertas.
 - **Límites de intentos:** en el acceso, los códigos y el cambio de contraseña, por correo y por IP. `CLIENT_IP_HEADER` debe ser una cabecera que escriba el proxy, no el visitante.
+- **Panel:** doble factor obligatorio. La clave va cifrada con AES-256-GCM, cada código vale una vez y hay 5 intentos cada 15 minutos.
 - **Registro de actividad:** `audit_log` guarda accesos y cambios con IP y navegador durante un año. Hay que citarlo en la política de privacidad.
 - **Pendiente en Cloudflare:** límite de peticiones en `/api/checkout` y `/api/events`, y bloqueo de rastreadores. `robots.txt` solo disuade.
 

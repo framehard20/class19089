@@ -17,6 +17,7 @@ import {
 import { completeChallenge, findChallenge, logIn, purgeExpired, resendCode, startChallenge } from "@/lib/accounts";
 import { sendEmail, type Email } from "@/lib/email";
 import { siteUrl } from "@/lib/http";
+import { isOwner } from "@/lib/owner";
 import { getClient, readChallengeToken, setChallengeToken, startSession } from "@/lib/session";
 
 const LIMITED = "Demasiados intentos. Espera un rato y vuelve a probar.";
@@ -69,7 +70,7 @@ export async function verifyCode(_: FormState, form: FormData): Promise<FormStat
     return { error: "El código no es correcto o ha caducado. Tras 5 fallos hay que pedir otro." };
   }
   await startSession(result.sessionToken);
-  redirect("/clases");
+  redirect(isOwner(result.userId) ? "/panel" : "/clases");
 }
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
@@ -82,5 +83,5 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
 
   await startSession(result.sessionToken);
   after(() => purgeExpired(getDb()).catch((error) => console.error("No se pudo limpiar lo caducado", error)));
-  redirect("/clases");
+  redirect(isOwner(result.userId) ? "/panel" : "/clases");
 }

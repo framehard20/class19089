@@ -6,11 +6,11 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // Fuera de aquí, SITE_URL también tiene que estar en las variables de compilación
-  // OWNER_USER_ID es la cuenta que puede abrir /panel (tabla users)
+  // OWNER_USER_ID es la cuenta que puede abrir /panel (tabla users). Además pide el doble factor, que necesita el secreto TWO_FACTOR_KEY
   "vars": {
     "SITE_URL": "https://yiltec.es",
     "CLIENT_IP_HEADER": "cf-connecting-ip",
-    "OWNER_USER_ID": "f3df9f18-2fb9-4d1a-b225-2caa244b18e7",
+    "OWNER_USER_ID": "787d9448-8e02-4370-a306-756b841bc184",
     "EMAIL_FROM": "Mario de YILTEC <hola@yiltec.es>",
     // Avisos del lanzamiento al día. Con 0 no sale ninguno. Está explicado en el README
     "LAUNCH_NOTICES_PER_DAY": "0"

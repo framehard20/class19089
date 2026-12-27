@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { bigserial, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { bigint, bigserial, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 export const purchaseStatus = pgEnum("purchase_status", ["paid", "refunded", "disputed"]);
 
@@ -83,8 +83,36 @@ export const sessions = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    /** Cuándo pasó el doble factor en esta sesión */
+    twoFactorAt: timestamp("two_factor_at", { withTimezone: true }),
   },
   (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+/** Authy u otra aplicación de códigos. Solo protege el panel. */
+export const twoFactor = pgTable("two_factor", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  /** Cifrado con TWO_FACTOR_KEY */
+  secret: text("secret").notNull(),
+  /** Vacío hasta que se escribe el primer código */
+  confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+  /** Último intervalo usado, para que un código no valga dos veces */
+  lastStep: bigint("last_step", { mode: "number" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Cada uno se borra al usarlo */
+export const recoveryCodes = pgTable(
+  "recovery_codes",
+  {
+    codeHash: text("code_hash").primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+  },
+  (t) => [index("recovery_codes_user_idx").on(t.userId)],
 );
 
 export const rateLimits = pgTable("rate_limits", {
@@ -105,4 +133,24 @@ export const auditLog = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("audit_log_user_created_idx").on(t.userId, t.createdAt)],
+);
+
+export const withdrawalOutcome = pgEnum("withdrawal_outcome", ["accepted", "waived", "expired", "not_found"]);
+
+/** Declaraciones de desistimiento, tal como llegaron. Que sea `accepted` no devuelve el dinero: lo hace Mario en Stripe. */
+export const withdrawals = pgTable(
+  "withdrawals",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    purchaseId: uuid("purchase_id").references(() => purchases.id),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    outcome: withdrawalOutcome("outcome").notNull(),
+    /** Cuándo salió el acuse de recibo */
+    acknowledgedAt: timestamp("acknowledged_at", { withTimezone: true }),
+    /** El alumno la retiró al empezar una clase */
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("withdrawals_purchase_idx").on(t.purchaseId)],
 );
