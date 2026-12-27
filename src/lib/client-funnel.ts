@@ -12,7 +12,8 @@ export function getAttribution(): Attribution {
       utmSource: utm("utm_source"),
       utmMedium: utm("utm_medium"),
       utmCampaign: utm("utm_campaign"),
-      utmContent: utm("utm_content"),
+      // `?v=` es la forma corta, para enlaces que se ven en un mensaje
+      utmContent: utm("utm_content") ?? utm("v"),
       referrerHost: externalReferrer(),
     };
   }

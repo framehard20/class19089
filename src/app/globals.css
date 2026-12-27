@@ -931,6 +931,24 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   text-decoration: underline;
 }
 
+.hero .notify {
+  width: 100%;
+  max-width: 480px;
+  scroll-margin-top: 96px;
+}
+
+.hero .notify-note {
+  color: #e9cfbd;
+}
+
+.hero .notify-done {
+  color: var(--ink);
+}
+
+.hero .form-message:empty {
+  display: none;
+}
+
 .notify-done {
   padding: 16px 18px;
   border-radius: 16px;
