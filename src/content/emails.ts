@@ -1,6 +1,6 @@
 import { formatDateTime } from "@/lib/dates";
 import { REFUND_WAIVER } from "./refund";
-import { site } from "./site";
+import { PRICE_LABEL, site } from "./site";
 
 /** Los textos hablan en primera persona: la marca es YILTEC, pero quien escribe es Mario. */
 const SIGNATURE = `Mario, de ${site.name}`;
@@ -53,6 +53,21 @@ export function codeEmail(code: string, purpose: "signup" | "reset"): EmailConte
     paragraphs: [`Escribe este código para ${action}. Caduca en 10 minutos.`],
     code,
     footer: "No se lo des a nadie. Si no lo has pedido tú, ignora este correo.",
+  });
+}
+
+/** El único correo que recibe quien se apuntó al aviso del lanzamiento. */
+export function launchEmail(siteUrl: string): EmailContent {
+  return compose({
+    subject: `Ya he abierto ${site.name}`,
+    paragraphs: [
+      "Hola, soy Mario. Me dejaste tu correo para que te avisara: las clases ya están abiertas.",
+      "Enseño a hacer vídeos con IA, webs, edición y muchas cosas más: todo lo que voy descubriendo y probando con la IA.",
+      `Cuesta ${PRICE_LABEL}, en un solo pago. Entran las clases que hay hoy y todas las que vaya añadiendo.`,
+      ...(site.refundPolicy ? [site.refundPolicy] : []),
+    ],
+    button: { label: "Ver las clases", url: `${siteUrl}/?utm_source=aviso&utm_medium=email` },
+    footer: `Te escribo porque dejaste tu correo en ${new URL(siteUrl).hostname} para este aviso. No te escribiré más por esto. Si quieres que lo borre ya, respóndeme.`,
   });
 }
 

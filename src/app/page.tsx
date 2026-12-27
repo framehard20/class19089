@@ -9,7 +9,7 @@ import { NotifyForm } from "@/components/notify-form";
 import { Reel } from "@/components/reel";
 import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
-import { examples, topics } from "@/content/landing";
+import { examples, reasons, topics } from "@/content/landing";
 import { dataController, PRICE_LABEL, site } from "@/content/site";
 import { salesOpen } from "@/lib/checkout";
 
@@ -58,7 +58,7 @@ export default function LandingPage() {
             </h1>
             <p className="lead">
               Soy Mario, estudio 4º de Ingeniería del Software y llevo 2 años importando de China y vendiendo por redes
-              sociales. Te enseño vídeos con IA, webs y edición, paso a paso.
+              sociales. Te enseño vídeos con IA, webs, edición y todo lo que voy descubriendo con la IA.
             </p>
             {waiting ? <NotifyForm counter={false} /> : <BuyLink>{BUY}</BuyLink>}
             <a href="/entrar" className="login hero-login">
@@ -156,6 +156,24 @@ export default function LandingPage() {
             <p className="promise">
               La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y no pagas nada más.
             </p>
+          </div>
+        </section>
+
+        <section className="band cream" id="por-que">
+          <div className="wrap reasons">
+            <h2>Podría cobrarlo mucho más caro. Prefiero que aprendas</h2>
+            <p className="lead">
+              Yo he invertido unos 4.000&nbsp;€ en aprenderlo, y eso no se lo puede permitir todo el mundo. En cambio,{" "}
+              {PRICE_LABEL} es un simple billete.
+            </p>
+            <ul>
+              {reasons.map((reason) => (
+                <li key={reason.title}>
+                  <h3>{reason.title}</h3>
+                  <p>{reason.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
