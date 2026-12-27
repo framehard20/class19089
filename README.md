@@ -66,6 +66,12 @@ update purchases set email = 'correcto@ejemplo.com' where email = 'equivocado@ej
 
 Falta por construir: las clases con vídeo protegido, el panel de administración y Turnstile.
 
+## Aviso del lanzamiento
+
+Con la venta cerrada, la portada pide el correo a quien quiera el aviso. Solo aparece si `site.ts` tiene `ownerName` y
+`contactEmail`, porque la política de privacidad debe decir quién guarda los datos. Se guardan en la base de datos D1
+`yiltec-avisos` de Cloudflare (Unión Europea), y hay que borrarlos como mucho 30 días después de avisar.
+
 ## Publicarla (Cloudflare)
 
 `npm run preview` compila la web y la abre en local con el mismo motor que usa Cloudflare.

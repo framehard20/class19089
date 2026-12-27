@@ -646,8 +646,13 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 }
 
 .retention .retention-mark {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 700;
+}
+
+.retention .retention-axis {
+  font-size: 11px;
+  opacity: 0.75;
 }
 
 .retention circle {
@@ -665,7 +670,7 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 .retention-line {
   fill: none;
   stroke: var(--glow);
-  stroke-width: 4;
+  stroke-width: 3.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
@@ -747,6 +752,64 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 .form-message {
   font-size: 15px;
   font-weight: 600;
+}
+
+.soon {
+  opacity: 0.6;
+  text-align: center;
+}
+
+.notify {
+  display: grid;
+  gap: 12px;
+}
+
+.notify label {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notify input {
+  flex: 1 1 210px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--soft);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+.notify .button {
+  flex: 1 0 auto;
+}
+
+.notify .trap {
+  display: none;
+}
+
+.notify-note {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.notify-note a {
+  text-decoration: underline;
+}
+
+.notify-done {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--cream);
 }
 
 .faq {

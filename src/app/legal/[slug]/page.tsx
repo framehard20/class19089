@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
+import { LaunchPrivacy } from "@/components/launch-privacy";
 import { legalPages } from "@/content/legal";
 
 export const dynamicParams = false;
@@ -27,6 +28,7 @@ export default async function LegalPage({ params }: Props) {
         <Link href="/">Volver al inicio</Link>
         <h1>{page.title}</h1>
         <p>Este texto estará aquí antes de que se abra la venta. Hasta entonces no se puede comprar nada en esta web.</p>
+        {page.slug === "privacidad" && <LaunchPrivacy />}
       </main>
       <Footer />
     </>

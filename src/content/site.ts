@@ -6,6 +6,8 @@ export const site = {
     "Mario, estudiante de 4º de Ingeniería del Software que lleva 2 años importando de China y vendiendo por redes sociales, enseña vídeos con IA, webs y edición. Un solo pago de 20 € y todo lo que añada después, incluido.",
   instagramUser: null as string | null,
   contactEmail: null as string | null,
+  /** Nombre y apellidos de quien responde de los datos personales. Sale en la política de privacidad */
+  ownerName: "Mario Sánchez" as string | null,
   refundPolicy:
     ("Tienes 14 días para pedir el reembolso, sin preguntas. " +
       "Lo pierdes al empezar tu primera clase, y te avisamos antes de que la abras.") as string | null,
@@ -26,6 +28,10 @@ export const site = {
 };
 
 export type Site = typeof site;
+
+/** Quién guarda los datos y cómo escribirle. Sin esto no se pueden pedir correos. */
+export const dataController = (s: Site = site) =>
+  s.ownerName && s.contactEmail ? { name: s.ownerName, email: s.contactEmail } : null;
 
 /** Precio en céntimos, IVA incluido. Es el único sitio donde se define. */
 export const PRICE_CENTS = 2000;

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { site } from "@/content/site";
+import { NotifyForm } from "@/components/notify-form";
+import { dataController, site } from "@/content/site";
 import { getAttribution, track } from "@/lib/client-funnel";
 
 const messages = {
@@ -35,6 +36,15 @@ export function BuyForm({ children, open }: { children: string; open: boolean })
       setMessage(messages.error);
     }
     setLoading(false);
+  }
+
+  if (!open && dataController()) {
+    return (
+      <div className="buy-form">
+        <p className="button wide soon">La venta abre pronto</p>
+        <NotifyForm />
+      </div>
+    );
   }
 
   return (

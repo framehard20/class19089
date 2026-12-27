@@ -12,6 +12,8 @@ for n in sys.argv[1:]:
     if x0==0: m.paste(m.crop((19,0,20,H)).resize((20,H)),(0,0))
     k=INICIO.get(n); seq=[(i+k)%len(F) for i in range(len(F))] if k is not None else list(range(len(F)))+list(range(len(F)-2,0,-1))
     fr=[Image.composite(Image.open(f).convert('RGB'),base,m).tobytes() for f in F]
+    # Fuera los fotogramas repetidos: en bucle parecen una parada
+    seq=[a for a,b in zip(seq,seq[1:]+seq[:1]) if fr[a]!=fr[b]]
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%(W,H),'-r','20','-i','-',*(['-vf','crop=832:468:0:0'] if n=='monedas' else []),'-an','-c:v','libx264','-preset','slow','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',O+n+'.mp4'],stdin=subprocess.PIPE)
     for i in seq: p.stdin.write(fr[i])
     p.stdin.close(); p.wait()
