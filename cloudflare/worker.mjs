@@ -2,6 +2,7 @@
 // máximo) ni se pueden pedir por trozos, y sin eso Safari no los reproduce.
 import app from "../.open-next/worker.js";
 import videos from "../.open-next/videos.json";
+import { purgeLaunchList, sendLaunchNotices } from "../src/lib/launch-notice.ts";
 import { serveVideo } from "./video.mjs";
 
 const worker = {
@@ -10,6 +11,13 @@ const worker = {
     const name = /^\/video\/([\w-]+\.mp4)$/.exec(pathname)?.[1];
     if (name && Object.hasOwn(videos, name)) return serveVideo(request, env.ASSETS, { name, ...videos[name] });
     return app.fetch(request, env, ctx);
+  },
+
+  /** Cada hora, según `triggers` en wrangler.jsonc */
+  async scheduled(_event, env) {
+    await purgeLaunchList(env.LAUNCH_DB);
+    const sent = await sendLaunchNotices(env);
+    if (sent > 0) console.info(`Aviso del lanzamiento enviado a ${sent} personas`);
   },
 };
 
