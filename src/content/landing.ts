@@ -49,10 +49,10 @@ export const reasons: { title: string; text: string }[] = [
   },
   {
     title: "En vídeo, no en un PDF",
-    text: "Hay quien te vende un PDF y ahí te quedas. Aquí me ves hacerlo, paso a paso.",
+    text: "Hay quien te vende un PDF y ahí te quedas. Aquí me ves hacerlo, paso a paso y explicado para que lo entienda cualquiera.",
   },
   {
     title: "Todo, y para siempre",
-    text: "No son solo vídeos. Te enseño todo lo que voy descubriendo y probando con la IA, y lo que añada ya lo tienes pagado.",
+    text: "No son solo vídeos. También te enseño en qué se fija la gente al comprar y todo lo que voy descubriendo con la IA. Lo que añada ya lo tienes pagado.",
   },
 ];
