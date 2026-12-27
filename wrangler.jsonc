@@ -6,7 +6,7 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // Fuera de aquí, SITE_URL también tiene que estar en las variables de compilación
-  "vars": { "SITE_URL": "https://yiltec.es", "CLIENT_IP_HEADER": "cf-connecting-ip" },
+  "vars": { "SITE_URL": "https://yiltec.es", "CLIENT_IP_HEADER": "cf-connecting-ip", "EMAIL_FROM": "Mario de YILTEC <hola@yiltec.es>" },
   // Cerca de la base de datos, que está en Fráncfort
   "placement": { "region": "aws:eu-central-1" },
   "routes": [{ "pattern": "yiltec.es", "custom_domain": true }],
