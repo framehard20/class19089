@@ -16,7 +16,7 @@ export type Attribution = z.infer<typeof attributionSchema>;
 
 /** Eventos que puede enviar el navegador. Los de checkout y pago los escribe solo el servidor. */
 export const clientEventSchema = attributionSchema.extend({
-  type: z.enum(["visit", "video_25", "video_50", "video_75", "video_100", "buy_click"]),
+  type: z.enum(["visit", "video_25", "video_50", "video_75", "video_100", "buy_click", "launch_signup"]),
 });
 export type ClientEventType = z.infer<typeof clientEventSchema>["type"];
 export type EventType = ClientEventType | "checkout_started" | "payment_completed";

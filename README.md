@@ -75,6 +75,19 @@ Con la venta cerrada, la portada pide el correo a quien quiera el aviso. Solo ap
 Debajo del formulario hay un contador público (`GET /api/avisos`) con el número real de correos guardados. Con menos de 25
 no enseña ninguna cifra. Nunca devuelve correos.
 
+Mientras la venta esté cerrada, la portada pide el correo arriba del todo y el botón de la barra lleva ahí. Al abrirla
+vuelven solos los botones de compra.
+
+Para saber qué vídeo trae correos, cada enlace lleva su nombre: `yiltec.es/?v=urus`. Se cuenta la visita y si acabó
+apuntándose, sin unirlo al correo:
+
+```sql
+select coalesce(utm_content, 'sin etiqueta') as enlace,
+  count(*) filter (where type = 'visit') as visitas,
+  count(*) filter (where type = 'launch_signup') as apuntados
+from funnel_events group by 1 order by 3 desc, 2 desc;
+```
+
 ## Publicarla (Cloudflare)
 
 `npm run preview` compila la web y la abre en local con el mismo motor que usa Cloudflare.
