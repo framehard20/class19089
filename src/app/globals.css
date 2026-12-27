@@ -693,6 +693,47 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   display: none;
 }
 
+/* Reproducciones de los reels de importación */
+.views {
+  width: 100%;
+  max-width: 560px;
+  margin: 40px auto 0;
+}
+
+.views h3 {
+  font-size: clamp(20px, 3vw, 25px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.views ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.views li,
+.views p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.views li {
+  font-size: clamp(11.5px, 3.4vw, 15px);
+}
+
+.views strong {
+  display: block;
+  color: var(--glow);
+  font-size: clamp(20px, 6.6vw, 38px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
 /* Curva de retención */
 .retention {
   width: 100%;
