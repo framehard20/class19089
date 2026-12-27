@@ -90,7 +90,6 @@ Cada cambio en `main` se publica solo (Workers Builds): compila con `npm run bui
 `npx wrangler deploy`. **Las migraciones van aparte y antes de unir el cambio:**
 `npm run db:migrate` con `DATABASE_URL`.
 
-Mientras no haya un enlace `HYPERDRIVE` en `wrangler.jsonc`, la portada funciona pero no hay acceso de alumnos ni medición.
 La conexión de Hyperdrive usa la dirección **directa** de Neon (sin `-pooler`) y tiene la caché desactivada. Con caché,
 una sesión cerrada o una compra devuelta seguirían valiendo un rato.
 
