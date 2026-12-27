@@ -5,7 +5,7 @@ export const site = {
   description:
     "Mario, estudiante de 4º de Ingeniería del Software que lleva 2 años importando de China y vendiendo por redes sociales, enseña vídeos con IA, webs y edición. Un solo pago de 20 € y todo lo que añada después, incluido.",
   instagramUser: null as string | null,
-  contactEmail: null as string | null,
+  contactEmail: "hola@yiltec.es" as string | null,
   /** Nombre y apellidos de quien responde de los datos personales. Sale en la política de privacidad */
   ownerName: "Mario Sánchez" as string | null,
   refundPolicy:
