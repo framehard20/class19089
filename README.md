@@ -81,8 +81,8 @@ manda 100 correos al día y 3.000 al mes, y de ahí salen también los códigos 
 Debajo del formulario hay un contador público (`GET /api/avisos`) con el número real de correos guardados. Con menos de 25
 no enseña ninguna cifra. Nunca devuelve correos.
 
-Mientras la venta esté cerrada, la portada pide el correo arriba del todo y el botón de la barra lleva ahí. Al abrirla
-vuelven solos los botones de compra.
+Mientras la venta esté cerrada, el correo se pide solo en la tarjeta del precio, y los botones de arriba llevan ahí. Al
+abrirla vuelven solos los botones de compra.
 
 Para saber qué vídeo trae correos, cada enlace lleva su nombre: `yiltec.es/?v=urus`. Se cuenta la visita y si acabó
 apuntándose, sin unirlo al correo. Se ve en `/panel`, que solo existe para la cuenta de `OWNER_USER_ID`

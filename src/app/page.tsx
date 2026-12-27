@@ -5,7 +5,6 @@ import { Footer } from "@/components/footer";
 import { IntroVideo } from "@/components/intro-video";
 import { Loop } from "@/components/loop";
 import { NoCopy } from "@/components/no-copy";
-import { NotifyForm } from "@/components/notify-form";
 import { Reel } from "@/components/reel";
 import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
@@ -17,7 +16,7 @@ const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 
 /** Estática: se sirve gratis y sin límite de visitas. Su CSP la genera scripts/cloudflare-assets.mts. */
 export default function LandingPage() {
-  // Con la venta cerrada nadie puede pagar: los botones piden el correo en vez de prometer una compra
+  // Con la venta cerrada nadie puede pagar: los botones llevan a dejar el correo en vez de prometer una compra
   const waiting = !salesOpen() && dataController() !== null;
   return (
     <div className="no-copy">
@@ -60,7 +59,13 @@ export default function LandingPage() {
               Soy Mario, estudio 4º de Ingeniería del Software y llevo 2 años importando de China y vendiendo por redes
               sociales. Te enseño vídeos con IA, webs, edición y todo lo que voy descubriendo con la IA.
             </p>
-            {waiting ? <NotifyForm counter={false} /> : <BuyLink>{BUY}</BuyLink>}
+            {waiting ? (
+              <a href="#aviso" className="button">
+                Avísame cuando abra
+              </a>
+            ) : (
+              <BuyLink>{BUY}</BuyLink>
+            )}
             <a href="/entrar" className="login hero-login">
               Ya soy alumno
             </a>
