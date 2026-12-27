@@ -58,7 +58,7 @@ export default function LandingPage() {
             name="portada-movil"
             wide="portada-ancha"
             className="hero-media"
-            alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante"
+            alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante donde van pasando reels"
             priority
           />
         </section>
