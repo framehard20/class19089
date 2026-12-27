@@ -5,9 +5,6 @@ export const examples: { name: string; cost: string; video: { src: string; poste
   { name: "El abrigo reflectante", cost: "4,30\u00a0$", video: { src: "/reels/abrigo.mp4", poster: "/reels/abrigo.webp" } },
 ];
 
-/** Reproducciones de tres reels de importación, leídas de las capturas de Instagram del 23-12-2026. */
-export const importViews = ["414.865", "163.533", "129.470"];
-
 /** Retención de un vídeo en Instagram: [segundo, % que sigue viéndolo], leída de la captura del 23-12-2026. */
 export const retention = {
   seconds: 19,

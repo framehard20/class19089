@@ -8,7 +8,7 @@ import { NoCopy } from "@/components/no-copy";
 import { Reel } from "@/components/reel";
 import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
-import { examples, importViews, topics } from "@/content/landing";
+import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
 import { salesOpen } from "@/lib/checkout";
 
@@ -112,20 +112,6 @@ export default function LandingPage() {
               Es lo que pagué por generar cada vídeo con IA, en diciembre de 2026. Ese gasto y Claude van aparte del
               precio.
             </p>
-            <div className="views">
-              <h3>Llevo dos años haciendo reels que se ven</h3>
-              <ul>
-                {importViews.map((views) => (
-                  <li key={views}>
-                    <strong>{views}</strong> reproducciones
-                  </li>
-                ))}
-              </ul>
-              <p>
-                Son tres reels míos sobre importar de China, no los hechos con IA de arriba. Datos de Instagram,
-                diciembre de 2026.
-              </p>
-            </div>
             <Retention />
           </div>
         </section>
