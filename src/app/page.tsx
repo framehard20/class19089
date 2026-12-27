@@ -156,11 +156,21 @@ export default function LandingPage() {
           />
           <div className="wrap">
             <div className="price-card">
-              <h2>{PRICE_LABEL}, una sola vez</h2>
+              <p className="spent">
+                Lo que he invertido yo en aprenderlo <strong>unos 4.000&nbsp;€</strong>
+              </p>
+              <h2 className="price">
+                <span className="price-figure">{PRICE_LABEL}</span>{" "}
+                <span className="price-terms">
+                  pago único, <br />
+                  tuyo para siempre
+                </span>
+              </h2>
+              <p className="price-note">Sin mensualidades. Lo que ves es lo que pagas, una vez.</p>
               <ul className="included">
                 <li>La primera materia y todas las que añada después</li>
                 <li>Las clases que vuelva a grabar cuando algo cambie</li>
-                <li>Pago seguro con Stripe, sin suscripción. IVA incluido y con factura</li>
+                <li>Pago seguro con Stripe, con IVA incluido y factura</li>
               </ul>
               <BuyForm open={salesOpen()}>{BUY}</BuyForm>
             </div>

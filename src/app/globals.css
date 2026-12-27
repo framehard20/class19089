@@ -683,8 +683,47 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   color: var(--ink);
 }
 
-.price-card h2 {
-  margin-bottom: 14px;
+.spent {
+  color: var(--soft);
+  font-size: 17px;
+}
+
+.spent strong {
+  color: var(--ink);
+  font-size: 1.25em;
+  white-space: nowrap;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: none;
+  margin-block: 10px 12px;
+}
+
+.price-figure {
+  color: var(--accent);
+  flex: none;
+  font-size: clamp(64px, 21.5vw, 124px);
+  word-spacing: -0.14em;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.price-terms {
+  font-size: clamp(16px, 4.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  word-spacing: normal;
+}
+
+.price-note {
+  margin-bottom: 18px;
+  color: var(--soft);
+  font-size: 17px;
 }
 
 .buy-form {
