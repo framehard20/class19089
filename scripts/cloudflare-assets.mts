@@ -25,7 +25,9 @@ for (const page of pages) {
   const path = `/${page.replace(/(index)?\.html$/, "")}`;
   const csp = `  Content-Security-Policy: ${contentSecurityPolicy([...new Set(hashes)].join(" "))}`;
   if (csp.length > 2000) throw new Error(`La CSP de ${page} pasa del límite de 2.000 caracteres de Cloudflare`);
-  rules.push(`${path}\n${csp}`);
+  // En la portada ningún vídeo puede ponerse a pantalla completa. Cloudflare lo suma al Permissions-Policy general
+  const noFullscreen = path === "/" ? "\n  Permissions-Policy: fullscreen=(), picture-in-picture=()" : "";
+  rules.push(`${path}\n${csp}${noFullscreen}`);
   copy(page, page);
 }
 for (const file of files) copy(file, file.replace(/\.body$/, ""));

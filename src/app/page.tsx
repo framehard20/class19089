@@ -4,6 +4,7 @@ import { BuyLink } from "@/components/buy-link";
 import { Footer } from "@/components/footer";
 import { IntroVideo } from "@/components/intro-video";
 import { Loop } from "@/components/loop";
+import { NoCopy } from "@/components/no-copy";
 import { Reel } from "@/components/reel";
 import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
@@ -16,7 +17,8 @@ const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 /** Estática: se sirve gratis y sin límite de visitas. Su CSP la genera scripts/cloudflare-assets.mts. */
 export default function LandingPage() {
   return (
-    <>
+    <div className="no-copy">
+      <NoCopy />
       <TrackVisit />
       <header className="nav">
         <div className="wrap nav-row">
@@ -69,12 +71,12 @@ export default function LandingPage() {
             {site.introVideo && <IntroVideo {...site.introVideo} />}
             <div className="intro-text">
               <p className="lead">
-                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender, también en cursos que no me sirvieron de nada.
-                Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento lo que me ha fallado.
+                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender, también en cursos que no me sirvieron de
+                nada. Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento lo que me ha fallado.
               </p>
               <p className="lead">
-                Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi vida
-                y quería que otros cambiaran la suya.
+                Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi
+                vida y quería que otros cambiaran la suya.
               </p>
             </div>
             <Instagram />
@@ -119,8 +121,8 @@ export default function LandingPage() {
             <div className="scene-text">
               <h2>Pagas una vez y entras a todo</h2>
               <p className="lead">
-                No te enseño solo a usar la IA. Te enseño qué método funciona en cada caso, para que le saques partido de
-                verdad.
+                No te enseño solo a usar la IA. Te enseño qué método funciona en cada caso, para que le saques partido
+                de verdad.
               </p>
             </div>
             <ul className="topics">
@@ -189,8 +191,9 @@ export default function LandingPage() {
                 garantizarte ingresos.
               </Question>
               <Question title="¿Qué necesito para hacer los vídeos?">
-                Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en la IA que
-                genera los clips, que te enseño en la primera clase. Con 10&nbsp;$ tienes para dos vídeos y algún fallo.
+                Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en la IA
+                que genera los clips, que te enseño en la primera clase. Con 10&nbsp;$ tienes para dos vídeos y algún
+                fallo.
               </Question>
               <Question title="¿Necesito saber programar o editar?">
                 Para los vídeos animados, no. Claude escribe el guion, genera los clips y puede montarlos.
@@ -213,7 +216,7 @@ export default function LandingPage() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

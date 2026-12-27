@@ -207,6 +207,58 @@ h2 em {
   filter: drop-shadow(0 0 8px rgb(255 82 26 / 0.75));
 }
 
+/* Yiltec parpadea de vez en cuando: una vez, y más tarde dos seguidas */
+.nav .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 9s linear infinite;
+}
+
+@keyframes blink {
+  0%,
+  29%,
+  31.4%,
+  78%,
+  80.2%,
+  81.6%,
+  83.8%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  30%,
+  30.4%,
+  79%,
+  79.3%,
+  82.6%,
+  82.9% {
+    transform: scaleY(0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .eyes {
+    animation: none;
+  }
+}
+
+/* Portada: no se puede seleccionar ni arrastrar nada, salvo en los campos */
+.no-copy {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.no-copy img {
+  -webkit-user-drag: none;
+}
+
+.no-copy :is(input, textarea) {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .nav-links {
   display: none;
   margin-left: auto;
@@ -324,8 +376,51 @@ h2 em {
 }
 
 .intro-player {
-  position: relative;
   width: 100%;
+}
+
+.intro-screen {
+  position: relative;
+}
+
+/* Debajo de la imagen, para no tapar los subtítulos */
+.intro-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.intro-controls button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.intro-controls svg {
+  width: 26px;
+  height: 26px;
+}
+
+.intro-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.intro-time {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
 .intro-play {
