@@ -1,71 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useStopped } from "@/components/loop";
+import { useEffect, useRef } from "react";
+import { videoSource } from "@/lib/video-source";
 
-/**
- * Reel en marcha y sin sonido mientras se ve. Al tocarlo se abre en grande y con sonido.
- * El que se mueve en la página es una copia ligera y muda: `<nombre>-mudo.mp4`.
- */
+/** Reel de ejemplo: se reproduce solo, en bucle y sin sonido mientras se ve. No se puede abrir ni oír. */
 export function Reel({ name, src, poster }: { name: string; src: string; poster: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
-  const loop = useRef<HTMLVideoElement>(null);
-  const [visible, setVisible] = useState(false);
-  const stopped = useStopped();
+  const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (!loop.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const watch = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    watch.observe(loop.current);
+    const reel = video.current;
+    if (!reel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const watch = new IntersectionObserver(async ([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) return reel.pause();
+      try {
+        if (!reel.src) {
+          const url = await videoSource(src);
+          reel.src ||= url;
+        }
+        if (visible) await reel.play();
+      } catch {
+        // Sin conexión o con ahorro de batería: se queda la imagen fija
+      }
+    });
+    watch.observe(reel);
     return () => watch.disconnect();
-  }, []);
-
-  useEffect(() => {
-    // Con ahorro de batería el navegador puede negarse a reproducir: se queda la imagen fija
-    if (visible && !open && !stopped) loop.current?.play().catch(() => {});
-    else loop.current?.pause();
-  }, [visible, open, stopped]);
+  }, [src]);
 
   return (
-    <>
-      <button
-        type="button"
-        className="reel"
-        aria-label={`Ver el vídeo: ${name}`}
-        onClick={() => {
-          setOpen(true);
-          dialog.current?.showModal();
-        }}
-      >
-        <video
-          ref={loop}
-          className="media"
-          src={src.replace(".mp4", "-mudo.mp4")}
-          poster={poster}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-        />
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="12" fill="#1c0302" fillOpacity="0.72" />
-          <path d="M6.5 10v4h2.6l3.4 2.8V7.2L9.1 10ZM14.6 9.4l3.6 5.2m0-5.2-3.6 5.2" fill="#f6eddd" stroke="#f6eddd" strokeWidth="1.3" strokeLinecap="round" />
-        </svg>
-      </button>
-      <dialog
-        ref={dialog}
-        className="reel-dialog"
-        aria-label={name}
-        onClose={() => setOpen(false)}
-        onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
-      >
-        {open && <video controls autoPlay playsInline poster={poster} src={src} />}
-        <button type="button" className="reel-close" onClick={() => dialog.current?.close()}>
-          Cerrar
-        </button>
-      </dialog>
-    </>
+    <video
+      ref={video}
+      className="media"
+      poster={poster}
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      disableRemotePlayback
+      preload="none"
+      aria-label={name}
+    />
   );
 }

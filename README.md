@@ -26,7 +26,8 @@ Para probar pagos: usa una clave `sk_test_…` y reenvía los avisos con
 - Textos de las secciones y costes: `src/content/landing.ts`
 - Textos legales: `src/content/legal.ts`
 
-Un dato a `null` sale marcado como «Pendiente». Con claves reales de Stripe, la compra queda cerrada mientras falte alguno.
+Un dato a `null` no sale en la web: `npm run check:launch` dice cuáles faltan. Mientras falte alguno, la compra con
+claves reales queda cerrada y los buscadores no indexan la web.
 
 ## Cómo funciona la compra
 
@@ -75,10 +76,48 @@ update purchases set email = 'correcto@ejemplo.com' where email = 'equivocado@ej
 
 Falta por construir: las clases con vídeo protegido, el panel de administración y Turnstile.
 
+## Aviso del lanzamiento
+
+Con la venta cerrada, la portada pide el correo a quien quiera el aviso. Solo aparece si `site.ts` tiene `ownerName` y
+`contactEmail`, porque la política de privacidad debe decir quién guarda los datos. Se guardan en la base de datos D1
+`yiltec-avisos` de Cloudflare (Unión Europea; la tabla está en `cloudflare/launch-list.sql`) y se borran solos 29 días
+después de avisar.
+
+El aviso (`launchEmail` en `src/content/emails.ts`) sale solo, por orden de llegada y una vez a cada persona, cuando se
+cumplen las dos condiciones: la venta está abierta y `LAUNCH_NOTICES_PER_DAY` (`wrangler.jsonc`) no es 0. Resend gratis
+manda 100 correos al día y 3.000 al mes, y de ahí salen también los códigos de registro, así que con ese plan el tope es
+40. Con Resend Pro se puede subir hasta el tamaño de la lista: van 100 por hora, de 8 a 19 h UTC.
+
+Debajo del formulario hay un contador público (`GET /api/avisos`) con el número real de correos guardados. Con menos de 25
+no enseña ninguna cifra. Nunca devuelve correos.
+
+## Publicarla (Cloudflare)
+
+`npm run preview` compila la web y la abre en local con el mismo motor que usa Cloudflare.
+
+| Pieza | Dónde | Coste |
+| --- | --- | --- |
+| Portada, textos legales, imágenes | Archivos estáticos de Workers | Gratis, sin límite de visitas |
+| Compra, acceso y aviso de Stripe | Worker `yiltec` | Gratis hasta 10 ms de CPU por petición. Cifrar una contraseña gasta unos 150 ms: **antes de vender hay que activar Workers Paid (5 $ al mes)** |
+| Vídeos | Partidos en archivos estáticos; el Worker los sirve por trozos en `/video/*.mp4` | Gratis |
+| Base de datos | Neon (PostgreSQL), a través de Hyperdrive | Gratis |
+
+Cada cambio en `main` se publica solo (Workers Builds): compila con `npm run build:cloudflare` y publica con
+`npx wrangler deploy`. **Las migraciones van aparte y antes de unir el cambio:**
+`npm run db:migrate` con `DATABASE_URL`.
+
+La conexión de Hyperdrive usa la dirección **directa** de Neon (sin `-pooler`) y tiene la caché desactivada. Con caché,
+una sesión cerrada o una compra devuelta seguirían valiendo un rato.
+
+- **`SITE_URL`** hace falta al compilar y también en el Worker, con el mismo valor. `CLIENT_IP_HEADER` es `cf-connecting-ip`.
+- **Claves:** las de Stripe se guardan con `wrangler secret put`, nunca en el repositorio.
+- **Claves de prueba de Stripe:** solo con `ALLOW_TEST_PAYMENTS=true`, en un Worker aparte con su propia base de datos.
+  La web pública las rechaza, porque cualquiera podría «comprar» con una tarjeta de prueba.
+
 ## Decisiones de seguridad
 
 - **Firma e idempotencia:** el webhook verifica la firma. Un aviso repetido no duplica la compra ni deshace un reembolso, y si un reembolso llega antes que su compra se pide a Stripe que lo reintente.
-- **Contenido:** CSP estricta con un nonce por petición, sin scripts ni estilos externos. Por eso la portada se genera en cada visita.
+- **Contenido:** CSP estricta, sin scripts ni estilos externos. La portada y los textos legales son estáticos y permiten sus scripts por hash (`scripts/cloudflare-assets.mts`); el resto lleva un nonce por petición. Con `next start` las estáticas salen sin CSP: en producción hay que publicar con `build:cloudflare`.
 - **Peticiones:** las rutas que usa el navegador solo aceptan JSON pequeño enviado desde la propia web.
 - **Medición sin cookies:** cada carga de página usa un identificador aleatorio que vive en memoria. No se guardan IP ni datos personales en el embudo.
 - **Contraseñas y secretos:** scrypt para las contraseñas. De los tokens de sesión y los códigos solo se guarda el hash.

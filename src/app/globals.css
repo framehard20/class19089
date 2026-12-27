@@ -207,8 +207,61 @@ h2 em {
   filter: drop-shadow(0 0 8px rgb(255 82 26 / 0.75));
 }
 
+/* Yiltec parpadea de vez en cuando: una vez, y más tarde dos seguidas */
+.nav .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 9s linear infinite;
+}
+
+@keyframes blink {
+  0%,
+  29%,
+  31.4%,
+  78%,
+  80.2%,
+  81.6%,
+  83.8%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  30%,
+  30.4%,
+  79%,
+  79.3%,
+  82.6%,
+  82.9% {
+    transform: scaleY(0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .eyes {
+    animation: none;
+  }
+}
+
+/* Portada: no se puede seleccionar ni arrastrar nada, salvo en los campos */
+.no-copy {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.no-copy img {
+  -webkit-user-drag: none;
+}
+
+.no-copy :is(input, textarea) {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .nav-links {
   display: none;
+  margin-left: auto;
   gap: 32px;
 }
 
@@ -220,6 +273,28 @@ h2 em {
 
 .nav-links a:hover {
   color: var(--glow);
+}
+
+.login {
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+.login:hover {
+  color: var(--glow);
+}
+
+.hero-login {
+  margin-top: -8px;
+}
+
+/* En pantallas estrechas no cabe en la barra: va debajo del botón de la portada */
+.nav-login {
+  display: none;
+  margin-right: 8px;
+  margin-left: auto;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 /* Portada: el texto va encima de la escena 3D */
@@ -271,45 +346,12 @@ h2 em {
   opacity: 1;
 }
 
-.loop-toggle {
-  position: absolute;
-  left: 16px;
-  bottom: 14%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(28 3 2 / 0.6);
-  color: var(--cream);
-  cursor: pointer;
-}
-
 .media {
   display: block;
   width: 100%;
   aspect-ratio: 9 / 16;
   background: radial-gradient(circle at 50% 30%, #a81f08, #3a0603 75%);
   object-fit: cover;
-}
-
-.slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  padding: 12px;
-  text-align: center;
-}
-
-.pending {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: #ffe08a;
-  color: var(--ink);
-  font-size: 15px;
 }
 
 /* Secciones */
@@ -334,8 +376,51 @@ h2 em {
 }
 
 .intro-player {
-  position: relative;
   width: 100%;
+}
+
+.intro-screen {
+  position: relative;
+}
+
+/* Debajo de la imagen, para no tapar los subtítulos */
+.intro-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.intro-controls button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.intro-controls svg {
+  width: 26px;
+  height: 26px;
+}
+
+.intro-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.intro-time {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 
 .intro-play {
@@ -388,13 +473,6 @@ h2 em {
 .render:has(video.on) img {
   opacity: 0;
   transition: opacity 0s 0.4s;
-}
-
-.render .loop-toggle {
-  top: 16%;
-  right: 16px;
-  bottom: auto;
-  left: auto;
 }
 
 .render :is(img, video) {
@@ -495,6 +573,38 @@ h2 em {
   font-weight: 600;
 }
 
+/* Lo que está por venir: a todo el ancho, debajo de las materias */
+.topics .more {
+  display: block;
+  grid-column: 1 / -1;
+  padding: clamp(22px, 4vw, 36px);
+  border: 2px dashed #a85a43;
+  background: none;
+  text-align: center;
+}
+
+.topics .more h3 {
+  margin-bottom: 8px;
+  color: var(--glow);
+  font-size: clamp(23px, 2.6vw, 32px);
+}
+
+.topics .more p {
+  font-size: 18px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag.key {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+}
+
 .topics li:first-child .tag {
   border-color: var(--glow);
   background: var(--glow);
@@ -566,10 +676,6 @@ h2 em {
   border-radius: 16px;
 }
 
-.examples .pending {
-  display: block;
-}
-
 .examples figcaption {
   margin-top: 10px;
   font-size: 15px;
@@ -582,56 +688,9 @@ h2 em {
   letter-spacing: -0.02em;
 }
 
-.reel {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-/* Altavoz tachado: se ve sin sonido y al tocar se oye */
-.reel svg {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 30px;
-}
-
-.reel-dialog {
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: center;
-}
-
-.reel-dialog::backdrop {
-  background: rgb(20 2 1 / 0.92);
-}
-
-.reel-dialog video {
-  display: block;
-  width: min(calc(100vw - 24px), calc((100dvh - 96px) * 9 / 16));
-  aspect-ratio: 9 / 16;
-  border-radius: 20px;
-}
-
-.reel-close {
-  min-height: 48px;
-  margin-top: 12px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--cream);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+/* Si el móvil ahorra batería y no reproduce, Safari pinta su propio play: fuera */
+video:not([controls])::-webkit-media-controls-start-playback-button {
+  display: none;
 }
 
 /* Curva de retención */
@@ -682,8 +741,13 @@ h2 em {
 }
 
 .retention .retention-mark {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 700;
+}
+
+.retention .retention-axis {
+  font-size: 11px;
+  opacity: 0.75;
 }
 
 .retention circle {
@@ -701,7 +765,7 @@ h2 em {
 .retention-line {
   fill: none;
   stroke: var(--glow);
-  stroke-width: 4;
+  stroke-width: 3.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
@@ -719,8 +783,47 @@ h2 em {
   color: var(--ink);
 }
 
-.price-card h2 {
-  margin-bottom: 14px;
+.spent {
+  color: var(--soft);
+  font-size: 17px;
+}
+
+.spent strong {
+  color: var(--ink);
+  font-size: 1.25em;
+  white-space: nowrap;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: none;
+  margin-block: 10px 12px;
+}
+
+.price-figure {
+  color: var(--accent);
+  flex: none;
+  font-size: clamp(64px, 21.5vw, 124px);
+  word-spacing: -0.14em;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.price-terms {
+  font-size: clamp(16px, 4.4vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  word-spacing: normal;
+}
+
+.price-note {
+  margin-bottom: 18px;
+  color: var(--soft);
+  font-size: 17px;
 }
 
 .buy-form {
@@ -744,6 +847,109 @@ h2 em {
 .form-message {
   font-size: 15px;
   font-weight: 600;
+}
+
+.soon {
+  opacity: 0.6;
+  text-align: center;
+}
+
+.notify {
+  display: grid;
+  gap: 12px;
+}
+
+.notify label {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notify input {
+  flex: 1 1 210px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--soft);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+.notify .button {
+  flex: 1 0 auto;
+}
+
+.notify .trap {
+  display: none;
+}
+
+.notify-note {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.notify-note a {
+  text-decoration: underline;
+}
+
+.notify-done {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.launch-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.live-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1fa35c;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1fa35c;
+  animation: live-wave 2.8s ease-out infinite;
+}
+
+@keyframes live-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  55%,
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after {
+    animation: none;
+  }
 }
 
 .faq {
@@ -838,6 +1044,14 @@ h2 em {
 }
 
 @media (min-width: 900px) {
+  .nav-login {
+    display: block;
+  }
+
+  .hero-login {
+    display: none;
+  }
+
   h1 {
     font-size: clamp(40px, 4.1vw, 70px);
   }
@@ -922,11 +1136,6 @@ h2 em {
       linear-gradient(transparent, #000 18%, #000 88%, transparent),
       linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
     mask-composite: intersect;
-  }
-
-  .loop-toggle {
-    right: 24px;
-    left: auto;
   }
 
   .monedas + .scene-text {

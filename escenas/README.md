@@ -16,6 +16,7 @@ El resto de escenas son bucles de Yiltec, el robot: `monedas`, `precio`, `animad
 python3 animar.py monedas 0,60,120 12 salida/prueba .4  # unos fotogramas sueltos, a baja calidad
 python3 animar.py monedas fondo 0 salida/fondo_monedas  # la parte que no se mueve
 python3 animar.py monedas all 16 salida/anim_monedas    # todos los fotogramas (media hora con 4 núcleos)
+# las cinco materias (codigo, edicion, webs, metricas, carrera) van a más tamaño: `fondo 0 … 1.6` y `all 28 … 1.6`, sin cartel
 python3 animar.py monedas cartel 96 salida/cartel_monedas 1.6  # la imagen fija
 python3 bucles.py monedas      # crea el .mp4 y el .webp en public/3d
 ```

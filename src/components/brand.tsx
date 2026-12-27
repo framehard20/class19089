@@ -13,13 +13,20 @@ export function Brand({ light = false, className = "" }: { light?: boolean; clas
       <g transform="rotate(-8 50 50)">
         <rect x="2" y="4" width="96" height="90" rx="44" fill={light ? "#ff7a45" : "#f6eddd"} />
         <rect x="11.5" y="18" width="77" height="60" rx="30" fill="#140201" />
-        <g fill="#f6eddd">
+        <g className="eyes" fill="#f6eddd">
           <ellipse cx="35" cy="44" rx="6.6" ry="10.5" />
           <ellipse cx="65" cy="44" rx="6.6" ry="10.5" />
         </g>
         <path d="M41 60.5Q51 69 62 59.5" fill="none" stroke="#f6eddd" strokeWidth="6" strokeLinecap="round" />
       </g>
-      <path d={LETRAS} fill="none" stroke="currentColor" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={LETRAS}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="13"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

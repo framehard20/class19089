@@ -158,8 +158,8 @@ if __name__=='__main__':
         from inicio import INICIO
         s.cycles.max_bounces=8; step(INICIO.get(n,0)); shoot(out+'.png',int(w*k),int(h*k),samples); sys.exit()
     if which=='fondo':
-        step(0); shoot(out+'.png',w,h,96); sys.exit()
-    if k==1:
+        step(0); shoot(out+'.png',int(w*k),int(h*k),96); sys.exit()
+    if k>=1:
         s.render.use_border=True; x0,x1,y0,y1=BORDE.get(n,(0,1,.24,.96))
         s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=x0,x1,y0,y1
     F=range(N) if which=='all' else [int(x) for x in which.split(',')] if ':' not in which else range(*[int(x) for x in which.split(':')])

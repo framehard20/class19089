@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-row">
         <Brand light />
-        <span>{site.contactEmail ?? <Pending>correo de contacto</Pending>}</span>
+        {site.contactEmail && <span>{site.contactEmail}</span>}
         <nav aria-label="Legal">
           <a href="/desistir">{WITHDRAW_LABEL}</a>
           {legalPages.map((page) => (
@@ -17,13 +17,7 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <p>Las escenas 3D de esta web están hechas con Blender, no con el método de las clases.</p>
       </div>
     </footer>
   );
-}
-
-/** Dato que falta por parte de Mario. `launchBlockers` impide vender mientras quede alguno. */
-export function Pending({ children }: { children: React.ReactNode }) {
-  return <mark className="pending">Pendiente: {children}</mark>;
 }

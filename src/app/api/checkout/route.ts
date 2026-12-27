@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { z } from "zod";
-import { getDb } from "@/db";
+import { databaseUrl, getDb } from "@/db";
 import { checkoutParams, checkoutProblem } from "@/lib/checkout";
 import { attributionSchema, recordEvent } from "@/lib/funnel";
 import { isSameOrigin, readSmallJson, siteUrl } from "@/lib/http";
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await readSmallJson(request));
   if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400 });
 
-  const problem = checkoutProblem();
+  const problem = checkoutProblem({ ...process.env, DATABASE_URL: databaseUrl() });
   if (problem) {
     console.warn(`Compra no disponible. ${problem}`);
     return Response.json({ error: "closed" }, { status: 503 });

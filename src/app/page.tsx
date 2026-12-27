@@ -1,24 +1,24 @@
-import { connection } from "next/server";
 import { Brand } from "@/components/brand";
 import { BuyForm } from "@/components/buy-form";
 import { BuyLink } from "@/components/buy-link";
-import { Footer, Pending } from "@/components/footer";
+import { Footer } from "@/components/footer";
 import { IntroVideo } from "@/components/intro-video";
 import { Loop } from "@/components/loop";
+import { NoCopy } from "@/components/no-copy";
 import { Reel } from "@/components/reel";
 import { Retention } from "@/components/retention";
 import { TrackVisit } from "@/components/track-visit";
 import { examples, topics } from "@/content/landing";
 import { PRICE_LABEL, site } from "@/content/site";
+import { salesOpen } from "@/lib/checkout";
 
 const BUY = `Entrar por ${PRICE_LABEL} · para siempre`;
 
-export default async function LandingPage() {
-  // La CSP lleva un nonce distinto en cada petición, así que la página no puede ser estática
-  await connection();
-
+/** Estática: se sirve gratis y sin límite de visitas. Su CSP la genera scripts/cloudflare-assets.mts. */
+export default function LandingPage() {
   return (
-    <>
+    <div className="no-copy">
+      <NoCopy />
       <TrackVisit />
       <header className="nav">
         <div className="wrap nav-row">
@@ -30,6 +30,9 @@ export default async function LandingPage() {
             <a href="#clases">Qué aprendes</a>
             <a href="#preguntas">Preguntas</a>
           </nav>
+          <a href="/entrar" className="login nav-login">
+            Ya soy alumno
+          </a>
           <BuyLink className="small">Comprar</BuyLink>
         </div>
       </header>
@@ -45,33 +48,35 @@ export default async function LandingPage() {
               </em>
             </h1>
             <p className="lead">
-              Soy Mario, estudio 4º de Ingeniería del Software. Vídeos con IA, webs, edición y lo que he aplicado de la
-              carrera, paso a paso.
+              Soy Mario, estudio 4º de Ingeniería del Software y llevo 2 años importando de China y vendiendo por redes
+              sociales. Te enseño vídeos con IA, webs y edición, paso a paso.
             </p>
             <BuyLink>{BUY}</BuyLink>
+            <a href="/entrar" className="login hero-login">
+              Ya soy alumno
+            </a>
           </div>
           <Loop
             name="portada-movil"
             wide="portada-ancha"
             className="hero-media"
-            alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante"
+            alt="Mario entra corriendo, se abraza con Yiltec, un robot con capucha, y los dos saludan delante de un móvil gigante donde van pasando reels"
             priority
-            toggle
           />
         </section>
 
         <section className="band cream">
           <div className="wrap intro">
             <h2>Te lo explicamos Yiltec y yo</h2>
-            {site.introVideo ? <IntroVideo {...site.introVideo} /> : <VideoPending />}
+            {site.introVideo && <IntroVideo {...site.introVideo} />}
             <div className="intro-text">
               <p className="lead">
-                He pagado cursos que no me sirvieron de nada. Por eso aquí solo enseño lo que he probado con mi dinero,
-                también lo que me ha fallado.
+                He invertido unos 4.000&nbsp;€ y mucho tiempo en aprender, también en cursos que no me sirvieron de
+                nada. Por eso aquí solo enseño lo que he probado con mi dinero, y te cuento lo que me ha fallado.
               </p>
               <p className="lead">
-                Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi vida
-                y quería que otros cambiaran la suya.
+                Yiltec es el robot. YILTEC fue también mi primera comunidad, hace cuatro años: necesitaba cambiar mi
+                vida y quería que otros cambiaran la suya.
               </p>
             </div>
             <Instagram />
@@ -95,13 +100,7 @@ export default async function LandingPage() {
             <div className="examples">
               {examples.map((example) => (
                 <figure key={example.name}>
-                  {example.video ? (
-                    <Reel name={example.name} {...example.video} />
-                  ) : (
-                    <div className="media slot">
-                      <Pending>vídeo</Pending>
-                    </div>
-                  )}
+                  <Reel name={example.name} {...example.video} />
                   <figcaption>
                     <strong>{example.cost}</strong>
                     {example.name}
@@ -121,21 +120,32 @@ export default async function LandingPage() {
           <div className="wrap">
             <div className="scene-text">
               <h2>Pagas una vez y entras a todo</h2>
+              <p className="lead">
+                No te enseño solo a usar la IA. Te enseño qué método funciona en cada caso, para que le saques partido
+                de verdad.
+              </p>
             </div>
             <ul className="topics">
               {topics.map((topic) => (
                 <li key={topic.image}>
                   <Loop name={topic.image} alt="" />
                   <div className="topic-text">
-                    <span className="tag">{topic.status}</span>
+                    <div className="tags">
+                      <span className="tag">{topic.status}</span>
+                      {topic.key && <span className="tag key">Imprescindible</span>}
+                    </div>
                     <h3>{topic.title}</h3>
                     <p>{topic.text}</p>
                   </div>
                 </li>
               ))}
+              <li className="more">
+                <h3>Y esto es solo el principio</h3>
+                <p>Voy a añadir muchísimas más cosas. Cuando salgan, ya las tienes pagadas.</p>
+              </li>
             </ul>
             <p className="promise">
-              La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y ya la tienes pagada.
+              La IA cambia cada poco. Si una clase se queda vieja, <em>la grabo otra vez</em> y no pagas nada más.
             </p>
           </div>
         </section>
@@ -145,17 +155,26 @@ export default async function LandingPage() {
             name="precio"
             className="render precio"
             alt="Mario saluda contento encima del símbolo del euro de un 20 € gigante, con Yiltec sentado en el 2 moviendo las piernas"
-            toggle
           />
           <div className="wrap">
             <div className="price-card">
-              <h2>{PRICE_LABEL}, una sola vez</h2>
+              <p className="spent">
+                Lo que he invertido yo en aprenderlo <strong>unos 4.000&nbsp;€</strong>
+              </p>
+              <h2 className="price">
+                <span className="price-figure">{PRICE_LABEL}</span>{" "}
+                <span className="price-terms">
+                  pago único, <br />
+                  tuyo para siempre
+                </span>
+              </h2>
+              <p className="price-note">Sin mensualidades. Lo que ves es lo que pagas, una vez.</p>
               <ul className="included">
                 <li>La primera materia y todas las que añada después</li>
                 <li>Las clases que vuelva a grabar cuando algo cambie</li>
-                <li>Sin suscripción. IVA incluido y con factura</li>
+                <li>Pago seguro con Stripe, con IVA incluido y factura</li>
               </ul>
-              <BuyForm>{BUY}</BuyForm>
+              <BuyForm open={salesOpen()}>{BUY}</BuyForm>
             </div>
           </div>
         </section>
@@ -167,33 +186,37 @@ export default async function LandingPage() {
               <Question title="¿Está ya todo grabado?">
                 No. Empiezo por los vídeos animados con IA y voy añadiendo el resto. Lo nuevo no se paga aparte.
               </Question>
+              <Question title="¿Para quién no es?">
+                Para quien busca dinero rápido sin practicar. Te enseño lo que me ha funcionado a mí, pero no puedo
+                garantizarte ingresos.
+              </Question>
               <Question title="¿Qué necesito para hacer los vídeos?">
-                Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en la IA que
-                genera los clips, que te enseño en la primera clase. Con 10&nbsp;$ tienes para dos vídeos y algún fallo.
+                Un ordenador, Claude de pago con navegador (app de escritorio o extensión de Chrome) y saldo en la IA
+                que genera los clips, que te enseño en la primera clase. Con 10&nbsp;$ tienes para dos vídeos y algún
+                fallo.
               </Question>
               <Question title="¿Necesito saber programar o editar?">
                 Para los vídeos animados, no. Claude escribe el guion, genera los clips y puede montarlos.
               </Question>
               <Question title="¿En cuántos dispositivos puedo verlo?">
-                {site.deviceLimit ? `En ${site.deviceLimit}.` : <Pending>número de dispositivos</Pending>} La cuenta es
-                personal y no se puede compartir.
+                {site.deviceLimit && `En ${site.deviceLimit}. `}La cuenta es personal y no se puede compartir.
               </Question>
               <Question title="¿Puedo pedir un reembolso?">
-                {site.refundPolicy ?? <Pending>política de reembolso</Pending>} Entrar en
-                tu cuenta sin abrir ninguna clase no te lo quita. Para pedirlo, escríbeme a{" "}
-                {site.contactEmail ?? <Pending>correo de contacto</Pending>} desde el correo de la compra. Al devolverte los{" "}
-                {PRICE_LABEL} se cierra tu acceso.
+                {site.refundPolicy} Entrar en tu cuenta sin abrir ninguna clase no te lo quita.{" "}
+                {site.contactEmail && `Para pedirlo, escríbeme a ${site.contactEmail} desde el correo de la compra. `}
+                Al devolverte los {PRICE_LABEL} se cierra tu acceso.
               </Question>
-              <Question title="¿Y si me equivoco de correo al pagar?">
-                Escríbeme a {site.contactEmail ?? <Pending>correo de contacto</Pending>} con el recibo de Stripe y lo
-                cambio por el correcto.
-              </Question>
+              {site.contactEmail && (
+                <Question title="¿Y si me equivoco de correo al pagar?">
+                  Escríbeme a {site.contactEmail} con el recibo de Stripe y lo cambio por el correcto.
+                </Question>
+              )}
             </div>
           </div>
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
 
@@ -206,20 +229,8 @@ function Question({ title, children }: { title: string; children: React.ReactNod
   );
 }
 
-function VideoPending() {
-  return (
-    <div className="media slot">
-      <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
-        <circle cx="36" cy="36" r="36" fill="#f6eddd" />
-        <path d="M29 22 52 36 29 50Z" fill="#d9300f" />
-      </svg>
-      <Pending>vídeo de presentación</Pending>
-    </div>
-  );
-}
-
 function Instagram() {
-  if (!site.instagramUser) return <Pending>usuario de Instagram</Pending>;
+  if (!site.instagramUser) return null;
   return (
     <a href={`https://www.instagram.com/${site.instagramUser}/`} rel="noopener">
       @{site.instagramUser} en Instagram

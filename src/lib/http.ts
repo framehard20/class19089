@@ -1,5 +1,7 @@
 import "server-only";
 
+export { siteUrl } from "./site-url";
+
 /** Solo se aceptan peticiones JSON hechas desde la propia web. */
 export function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -23,8 +25,4 @@ export async function readSmallJson(request: Request, maxBytes = 4096): Promise<
   } catch {
     return undefined;
   }
-}
-
-export function siteUrl(): string {
-  return (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 }
